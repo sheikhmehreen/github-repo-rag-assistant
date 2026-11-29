@@ -192,6 +192,8 @@ docker compose up --build
 curl.exe http://localhost:8000/health
 ```
 
+When using Docker Compose with Ollama running on the Windows host, Compose connects the backend to Ollama at `http://host.docker.internal:11434`. Keep Ollama running on the host; `localhost` inside the backend container refers to that container, not Windows.
+
 Frontend:
 
 ```powershell

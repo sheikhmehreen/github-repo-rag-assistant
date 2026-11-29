@@ -22,6 +22,7 @@ services:
       CHROMA_PERSIST_DIR: /data/chroma
       SQLITE_PATH: /data/sqlite/repos.db
       INGESTION_TEMP_DIR: /data/tmp
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
       CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:3000"]}
     volumes:
       - rag_data:/data
