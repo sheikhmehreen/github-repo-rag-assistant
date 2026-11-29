@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest
+pytest-cov
+pytest-randomly
+pytest-timeout
+ruff
+PyYAML
