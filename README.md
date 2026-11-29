@@ -20,8 +20,8 @@ github-repo-rag-assistant/
 │       ├── core/
 │       └── ingestion/
 ├── docs/                       # Project documentation
-├── frontend/                   # Web user interface (planned)
-├── .github/workflows/          # CI workflows (planned)
+├── frontend/                   # Next.js, TypeScript, and Tailwind web app
+├── .github/workflows/          # Continuous integration
 ├── .env.example                # Safe template for local configuration
 ├── docker-compose.yml          # Container orchestration configuration
 ├── Dockerfile                  # Container build configuration
@@ -42,12 +42,44 @@ github-repo-rag-assistant/
 - Retrieval: Sentence Transformers and ChromaDB
 - Storage: SQLite
 - LLM: Ollama, with a provider-agnostic design
-- Frontend: Next.js and TypeScript
+- Frontend: Next.js, TypeScript, and Tailwind CSS
 - Tooling: Docker and GitHub Actions
 
 ## Status
 
-Stage 2 implements GitHub repository URL validation, metadata lookup, commit-pinned bounded archive download, safe extraction, and filtering and reading of repository text files. Epic 3 adds language-aware chunking and a local Chroma index. Epic 4 adds normalized embeddings, a concurrency-safe vector-store interface, SQLite repository deduplication, and a failure-safe ingestion pipeline. The answer endpoint and frontend remain in progress.
+Stage 2 implements GitHub repository URL validation, metadata lookup, commit-pinned bounded archive download, safe extraction, and filtering and reading of repository text files. Epic 3 adds language-aware chunking and a local Chroma index. Epic 4 adds normalized embeddings, a concurrency-safe vector-store interface, SQLite repository deduplication, and a failure-safe ingestion pipeline. The FastAPI backend exposes repository ingestion and question-answering endpoints; the Next.js frontend is in `frontend/`.
+
+## Frontend (Epic 8)
+
+The frontend lets you submit a public GitHub repository, follow its indexing status, retry failed indexing, and ask questions about repositories that are ready. Answers render safe Markdown and show citations linked to the indexed commit and source lines. The browser stores only the current repository ID in local storage.
+
+Start the backend from `backend/`:
+
+```powershell
+uvicorn app.main:app --reload --port 8000
+```
+
+In a second terminal, start the frontend:
+
+```powershell
+cd frontend
+npm ci
+Copy-Item .env.example .env.local
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). The default API URL is `http://localhost:8000`. Set `NEXT_PUBLIC_API_BASE_URL` in `frontend/.env.local` when the backend is hosted elsewhere. The backend must allow the frontend's origin in `CORS_ORIGINS` (the default is `http://localhost:3000`).
+
+Before deploying, set `NEXT_PUBLIC_API_BASE_URL` to the publicly reachable HTTPS backend URL in the frontend hosting provider and add the deployed frontend origin to the backend's `CORS_ORIGINS`. Never put backend secrets in `NEXT_PUBLIC_*` variables. For Vercel, import the repository, set the project root to `frontend`, and configure the API URL in Project Settings → Environment Variables. Deployments use the `npm run build` script.
+
+Frontend checks, run from `frontend/`:
+
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
 
 ### Epic 3 (chunking and vector indexing)
 
@@ -101,3 +133,127 @@ python -m pytest -m integration tests/ingestion/test_live_integration.py
 ```
 
 This test requires internet access and uses GitHub's unauthenticated API. Keep it excluded from CI and the default test run.
+# GitHub Repo RAG Assistant
+
+Paste a public GitHub repository URL, let the app index it, then ask questions about the code and documentation. Answers include file and line citations, and the app returns a not-found response instead of inventing an answer.
+
+[![CI](https://github.com/sheikhmehreen/github-repo-rag-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/sheikhmehreen/github-repo-rag-assistant/actions/workflows/ci.yml)
+
+- Live demo: Add the Vercel production URL here
+- API docs: Add the backend `/docs` URL here
+- 90-second walkthrough: Add the demo GIF or video URL here
+
+> Deployment is pending host credentials and a public Vercel URL.
+
+## What it does
+
+1. Validates a public GitHub repository URL.
+2. Reads repository metadata and downloads the archive with extraction limits.
+3. Filters and chunks source files, creates MiniLM embeddings, and stores a per-repository ChromaDB collection.
+4. Retrieves relevant chunks and asks the configured LLM to answer only from that context.
+5. Returns citations or a not-found answer when the repository does not contain the answer.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[User browser] --> FE[Next.js frontend on Vercel]
+  FE -->|HTTPS JSON| API[FastAPI container]
+  subgraph Host[Docker host]
+    API --> JOB[Background ingestion]
+    JOB --> GH[(GitHub API and archive)]
+    JOB --> EMB[MiniLM embeddings on CPU]
+    EMB --> CH[(ChromaDB)]
+    API --> RET[LangChain retrieval]
+    RET --> CH
+    API --> DB[(SQLite records)]
+  end
+  RET --> LLM[Hosted or local LLM]
+  GHA[GitHub Actions CI and CD] -->|push image| GHCR[GHCR]
+  GHCR -->|deploy hook| Host
+```
+
+## Tech stack
+
+| Area | Choice |
+|---|---|
+| Language and API | Python 3.12, FastAPI, Pydantic |
+| RAG | LangChain, sentence-transformers MiniLM-L6-v2 |
+| Vector store | ChromaDB |
+| Records | SQLite |
+| Frontend | Next.js, React, TypeScript, Tailwind CSS |
+| Delivery | Docker, GitHub Actions, GHCR, Vercel |
+
+## Run locally
+
+```powershell
+Copy-Item .env.example .env
+docker compose up --build
+curl.exe http://localhost:8000/health
+```
+
+Frontend:
+
+```powershell
+cd frontend
+Copy-Item .env.example .env.local
+npm ci
+npm run dev
+```
+
+Backend without Docker:
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r ..\requirements.txt -r ..\requirements-dev.txt fastapi uvicorn pydantic-settings
+uvicorn app.main:app --reload
+```
+
+## Configuration
+
+| Variable | Purpose | Secret |
+|---|---|---|
+| `GITHUB_TOKEN` | Raises the GitHub API rate limit | yes |
+| `HOSTED_LLM_API_KEY` | Hosted LLM key | yes |
+| `CORS_ORIGINS` | Allowed frontend origins | no |
+| `DATA_DIR`, `CHROMA_PERSIST_DIR`, `SQLITE_PATH`, `INGESTION_TEMP_DIR` | Container state paths | no |
+| `NEXT_PUBLIC_API_BASE_URL` | Frontend backend URL | no |
+
+## Limits
+
+- Maximum repository size: 51,200 KB
+- Maximum archive: 52,428,800 bytes
+- Maximum extracted bytes: 209,715,200
+- Maximum files: 2,000
+- Maximum file size: 1,048,576 bytes
+- Ingestion deadline: 300 seconds
+- Maximum question length: 1,000 characters
+- Public repositories only
+
+## Security and quality
+
+- Archive extraction rejects unsafe paths and enforces size limits.
+- The container runs as UID 10001 and excludes `.env` and local data.
+- CORS is explicit and API rate limits are enabled.
+- Pull requests run Ruff, pytest, frontend lint/build, Docker smoke testing, and dependency scanning.
+- Dependabot monitors pip, Docker, npm, and GitHub Actions dependencies.
+
+## Testing
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\ruff.exe check . ..\scripts
+```
+
+The live test harness is in `scripts/live_test.py`; the report template is at [docs/LIVE_TEST.md](docs/LIVE_TEST.md).
+
+## CI/CD
+
+Pull requests are checked before merge. A merge to `main` builds and publishes `latest` and `sha-<7 chars>` images to GHCR, calls the configured host deploy hook, and performs a live health check. Vercel deploys the frontend. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) and [docs/adr/0001-backend-hosting.md](docs/adr/0001-backend-hosting.md).
+
+## License
+
+MIT
