@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 import pytest
+
 from app.database.models import RepoStatus
 from app.database.repository import RepoRepository
 from app.ingestion.pipeline import (

@@ -1,10 +1,11 @@
 import pytest
+from langchain_core.embeddings import DeterministicFakeEmbedding
+
 from app.rag.chunker import RepoChunker
 from app.rag.errors import IndexingError
 from app.rag.indexer import IndexingService
 from app.rag.models import SourceFile
 from app.rag.vector_store import RepoVectorStore
-from langchain_core.embeddings import DeterministicFakeEmbedding
 
 
 def build(tmp_path, max_chunks: int = 5000):

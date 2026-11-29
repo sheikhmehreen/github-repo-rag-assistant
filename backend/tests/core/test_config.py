@@ -1,8 +1,9 @@
 """Tests for application settings used by Epic 2 ingestion."""
 
 import pytest
-from app.core.config import PROJECT_ROOT, Settings
 from pydantic import ValidationError
+
+from app.core.config import PROJECT_ROOT, Settings
 
 
 def test_epic_two_limits_have_bounded_defaults() -> None:

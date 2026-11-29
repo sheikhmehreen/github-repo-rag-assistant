@@ -1,4 +1,5 @@
 import pytest
+
 from app.generation.prompt_builder import NOT_FOUND_ANSWER, SYSTEM_PROMPT, PromptBuilder
 from app.retrieval.retriever import RetrievedChunk
 

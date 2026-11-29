@@ -2,6 +2,7 @@ import threading
 import time
 
 import pytest
+
 from app.retrieval.vector_store import (
     ChromaVectorStore,
     CollectionNotFoundError,

@@ -1,5 +1,6 @@
 import numpy as np
 import pytest
+
 from app.retrieval.embedding_service import EMBEDDING_DIMENSION, EmbeddingService
 
 

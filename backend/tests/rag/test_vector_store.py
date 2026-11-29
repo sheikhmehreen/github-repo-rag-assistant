@@ -1,10 +1,11 @@
 import re
 
 import pytest
+from langchain_core.embeddings import DeterministicFakeEmbedding
+
 from app.rag.chunker import RepoChunker
 from app.rag.models import SourceFile
 from app.rag.vector_store import RepoVectorStore
-from langchain_core.embeddings import DeterministicFakeEmbedding
 
 
 @pytest.fixture

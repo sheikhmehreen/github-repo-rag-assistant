@@ -39,6 +39,13 @@ def test_entrypoint_has_shebang_and_unix_line_endings():
     assert b"\r" not in raw
 
 
+def test_entrypoint_does_not_trust_unverified_forwarded_client_headers():
+    dockerfile = _text(BACKEND / "Dockerfile")
+    entrypoint = _text(BACKEND / "docker-entrypoint.sh")
+    assert "FORWARDED_ALLOW_IPS=*" not in dockerfile
+    assert "--proxy-headers" not in entrypoint
+
+
 def test_dockerignore_excludes_env_files():
     lines = {line.strip() for line in _text(BACKEND / ".dockerignore").splitlines()}
     assert ".env" in lines

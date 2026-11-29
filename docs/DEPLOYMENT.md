@@ -23,6 +23,8 @@ Never put a secret in a variable exposed to Next.js.
 
 All state lives under `/data`: ChromaDB under `/data/chroma`, SQLite at `/data/sqlite/repos.db`, and temporary files under `/data/tmp`.
 
+Run one backend instance with the persistent `/data` volume. The current SQLite index and in-memory rate limiter are single-instance; do not scale horizontally. On startup, unfinished API ingestion jobs are returned to the queue. Uvicorn does not trust forwarded client-address headers, so requests arriving through the host proxy share its rate-limit bucket.
+
 | Host setup | Restart/redeploy |
 |---|---|
 | Persistent volume at `/data` | State survives |

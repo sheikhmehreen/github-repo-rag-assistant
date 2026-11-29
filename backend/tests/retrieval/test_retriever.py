@@ -1,6 +1,7 @@
 import math
 
 import pytest
+
 from app.retrieval.retriever import RawHit, Retriever
 
 QUESTION_VECTORS = {
@@ -59,6 +60,32 @@ def test_relevant_chunk_is_returned():
 def test_unrelated_question_returns_empty():
     retriever, _, _ = _retriever()
     assert retriever.retrieve("repo-1", "what is the weather today?") == []
+
+
+def test_near_threshold_readme_is_used_as_fallback():
+    class StaticSearch:
+        def query(self, _repo_id, _embedding, _top_k):
+            return [
+                RawHit("license text", "LICENSE", 1, 5, distance=0.79),
+                RawHit("project purpose", "README.md", 1, 3, distance=0.796),
+            ]
+
+    retriever = Retriever(lambda _question: [1.0], StaticSearch(), min_similarity=0.29)
+
+    result = retriever.retrieve("repo-1", "what is this project for?")
+
+    assert [chunk.path for chunk in result] == ["README.md"]
+    assert result[0].similarity == pytest.approx(0.204)
+
+
+def test_readme_fallback_rejects_scores_below_its_floor():
+    class StaticSearch:
+        def query(self, _repo_id, _embedding, _top_k):
+            return [RawHit("unrelated README", "README.md", 1, 3, distance=0.81)]
+
+    retriever = Retriever(lambda _question: [1.0], StaticSearch(), min_similarity=0.29)
+
+    assert retriever.retrieve("repo-1", "unrelated question") == []
 
 
 def test_threshold_changes_results():

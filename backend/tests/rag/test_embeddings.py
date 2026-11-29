@@ -1,5 +1,6 @@
 import langchain_huggingface
 import pytest
+
 from app.rag.embeddings import build_embeddings
 from app.rag.errors import EmbeddingError
 
