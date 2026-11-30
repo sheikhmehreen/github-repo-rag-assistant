@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
+from app.core.stage_timing import StageRecorder
 from app.database.models import RepoRecord
 from app.database.repository import RepoRepository, SubmitResult
 from app.ingestion.legacy_pipeline import IngestionResult, ingest_repository
@@ -147,6 +148,7 @@ class IngestionPipeline:
         collection = collection_name_for(repo_id)
         deadline = _Deadline(config.timeout_seconds)
         workdir = self._make_workdir()
+        recorder = StageRecorder(f"{record.owner}/{record.name}")
         step = "start"
         try:
             deps.repository.mark_processing(repo_id)
@@ -154,70 +156,82 @@ class IngestionPipeline:
 
             step = "download"
             deadline.check(step)
-            archive = deps.download_archive(
-                record.owner,
-                record.name,
-                record.commit_sha,
-                workdir,
-                deadline.remaining(),
-            )
+            with recorder.stage("download"):
+                archive = deps.download_archive(
+                    record.owner,
+                    record.name,
+                    record.commit_sha,
+                    workdir,
+                    deadline.remaining(),
+                )
 
             step = "extract"
             deadline.check(step)
-            root = deps.extract_archive(archive, workdir / "src")
+            with recorder.stage("processing"):
+                root = deps.extract_archive(archive, workdir / "src")
 
             step = "filter"
             deadline.check(step)
-            paths = list(deps.list_files(root))
+            with recorder.stage("processing"):
+                paths = list(deps.list_files(root))
             if not paths:
                 raise IngestionError(step, "no indexable files found")
 
             step = "read"
             sources: list[SourceFile] = []
-            for path in paths:
-                deadline.check(step)
-                source = deps.read_file(root, path)
-                if source is not None:
-                    sources.append(source)
+            with recorder.stage("processing"):
+                for path in paths:
+                    deadline.check(step)
+                    source = deps.read_file(root, path)
+                    if source is not None:
+                        sources.append(source)
             if not sources:
                 raise IngestionError(step, "no readable text files found")
+            recorder.count("files_kept", len(paths))
+            recorder.count("files_read", len(sources))
 
             step = "chunk"
             chunks: list[Chunk] = []
-            for source in sources:
-                deadline.check(step)
-                chunks.extend(deps.chunk_file(source))
-                if len(chunks) > config.max_chunks:
-                    raise RepoTooLargeError(
-                        step, f"more than {config.max_chunks} chunks"
-                    )
+            with recorder.stage("chunking"):
+                for source in sources:
+                    deadline.check(step)
+                    chunks.extend(deps.chunk_file(source))
+                    if len(chunks) > config.max_chunks:
+                        raise RepoTooLargeError(
+                            step, f"more than {config.max_chunks} chunks"
+                        )
             if not chunks:
                 raise IngestionError(step, "no chunks produced")
+            recorder.count("chunks", len(chunks))
 
             for start in range(0, len(chunks), config.embed_batch_size):
                 batch = chunks[start : start + config.embed_batch_size]
                 step = "embed"
                 deadline.check(step)
-                vectors = deps.embedder.embed_documents([chunk.text for chunk in batch])
+                with recorder.stage("embedding"):
+                    vectors = deps.embedder.embed_documents(
+                        [chunk.text for chunk in batch]
+                    )
                 if len(vectors) != len(batch):
                     raise ValueError("embedder returned a different number of vectors")
 
                 step = "store"
                 deadline.check(step)
-                deps.vector_store.add_chunks(
-                    collection,
-                    ids=[f"c{start + index:07d}" for index in range(len(batch))],
-                    texts=[chunk.text for chunk in batch],
-                    embeddings=vectors,
-                    metadatas=[
-                        {
-                            "file_path": chunk.file_path,
-                            "start_line": chunk.start_line,
-                            "end_line": chunk.end_line,
-                        }
-                        for chunk in batch
-                    ],
-                )
+                with recorder.stage("insertion"):
+                    deps.vector_store.add_chunks(
+                        collection,
+                        ids=[f"c{start + index:07d}" for index in range(len(batch))],
+                        texts=[chunk.text for chunk in batch],
+                        embeddings=vectors,
+                        metadatas=[
+                            {
+                                "file_path": chunk.file_path,
+                                "start_line": chunk.start_line,
+                                "end_line": chunk.end_line,
+                            }
+                            for chunk in batch
+                        ],
+                    )
 
             step = "finalize"
             done = deps.repository.mark_ready(
@@ -230,6 +244,7 @@ class IngestionPipeline:
         except Exception as exc:  # noqa: BLE001 - every claimed job must be marked failed
             return self._fail(repo_id, collection, step, exc)
         finally:
+            recorder.flush()
             _remove_tree(workdir)
 
     def ingest(self, url: str) -> RepoRecord:
@@ -238,6 +253,19 @@ class IngestionPipeline:
         if not submission.claimed:
             return submission.record
         return self.run(submission.record)
+
+    def run_registered(self, repo_id: str) -> RepoRecord:
+        """Fetch repository metadata and run a job already registered by the API."""
+        record = self._deps.repository.get(repo_id)
+        info = self._deps.fetch_metadata(record.owner, record.name)
+        if info.size_kb > self._config.max_repo_size_kb:
+            raise RepoTooLargeError(
+                "limits",
+                f"repository is {info.size_kb} KB, the limit is "
+                f"{self._config.max_repo_size_kb} KB",
+            )
+        record = self._deps.repository.update_commit_sha(repo_id, info.commit_sha)
+        return self.run(record)
 
     def _make_workdir(self) -> Path:
         root = self._config.temp_root

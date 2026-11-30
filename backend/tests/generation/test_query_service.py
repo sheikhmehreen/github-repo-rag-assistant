@@ -1,4 +1,5 @@
 import pytest
+
 from app.core.config import Settings
 from app.database.models import RepoStatus
 from app.database.repository import RepoNotFoundError as DatabaseNotFound

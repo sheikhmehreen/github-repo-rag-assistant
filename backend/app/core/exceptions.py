@@ -18,10 +18,42 @@ class AppError(Exception):
         message: str | None = None,
         *,
         context: dict[str, Any] | None = None,
+        headers: dict[str, str] | None = None,
     ) -> None:
         self.message = message or self.default_message
         self.context = context or {}
+        self.headers = headers
         super().__init__(self.message)
+
+
+class InvalidRepoUrlError(AppError):
+    code = "INVALID_REPO_URL"
+    default_message = "Enter a public GitHub repository URL."
+    status_code = 400
+
+
+class RetryNotAllowedError(AppError):
+    code = "RETRY_NOT_ALLOWED"
+    default_message = "Only failed repositories can be retried."
+    status_code = 409
+
+
+class RepoNotReadyError(AppError):
+    code = "REPO_NOT_READY"
+    default_message = "This repository is not ready for questions yet."
+    status_code = 409
+
+
+class QuestionTooLongError(AppError):
+    code = "QUESTION_TOO_LONG"
+    default_message = "The question is too long."
+    status_code = 422
+
+
+class RateLimitExceededError(AppError):
+    code = "RATE_LIMITED"
+    default_message = "Too many requests. Please wait a moment and try again."
+    status_code = 429
 
 
 class InvalidUrlError(AppError):

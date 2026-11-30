@@ -11,4 +11,4 @@ for d in "$DATA_DIR/chroma" "$DATA_DIR/sqlite" "$DATA_DIR/tmp"; do
   fi
 done
 
-exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}" --workers 1 --proxy-headers --no-server-header
+exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}" --workers 1 --no-server-header

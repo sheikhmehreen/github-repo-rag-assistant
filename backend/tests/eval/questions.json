@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "repos": {
+    "kennethreitz/records": {"url": "https://github.com/kennethreitz/records", "size": "small"},
+    "pallets/flask": {"url": "https://github.com/pallets/flask", "size": "medium"},
+    "jlevy/the-art-of-command-line": {"url": "https://github.com/jlevy/the-art-of-command-line", "size": "docs-heavy"}
+  },
+  "questions": [
+    {"id":"rec-01","repo":"kennethreitz/records","answerable":true,"question":"Which class represents a single row returned by a query?","expected_files":["records.py"],"expected_keywords":["Record"]},
+    {"id":"rec-02","repo":"kennethreitz/records","answerable":true,"question":"How do I export query results to other formats such as CSV or JSON?","expected_files":["records.py","README.md"],"expected_keywords":["export","csv","tablib"]},
+    {"id":"rec-03","repo":"kennethreitz/records","answerable":true,"question":"Which library does Records use to connect to the database?","expected_files":["records.py","setup.py","pyproject.toml","README.md"],"expected_keywords":["sqlalchemy"]},
+    {"id":"rec-04","repo":"kennethreitz/records","answerable":true,"question":"What does the RecordCollection class do?","expected_files":["records.py"],"expected_keywords":["RecordCollection","collection","rows"]},
+    {"id":"rec-05","repo":"kennethreitz/records","answerable":true,"question":"How do I run a query with bound parameters?","expected_files":["README.md","records.py"],"expected_keywords":["query","param"]},
+    {"id":"rec-06","repo":"kennethreitz/records","answerable":false,"question":"How many times was this package downloaded from PyPI last month?","notes":"Not in the repository."},
+    {"id":"rec-07","repo":"kennethreitz/records","answerable":false,"question":"Which cloud region hosts the project's production database?","notes":"Not in the repository."},
+    {"id":"fla-01","repo":"pallets/flask","answerable":true,"question":"Where is the add_url_rule method that registers a URL rule defined?","expected_files":["app.py","sansio/app.py"],"expected_keywords":["add_url_rule"]},
+    {"id":"fla-02","repo":"pallets/flask","answerable":true,"question":"How does Flask manage the request context during a request?","expected_files":["ctx.py"],"expected_keywords":["RequestContext","context","push"]},
+    {"id":"fla-03","repo":"pallets/flask","answerable":true,"question":"What is a Blueprint and how do I register one on an application?","expected_files":["blueprints.py","sansio/blueprints.py","app.py"],"expected_keywords":["register_blueprint","blueprint"]},
+    {"id":"fla-04","repo":"pallets/flask","answerable":true,"question":"How does the flask command line find my application?","expected_files":["cli.py"],"expected_keywords":["FLASK_APP","--app","wsgi.py"]},
+    {"id":"fla-05","repo":"pallets/flask","answerable":true,"question":"How are sessions stored by default?","expected_files":["sessions.py"],"expected_keywords":["cookie","SecureCookieSession"]},
+    {"id":"fla-06","repo":"pallets/flask","answerable":true,"question":"How does Flask render a Jinja template?","expected_files":["templating.py"],"expected_keywords":["render_template","jinja"]},
+    {"id":"fla-07","repo":"pallets/flask","answerable":true,"question":"How can I load configuration from a Python file or object?","expected_files":["config.py"],"expected_keywords":["from_pyfile","from_object"]},
+    {"id":"fla-08","repo":"pallets/flask","answerable":true,"question":"What does the jsonify function do?","expected_files":["json/__init__.py","json/provider.py"],"expected_keywords":["jsonify","json","response"]},
+    {"id":"fla-09","repo":"pallets/flask","answerable":false,"question":"How much does Flask enterprise support cost per year?","notes":"Not in the repository."},
+    {"id":"fla-10","repo":"pallets/flask","answerable":false,"question":"Who is the current CEO of the company that owns Flask?","notes":"Not in the repository."},
+    {"id":"art-01","repo":"jlevy/the-art-of-command-line","answerable":true,"question":"How do I find files by name recursively?","expected_files":["README.md"],"expected_keywords":["find"]},
+    {"id":"art-02","repo":"jlevy/the-art-of-command-line","answerable":true,"question":"Which tools does the guide mention for checking disk usage?","expected_files":["README.md"],"expected_keywords":["du","ncdu"]},
+    {"id":"art-03","repo":"jlevy/the-art-of-command-line","answerable":true,"question":"How can I see which process is listening on a port?","expected_files":["README.md"],"expected_keywords":["lsof","ss","netstat"]},
+    {"id":"art-04","repo":"jlevy/the-art-of-command-line","answerable":true,"question":"What does the guide recommend for working with JSON on the command line?","expected_files":["README.md"],"expected_keywords":["jq"]},
+    {"id":"art-05","repo":"jlevy/the-art-of-command-line","answerable":true,"question":"What does the guide say about using xargs?","expected_files":["README.md"],"expected_keywords":["xargs"]},
+    {"id":"art-06","repo":"jlevy/the-art-of-command-line","answerable":true,"question":"Which translation README files are linked at the top of the guide?","expected_files":["README.md"],"expected_keywords":["README-es.md","README-fr.md","README-ja.md","README-zh.md"]},
+    {"id":"art-07","repo":"jlevy/the-art-of-command-line","answerable":false,"question":"Which Linux distribution does the author use on their own laptop?","notes":"Not in the repository."},
+    {"id":"art-08","repo":"jlevy/the-art-of-command-line","answerable":false,"question":"How many GitHub stars will this repository have next year?","notes":"Not in the repository."}
+  ]
+}

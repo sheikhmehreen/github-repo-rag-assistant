@@ -92,6 +92,108 @@ class RepoRepository:
         with self._connection() as connection:
             return self._fetch(connection, repo_id)
 
+    def create_api_record(self, owner: str, name: str) -> tuple[RepoRecord, bool]:
+        """Create an API-visible pending record before metadata lookup begins."""
+        owner, name = owner.lower(), name.lower()
+        now = _now()
+        with self._transaction() as connection:
+            row = connection.execute(
+                "SELECT * FROM repos WHERE owner = ? AND name = ? "
+                "ORDER BY updated_at DESC LIMIT 1",
+                (owner, name),
+            ).fetchone()
+            if row is not None:
+                record = _row_to_record(row)
+                if (
+                    record.status in (RepoStatus.PENDING, RepoStatus.PROCESSING)
+                    and self._can_retry(record, now)
+                ):
+                    cursor = connection.execute(
+                        "UPDATE repos SET status = ?, error = NULL, files_count = 0, "
+                        "chunks_count = 0, updated_at = ? "
+                        "WHERE repo_id = ? AND status = ? AND updated_at = ?",
+                        (
+                            RepoStatus.PENDING.value,
+                            now.isoformat(),
+                            record.repo_id,
+                            record.status.value,
+                            record.updated_at,
+                        ),
+                    )
+                    if cursor.rowcount == 1:
+                        return self._fetch(connection, record.repo_id), True
+                return record, False
+
+            repo_id = uuid.uuid4().hex
+            stamp = now.isoformat()
+            connection.execute(
+                "INSERT INTO repos "
+                "(repo_id, url, owner, name, commit_sha, status, created_at, updated_at) "
+                "VALUES (?, ?, ?, ?, '', ?, ?, ?)",
+                (
+                    repo_id,
+                    f"https://github.com/{owner}/{name}",
+                    owner,
+                    name,
+                    RepoStatus.PENDING.value,
+                    stamp,
+                    stamp,
+                ),
+            )
+            return self._fetch(connection, repo_id), True
+
+    def recover_interrupted_api_jobs(self) -> list[str]:
+        """Reset unfinished API jobs after this single-worker process restarts."""
+        with self._transaction() as connection:
+            rows = connection.execute(
+                "SELECT repo_id, status FROM repos WHERE status IN (?, ?)",
+                (RepoStatus.PENDING.value, RepoStatus.PROCESSING.value),
+            ).fetchall()
+            stamp = _now().isoformat()
+            recovered: list[str] = []
+            for row in rows:
+                cursor = connection.execute(
+                    "UPDATE repos SET status = ?, error = NULL, files_count = 0, "
+                    "chunks_count = 0, updated_at = ? "
+                    "WHERE repo_id = ? AND status = ?",
+                    (
+                        RepoStatus.PENDING.value,
+                        stamp,
+                        row["repo_id"],
+                        row["status"],
+                    ),
+                )
+                if cursor.rowcount == 1:
+                    recovered.append(row["repo_id"])
+            return recovered
+
+    def update_commit_sha(self, repo_id: str, commit_sha: str) -> RepoRecord:
+        """Attach fetched metadata to a previously created API record."""
+        with self._transaction() as connection:
+            cursor = connection.execute(
+                "UPDATE repos SET commit_sha = ?, updated_at = ? WHERE repo_id = ?",
+                (commit_sha, _now().isoformat(), repo_id),
+            )
+            if cursor.rowcount == 0:
+                raise RepoNotFoundError(repo_id)
+            return self._fetch(connection, repo_id)
+
+    def reset_failed(self, repo_id: str) -> bool:
+        """Atomically reset only a failed job so concurrent retries cannot win twice."""
+        with self._transaction() as connection:
+            cursor = connection.execute(
+                "UPDATE repos SET status = ?, error = NULL, files_count = 0, "
+                "chunks_count = 0, updated_at = ? "
+                "WHERE repo_id = ? AND status = ?",
+                (
+                    RepoStatus.PENDING.value,
+                    _now().isoformat(),
+                    repo_id,
+                    RepoStatus.FAILED.value,
+                ),
+            )
+            return cursor.rowcount == 1
+
     def submit(
         self, *, url: str, owner: str, name: str, commit_sha: str
     ) -> SubmitResult:
@@ -159,11 +261,31 @@ class RepoRepository:
     def mark_failed(self, repo_id: str, error: str) -> RepoRecord:
         return self._set_status(repo_id, RepoStatus.FAILED, error=error)
 
+    def set_job_state(
+        self,
+        repo_id: str,
+        status: RepoStatus,
+        *,
+        commit_sha: str | None = None,
+        files_count: int | None = None,
+        chunks_count: int | None = None,
+        error: str | None = None,
+    ) -> RepoRecord:
+        return self._set_status(
+            repo_id,
+            status,
+            commit_sha=commit_sha,
+            files_count=files_count,
+            chunks_count=chunks_count,
+            error=error,
+        )
+
     def _set_status(
         self,
         repo_id: str,
         status: RepoStatus,
         *,
+        commit_sha: str | None = None,
         files_count: int | None = None,
         chunks_count: int | None = None,
         error: str | None = None,
@@ -172,12 +294,14 @@ class RepoRepository:
         with self._transaction() as connection:
             cursor = connection.execute(
                 "UPDATE repos SET status = ?, error = ?, "
+                "commit_sha = COALESCE(?, commit_sha), "
                 "files_count = COALESCE(?, files_count), "
                 "chunks_count = COALESCE(?, chunks_count), updated_at = ? "
                 "WHERE repo_id = ?",
                 (
                     status.value,
                     stored_error,
+                    commit_sha,
                     files_count,
                     chunks_count,
                     _now().isoformat(),

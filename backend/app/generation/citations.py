@@ -12,6 +12,8 @@ class Citation:
     path: str
     start_line: int
     end_line: int
+    snippet: str = ""
+    score: float | None = None
 
     @property
     def label(self) -> str:
@@ -28,5 +30,11 @@ class CitationBuilder:
             key = (chunk.path, chunk.start_line, chunk.end_line)
             if key not in seen:
                 seen.add(key)
-                citations.append(Citation(*key))
+                citations.append(
+                    Citation(
+                        *key,
+                        snippet=chunk.text,
+                        score=chunk.similarity,
+                    )
+                )
         return citations

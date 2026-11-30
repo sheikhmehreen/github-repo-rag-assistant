@@ -56,6 +56,9 @@ class Settings(BaseSettings):
     max_question_length: int = Field(default=1000, gt=0)
     max_question_chars: int = Field(default=1000, ge=1)
     max_prompt_chars: int = Field(default=12_000, ge=2000)
+    cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
+    rate_limit_ingest_per_minute: int = Field(default=5, gt=0)
+    rate_limit_query_per_minute: int = Field(default=20, gt=0)
 
     # Cosine SIMILARITY
     retrieval_score_threshold: float = Field(default=0.29, ge=-1.0, le=1.0)

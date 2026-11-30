@@ -10,10 +10,12 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from pathlib import PurePosixPath
 from typing import Protocol
 
 logger = logging.getLogger(__name__)
 MAX_TOP_K = 20
+README_FALLBACK_MIN_SIMILARITY = 0.20
 
 
 @dataclass(frozen=True)
@@ -107,6 +109,13 @@ class Retriever:
             for hit in hits
         ]
         passed = [chunk for chunk in chunks if chunk.similarity >= threshold]
+        if not passed and min_similarity is None:
+            passed = [
+                chunk
+                for chunk in chunks
+                if _is_readme(chunk.path)
+                and chunk.similarity >= README_FALLBACK_MIN_SIMILARITY
+            ]
         passed.sort(key=lambda chunk: chunk.similarity, reverse=True)
         logger.info(
             "retrieval repo_id=%s fetched=%d passed=%d threshold=%.2f",
@@ -116,3 +125,8 @@ class Retriever:
             threshold,
         )
         return passed[:k]
+
+
+def _is_readme(path: str) -> bool:
+    filename = PurePosixPath(path.replace("\\", "/")).name.casefold()
+    return filename == "readme" or filename.startswith("readme.")

@@ -3,6 +3,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
+
 from app.database.models import RepoStatus
 from app.database.repository import RepoNotFoundError, RepoRepository
 
@@ -88,6 +89,35 @@ def test_stale_processing_job_can_be_reclaimed(tmp_path) -> None:
     assert repo.submit(**JOB).claimed
 
 
+def test_api_resubmission_reclaims_stale_processing_job(tmp_path) -> None:
+    repo = RepoRepository(tmp_path / "repos.db", stale_after_seconds=0)
+    record, created = repo.create_api_record("octo", "cat")
+    assert created
+    repo.mark_processing(record.repo_id)
+    time.sleep(0.01)
+
+    recovered, claimed = repo.create_api_record("octo", "cat")
+
+    assert claimed
+    assert recovered.repo_id == record.repo_id
+    assert recovered.status is RepoStatus.PENDING
+
+
+def test_recover_interrupted_api_jobs_resets_pending_and_processing(tmp_path) -> None:
+    db_path = tmp_path / "repos.db"
+    repo = RepoRepository(db_path)
+    pending, _ = repo.create_api_record("octo", "pending")
+    processing, _ = repo.create_api_record("octo", "processing")
+    repo.mark_processing(processing.repo_id)
+
+    restarted_repo = RepoRepository(db_path)
+    recovered = restarted_repo.recover_interrupted_api_jobs()
+
+    assert set(recovered) == {pending.repo_id, processing.repo_id}
+    assert restarted_repo.get(pending.repo_id).status is RepoStatus.PENDING
+    assert restarted_repo.get(processing.repo_id).status is RepoStatus.PENDING
+
+
 def test_status_changes_persist_across_instances(tmp_path) -> None:
     db = tmp_path / "repos.db"
     first = RepoRepository(db)
@@ -111,3 +141,27 @@ def test_long_errors_are_truncated(repo: RepoRepository) -> None:
     repo_id = repo.submit(**JOB).record.repo_id
     failed = repo.mark_failed(repo_id, "x" * 5000)
     assert len(failed.error) == 1000
+
+
+def test_api_record_is_created_without_fetching_commit_metadata(
+    repo: RepoRepository,
+) -> None:
+    record, created = repo.create_api_record("Octo", "Mini")
+    assert created
+    assert record.status is RepoStatus.PENDING
+    assert record.commit_sha == ""
+    duplicate, created_again = repo.create_api_record("octo", "mini")
+    assert not created_again
+    assert duplicate.repo_id == record.repo_id
+
+
+def test_api_record_can_be_completed_and_failed_job_reset(repo: RepoRepository) -> None:
+    record, _ = repo.create_api_record("octo", "mini")
+    updated = repo.update_commit_sha(record.repo_id, "a" * 40)
+    assert updated.commit_sha == "a" * 40
+    repo.mark_failed(record.repo_id, "retry me")
+    assert repo.reset_failed(record.repo_id)
+    reset = repo.get(record.repo_id)
+    assert reset.status is RepoStatus.PENDING
+    assert reset.error is None
+    assert not repo.reset_failed(record.repo_id)

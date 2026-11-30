@@ -24,6 +24,7 @@ ENV/
 
 node_modules/
 .next/
+*.tsbuildinfo
 out/
 dist/
 coverage/
@@ -47,3 +48,5 @@ temp/
 milestone1-output.txt
 
 snippets/
+backend/tests/eval/results/
+backend/bench_timings.jsonl

@@ -38,6 +38,14 @@ answer. Clearly unrelated France and absent-feature queries remain below the
 cutoff and avoid an LLM call. The hostile-query overlap is documented above
 and is covered by prompt-injection safeguards rather than score tuning.
 
+For the assistant repository itself, the natural-language question "i wanna
+know the purpose of this project" ranked its README overview at 0.204, below
+the primary cutoff. Keep the calibrated global threshold, but when no chunks
+pass it, allow README chunks scoring at least 0.20 as fallback context. The
+answer-generation step still has to support the answer from that context;
+README candidates below 0.20 and low-scoring non-README chunks remain
+excluded.
+
 ## Verification
 
 The full query outcomes and both planted-injection runs are recorded in
