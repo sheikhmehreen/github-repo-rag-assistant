@@ -48,9 +48,11 @@ jobs:
       - name: Dependency scan (pip-audit)
         run: |
           pip install pip-audit "setuptools>=84.1.0"
-          # chromadb PYSEC-2026-311 and PYSEC-2026-3813: no fixed release listed yet.
-          # Revisit when upstream ships a fix.
-          pip-audit --progress-spinner off --ignore-vuln PYSEC-2026-311 --ignore-vuln PYSEC-2026-3813
+          # chromadb PYSEC-2026-311, 3813, 3814, 3815 affect the Chroma HTTP server
+          # (its /api/v2 endpoints and server-side auth). This app uses the embedded
+          # client in-process and never starts that server. No fixed release exists yet.
+          # Remove these ignores once a chromadb version after 1.5.9 is published.
+          pip-audit --progress-spinner off --ignore-vuln PYSEC-2026-311 --ignore-vuln PYSEC-2026-3813 --ignore-vuln PYSEC-2026-3814 --ignore-vuln PYSEC-2026-3815
 
   frontend:
     name: Frontend
@@ -82,7 +84,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
+      - docker/setup-buildx-action@v3
       - name: Build image
         uses: docker/build-push-action@v6
         with:
