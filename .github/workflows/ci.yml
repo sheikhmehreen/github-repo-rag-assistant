@@ -48,7 +48,7 @@ jobs:
       - name: Dependency scan (pip-audit)
         run: |
           pip install pip-audit
-          pip-audit --progress-spinner off -r ../requirements.txt
+          pip-audit --progress-spinner off
 
   frontend:
     name: Frontend
