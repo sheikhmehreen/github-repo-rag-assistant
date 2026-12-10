@@ -7,3 +7,4 @@ sentence-transformers==6.3.0
 numpy==2.5.5
 torch==2.15.0+cpu
 httpx==0.28.1
+filelock>=4.3.0
