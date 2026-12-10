@@ -1,0 +1,1 @@
+{"label": "pallets/click", "stages": {"download": 2.78, "processing": 0.4743, "chunking": 0.341, "embedding": 202.2543, "insertion": 13.1244}, "counts": {"files_kept": 169, "files_read": 164, "chunks": 2054}, "total_s": 218.9741}

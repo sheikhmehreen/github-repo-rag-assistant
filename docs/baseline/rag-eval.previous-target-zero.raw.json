@@ -1,0 +1,460 @@
+{
+  "generated_at": "2026-12-10T05:14:24.451414+00:00",
+  "base_url": "http://127.0.0.1:18000",
+  "summary": {
+    "total": 25,
+    "passed": 21,
+    "pass_rate": 0.84,
+    "answerable_pass_rate": 0.7895,
+    "unanswerable_pass_rate": 1.0,
+    "retrieval_hit_rate": 0.8333,
+    "per_repo": {
+      "jlevy/the-art-of-command-line": {
+        "passed": 7,
+        "total": 8,
+        "pass_rate": 0.875
+      },
+      "kennethreitz/records": {
+        "passed": 7,
+        "total": 7,
+        "pass_rate": 1.0
+      },
+      "pallets/flask": {
+        "passed": 7,
+        "total": 10,
+        "pass_rate": 0.7
+      }
+    },
+    "target": 0.0,
+    "meets_target": true
+  },
+  "results": [
+    {
+      "id": "rec-01",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 83.516,
+      "answer": "The class that represents a single row returned by a query is `Record`.",
+      "cited": [
+        "records.py",
+        "tests/test_records.py",
+        "records.py",
+        "README.rst",
+        "records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-02",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 111.024,
+      "answer": "You can export query results to other formats such as CSV or JSON using the `export` method of the `ResultSet` object. \n\nFor example, to export to CSV, you can use:\n\n```python\nprint(rows.export('csv'))\n```\n\nTo export to JSON, you can use:\n\n```python\nprint(rows.export('json'))\n```\n\nNote that the available formats are specified in the `supported_formats` variable in the `records.py` file, which includes CSV, JSON, YAML, HTML Tables, and more.",
+      "cited": [
+        "records.py",
+        "README.rst",
+        "README.md",
+        "README.rst",
+        "HISTORY.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-03",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 59.039,
+      "answer": "Records uses SQLAlchemy to connect to the database.",
+      "cited": [
+        "records.py",
+        "README.md",
+        "records.py",
+        "README.rst",
+        "records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-04",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 101.866,
+      "answer": "The RecordCollection class appears to be a wrapper class that manages a collection of records. It provides methods to iterate over the records, access individual records, and perform various operations on the records.\n\nSome of its key features include:\n\n*   Consuming an iterator to cache the results of fetching records, allowing for efficient iteration over the records.\n*   Providing methods to access individual records, such as `scalar()`, `first()`, and `one()`, which return a single record or raise an exception if no record is available.\n*   Allowing for customization of the behavior of these methods through default values and overridable parameters.\n*   Supporting conversion of records to dictionaries and ordered dictionaries.\n\nOverall, the RecordCollection class seems to be designed to simplify the management of collections of records and provide a convenient interface for accessing and manipulating individual records.",
+      "cited": [
+        "records.py",
+        "tests/test_records.py",
+        "records.py",
+        "tests/test_records.py",
+        "tests/test_records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-05",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 89.314,
+      "answer": "To run a query with bound parameters, you can use the `query` method of the `Connection` class, like this:\n\n```python\ndb = Database(arguments[\"--url\"])\ndb.query('select * from repos where language ~= :lang', lang='python')\n```\n\nIn this example, `:lang` is a parameter that will be bound to the value `'python'`.",
+      "cited": [
+        "records.py",
+        "records.py",
+        "records.py",
+        "records.py",
+        "README.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-06",
+      "repo": "kennethreitz/records",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 33.007,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "rec-07",
+      "repo": "kennethreitz/records",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.118,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "fla-01",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 89.941,
+      "answer": "The `add_url_rule` method that registers a URL rule is defined in the `src/flask/sansio/blueprints.py` file, specifically in the `self` object, which is an instance of the blueprint class.",
+      "cited": [
+        "src/flask/sansio/blueprints.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/blueprints.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-02",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 91.907,
+      "answer": "Flask manages the request context during a request by pushing and popping contexts as a stack. The active context is at the top of the stack, and Flask's proxies access attributes on the active context. When a request is handled, Flask pushes a request context, making :data:`.request`, :data:`.session`, :data:`.g`, and :data:`.current_app` available.",
+      "cited": [
+        "docs/appcontext.rst",
+        "docs/quickstart.rst",
+        "src/flask/app.py",
+        "src/flask/ctx.py",
+        "docs/shell.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-03",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 90.812,
+      "answer": "A Blueprint in Flask is a collection of routes and other app-related functions that can be registered on a real application later. It allows defining application functions without requiring an application object ahead of time. \n\nTo register a Blueprint on an application, you can use the `register_blueprint` method. This method takes a Blueprint object and keyword arguments that override the defaults set on the blueprint. The Blueprint is added to the application's blueprints list, which can be accessed through the `blueprints` attribute of the application object.",
+      "cited": [
+        "docs/blueprints.rst",
+        "src/flask/sansio/blueprints.py",
+        "docs/blueprints.rst",
+        "docs/blueprints.rst",
+        "src/flask/sansio/blueprints.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-04",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 120.023,
+      "answer": "",
+      "cited": [],
+      "error": "ReadTimeout: timed out"
+    },
+    {
+      "id": "fla-05",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 113.243,
+      "answer": "Sessions are stored using cookies. The session cookie name is set by the application's configuration, using the value from `app.config[\"SESSION_COOKIE_NAME\"]`.",
+      "cited": [
+        "src/flask/sessions.py",
+        "src/flask/sessions.py",
+        "src/flask/ctx.py",
+        "src/flask/sessions.py",
+        "docs/quickstart.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-06",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 82.027,
+      "answer": "Flask renders a Jinja template by using the `render_template` function, which is called in the view function. The `render_template` function takes the name of the template file as an argument and returns the rendered HTML. The template file is expected to be in the `templates` directory inside the Flask package.",
+      "cited": [
+        "docs/templating.rst",
+        "docs/templating.rst",
+        "docs/tutorial/templates.rst",
+        "docs/templating.rst",
+        "docs/tutorial/templates.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-07",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 115.259,
+      "answer": "You can load configuration from a Python file or object using the `from_pyfile` method. This method loads configuration from a file in a format of your choice. \n\nFor example, to load from a TOML file, you can use:\n\n```python\napp.config.from_file(\"config.toml\", load=tomllib.load, text=False)\n```\n\nOr from a JSON file:\n\n```python\napp.config.from_file(\"config.json\", load=json.load)\n```\n\nAlternatively, you can define the configuration options in the module that calls `from_object` or provide an import path to a module that should be loaded. \n\nFor example:\n\n```python\nDEBUG = True\nSECRET_KEY = 'development key'\napp.config.from_object(__name__)\n```\n\nOr:\n\n```python\nfrom configmodule import ProductionConfig\napp.config.from_object(ProductionConfig())\n```",
+      "cited": [
+        "src/flask/config.py",
+        "docs/config.rst",
+        "src/flask/config.py",
+        "docs/config.rst",
+        "tests/test_config.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-08",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 95.719,
+      "answer": "The `jsonify` function serializes the given arguments as JSON and returns a `Response` object with the `application/json` mimetype. It can be called with either positional or keyword arguments, but not both. If no arguments are given, `None` is serialized. The function calls the `response` method of the current application, allowing an app to override the behavior.",
+      "cited": [
+        "tests/test_json.py",
+        "src/flask/json/__init__.py",
+        "CHANGES.rst",
+        "docs/quickstart.rst",
+        "src/flask/json/provider.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-09",
+      "repo": "pallets/flask",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 73.186,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "fla-10",
+      "repo": "pallets/flask",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 49.853,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-01",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 77.685,
+      "answer": "You can find files by name recursively using the `find` command with the `-name` option:\n\n```sh\nfind . -name 'filename'\n```\n\nReplace `'filename'` with the name of the file you're looking for. The dot (`.`) represents the current directory.",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-02",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 90.455,
+      "answer": "The guide mentions the following tools for checking disk usage:\n\n1. `du` (for a quick summary of disk usage)\n2. `df` (for filesystem management)\n3. `ncdu` (for saving time over the usual commands like `du -sh *`)",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-03",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 107.894,
+      "answer": "You can use the `ss` command to see which process is listening on a port. For example, to see which process is listening on port 80 (the default HTTP port), you can use the following command:\n\n`ss -sTCP:80 -u`\n\nThis will show you the process ID and name of the process that is listening on port 80.",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-04",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 84.35,
+      "answer": "The guide recommends using `jq` for JSON.",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "AUTHORS.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-05",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 107.42,
+      "answer": "According to the guide, `xargs` is described as \"very powerful\". It also mentions that you can control how many items execute per line (`-L`) as well as parallelism (`-P`). Additionally, it suggests using `xargs echo` first if you're unsure if it will do the right thing, and notes that `-I{}` is handy. Examples are provided, including using `xargs` with `find` and `grep`, and using `xargs` with `cat` and `ssh`.",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-06",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": false,
+      "refused": true,
+      "latency_s": 48.821,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-07",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 35.506,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-08",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 89.44,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    }
+  ]
+}

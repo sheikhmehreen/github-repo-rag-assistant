@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "repository": "pallets/click",
+      "status": "ready",
+      "files_kept": 169,
+      "files_read": 164,
+      "chunks": 2054,
+      "run": "first run",
+      "trials": 1,
+      "warmup": false,
+      "pipeline_seconds": 218.9741,
+      "api_wall_seconds": 221.2,
+      "stage_seconds": {
+        "download": 2.78,
+        "processing": 0.4743,
+        "chunking": 0.341,
+        "embedding": 202.2543,
+        "insertion": 13.1244
+      },
+      "raw_timing_file": "ingestion-runs/files169-first-run.jsonl"
+    }
+  ],
+  "requested_scales": {
+    "approximately_100_files": "not measured at target scale; the separate 169-file first run is recorded above",
+    "approximately_500_files": "not measured",
+    "approximately_2000_files": "not measured"
+  }
+}
