@@ -1,0 +1,29 @@
+{
+  "source": "rag-eval.incremental.json",
+  "completed_questions": 25,
+  "answerable_questions": 19,
+  "answerable_full_passes": 11,
+  "answer_keyword_hits": {
+    "count": 13,
+    "completed_answerable": 14
+  },
+  "retrieval_hits": {
+    "count": 11,
+    "completed_answerable": 14,
+    "rate": 0.7857
+  },
+  "correct_citations": {
+    "count": 11,
+    "completed_answerable": 14,
+    "note": "The evaluation defines citation correctness using the same expected-file match as retrieval_hit."
+  },
+  "correct_refusals": {
+    "count": 6,
+    "unanswerable_questions": 6
+  },
+  "false_refusals": 1,
+  "median_latency_seconds": 86.733,
+  "slowest_latency_seconds": 120.019,
+  "timeouts": 5,
+  "acceptance_target": "Not applied; the required project pass target is not recorded."
+}
