@@ -68,7 +68,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The default API URL is `http://localhost:8000`. Set `NEXT_PUBLIC_API_BASE_URL` in `frontend/.env.local` when the backend is hosted elsewhere. The backend must allow the frontend's origin in `CORS_ORIGINS` (the default is `http://localhost:3000`).
+Open [http://localhost:3000](http://localhost:3000). Docker Compose exposes the backend at `http://localhost:18000`; direct local backend processes commonly use `http://localhost:8000`. Set `NEXT_PUBLIC_API_BASE_URL` in `frontend/.env.local` when the backend is hosted elsewhere. The backend must allow the frontend's origin in `CORS_ORIGINS` (the default is `http://localhost:3000`).
 
 Before deploying, set `NEXT_PUBLIC_API_BASE_URL` to the publicly reachable HTTPS backend URL in the frontend hosting provider and add the deployed frontend origin to the backend's `CORS_ORIGINS`. Never put backend secrets in `NEXT_PUBLIC_*` variables. For Vercel, import the repository, set the project root to `frontend`, and configure the API URL in Project Settings → Environment Variables. Deployments use the `npm run build` script.
 
