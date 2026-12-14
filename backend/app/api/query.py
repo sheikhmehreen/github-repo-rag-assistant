@@ -36,7 +36,7 @@ def query_repo(
     body: QueryRequest,
     service: RepoServiceDep,
 ) -> QueryResponse:
-    limit = get_settings().max_question_length
+    limit = get_settings().max_question_chars
     if len(body.question) > limit:
         raise QuestionTooLongError(
             f"The question is too long (maximum {limit} characters)."

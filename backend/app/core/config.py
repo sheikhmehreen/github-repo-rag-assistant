@@ -28,7 +28,6 @@ class Settings(BaseSettings):
     debug: bool = False
 
     # Repository limits
-    max_repo_size_mb: int = Field(default=50, gt=0)
     # Epic 2 ingestion limits. Keep the KB value explicit because GitHub's API
     # reports repository size in KB; these settings can all be overridden by env.
     max_repo_size_kb: int = Field(default=51_200, gt=0)
@@ -53,20 +52,15 @@ class Settings(BaseSettings):
     # Retrieval (Epic 5)
     retrieval_top_k: int = Field(default=5, ge=1, le=20)
     retrieval_min_similarity: float = Field(default=0.29, ge=-1.0, le=1.0)
-    max_question_length: int = Field(default=1000, gt=0)
     max_question_chars: int = Field(default=1000, ge=1)
     max_prompt_chars: int = Field(default=12_000, ge=2000)
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
     rate_limit_ingest_per_minute: int = Field(default=5, gt=0)
     rate_limit_query_per_minute: int = Field(default=20, gt=0)
 
-    # Cosine SIMILARITY
-    retrieval_score_threshold: float = Field(default=0.29, ge=-1.0, le=1.0)
-
     # Timeouts (seconds)
     github_api_timeout_seconds: int = Field(default=15, gt=0)
     github_http_timeout_seconds: float = Field(default=15.0, gt=0)
-    repo_download_timeout_seconds: int = Field(default=60, gt=0)
     download_timeout_seconds: float = Field(default=60.0, gt=0)
     ingestion_timeout_seconds: int = Field(default=300, gt=0)
     llm_timeout_seconds: float = Field(default=60.0, gt=0)
@@ -77,8 +71,6 @@ class Settings(BaseSettings):
 
     # LLM settings (Epic 5)
     llm_provider: Literal["ollama", "hosted"] = "ollama"
-    llm_model: str = "llama3.2"
-    llm_base_url: str = "http://localhost:11434"
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "llama3.2:latest"
     hosted_llm_base_url: str = "https://api.groq.com/openai/v1"
@@ -129,15 +121,11 @@ class Settings(BaseSettings):
     def validate_dependencies_and_thresholds(self) -> "Settings":
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("chunk_overlap must be smaller than chunk_size")
-        if self.repo_download_timeout_seconds > self.ingestion_timeout_seconds:
+        if self.download_timeout_seconds > self.ingestion_timeout_seconds:
             raise ValueError("download_timeout cannot exceed ingestion_timeout")
         return self
 
     # Helper Unit Properties
-    @property
-    def max_repo_size_bytes(self) -> int:
-        return self.max_repo_size_mb * 1024 * 1024
-
     @property
     def max_file_size_bytes(self) -> int:
         return self.max_file_size_kb * 1024

@@ -42,7 +42,7 @@ def test_question_length_limit_is_enforced(client):
     repo_id = client.post(
         "/api/repos", json={"url": "https://github.com/pallets/flask"}
     ).json()["repo_id"]
-    question = "x" * (get_settings().max_question_length + 1)
+    question = "x" * (get_settings().max_question_chars + 1)
     response = client.post(f"/api/repos/{repo_id}/query", json={"question": question})
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "question_too_long"
@@ -52,7 +52,7 @@ def test_question_at_the_limit_is_accepted(client):
     repo_id = client.post(
         "/api/repos", json={"url": "https://github.com/pallets/flask"}
     ).json()["repo_id"]
-    question = "x" * get_settings().max_question_length
+    question = "x" * get_settings().max_question_chars
     response = client.post(f"/api/repos/{repo_id}/query", json={"question": question})
     assert response.status_code == 200
 
