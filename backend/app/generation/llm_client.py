@@ -16,7 +16,6 @@ from app.generation.errors import (
     LLMTimeoutError,
 )
 
-
 logger = logging.getLogger(__name__)
 
 
