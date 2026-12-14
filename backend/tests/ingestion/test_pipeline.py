@@ -8,7 +8,7 @@ import pytest
 
 from app.core.exceptions import InvalidUrlError, NoUsableFilesError
 from app.ingestion.github_client import GitHubClient
-from app.ingestion.pipeline import ingest_repository
+from tests.ingestion.legacy_flow import ingest_repository
 
 SHA = "b" * 40
 

@@ -17,7 +17,6 @@ from typing import Protocol
 from app.core.stage_timing import StageRecorder
 from app.database.models import RepoRecord
 from app.database.repository import RepoRepository, SubmitResult
-from app.ingestion.legacy_pipeline import IngestionResult, ingest_repository
 from app.ingestion.types import Chunk, RepoInfo, SourceFile
 from app.retrieval.vector_store import VectorStore, collection_name_for
 
@@ -26,12 +25,10 @@ logger = logging.getLogger(__name__)
 __all__ = [
     "IngestionError",
     "IngestionPipeline",
-    "IngestionResult",
     "IngestionTimeoutError",
     "PipelineConfig",
     "PipelineDeps",
     "RepoTooLargeError",
-    "ingest_repository",
 ]
 
 
