@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-14T11:58:48.031674+00:00",
+  "commit_sha": "ea89dc9033ed8c08eab3c6733f4d62f54e5166cf",
+  "model": "llama3.2:latest",
+  "provider": "ollama",
+  "chunk_size_chars": 1000,
+  "chunk_overlap_chars": 150,
+  "top_k": 5,
+  "max_prompt_chars": 6000,
+  "max_answer_length": 256,
+  "threshold": 0.29,
+  "llm_timeout_s": 60.0,
+  "llm_max_retries": 2,
+  "ingestion_timeout_s": 300,
+  "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "logical_cpus": 8,
+  "os": "Windows-10-10.0.19045-SP0"
+}
