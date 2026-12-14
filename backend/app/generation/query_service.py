@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
@@ -66,21 +67,43 @@ class QueryService:
             raise RepoNotFoundError()
         if status != "ready":
             raise RepoNotReadyError()
-        chunks = self._retriever.retrieve(repo_id, question)
-        logger.info(
-            "query repo_id=%s question_chars=%d retrieved=%d",
-            repo_id,
-            len(question),
-            len(chunks),
-        )
-        if not chunks:
-            return QueryResult(NOT_FOUND_ANSWER, [], False)
-        prompt = self._prompts.build(question, chunks)
-        answer = self._llm.generate(prompt.system, prompt.user)
-        if answer.strip().casefold().startswith(NOT_FOUND_ANSWER.casefold()):
-            return QueryResult(NOT_FOUND_ANSWER, [], False)
-        citations = self._citations.build(prompt.used_chunks)
-        return QueryResult(answer, citations, True)
+        timings: dict[str, float] = {}
+        chunks: list = []
+        outcome = "error"
+        started = time.perf_counter()
+        try:
+            chunks = self._retriever.retrieve(repo_id, question)
+            timings["retrieval_s"] = round(time.perf_counter() - started, 3)
+            if not chunks:
+                outcome = "no_chunks"
+                return QueryResult(NOT_FOUND_ANSWER, [], False)
+            prompt = self._prompts.build(question, chunks)
+            llm_started = time.perf_counter()
+            try:
+                answer = self._llm.generate(prompt.system, prompt.user)
+            finally:
+                timings["llm_s"] = round(time.perf_counter() - llm_started, 3)
+            if answer.strip().casefold().startswith(NOT_FOUND_ANSWER.casefold()):
+                outcome = "not_found"
+                return QueryResult(NOT_FOUND_ANSWER, [], False)
+            citations = self._citations.build(prompt.used_chunks)
+            outcome = "answered"
+            return QueryResult(answer, citations, True)
+        finally:
+            logger.info(
+                "query_timing",
+                extra={
+                    "repo_id": repo_id,
+                    "question_chars": len(question),
+                    "outcome": outcome,
+                    "total_s": round(time.perf_counter() - started, 3),
+                    "chunks": [
+                        {"path": c.path, "score": round(c.similarity, 3)}
+                        for c in chunks
+                    ],
+                    **timings,
+                },
+            )
 
 
 def build_query_service(
@@ -93,8 +116,16 @@ def build_query_service(
 ) -> QueryService:
     from app.retrieval.retriever import Retriever
 
+    def timed_embed(text: str) -> list[float]:
+        started = time.perf_counter()
+        try:
+            return embed_query(text)
+        finally:
+            elapsed = round(time.perf_counter() - started, 3)
+            logger.info("query_embedding", extra={"embed_s": elapsed})
+
     retriever = Retriever(
-        embed_query,
+        timed_embed,
         ChromaVectorSearch(chroma_client, collection_name_for),
         top_k=settings.retrieval_top_k,
         min_similarity=settings.retrieval_min_similarity,
