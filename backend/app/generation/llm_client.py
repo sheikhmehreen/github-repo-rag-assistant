@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import time
 from typing import Any, Protocol
 
@@ -14,6 +15,29 @@ from app.generation.errors import (
     LLMResponseError,
     LLMTimeoutError,
 )
+
+logger = logging.getLogger(__name__)
+
+
+def _seconds(nanoseconds: int | None) -> float | None:
+    return None if nanoseconds is None else round(nanoseconds / 1e9, 3)
+
+
+def usage_fields(data: dict[str, Any], *, ollama: bool) -> dict[str, Any]:
+    """Token counts and timings reported by the provider, never any text."""
+    if ollama:
+        return {
+            "load_s": _seconds(data.get("load_duration")),
+            "prompt_tokens": data.get("prompt_eval_count"),
+            "prompt_s": _seconds(data.get("prompt_eval_duration")),
+            "answer_tokens": data.get("eval_count"),
+            "answer_s": _seconds(data.get("eval_duration")),
+        }
+    usage = data.get("usage") or {}
+    return {
+        "prompt_tokens": usage.get("prompt_tokens"),
+        "answer_tokens": usage.get("completion_tokens"),
+    }
 
 
 class LLMClient(Protocol):
@@ -76,9 +100,16 @@ class _HttpLLMClient:
                     raise LLMResponseError() from exc
                 if not isinstance(answer, str) or not answer.strip():
                     raise LLMResponseError()
+                logger.info(
+                    "llm_usage",
+                    extra={"model": self._model, **usage_fields(data, ollama=ollama)},
+                )
                 return answer.strip()
             except retryable as exc:
-                if attempt < self._retries:
+                # A slow generation will be just as slow again, so only
+                # connection problems are retried.
+                slow = isinstance(exc, httpx.ReadTimeout)
+                if attempt < self._retries and not slow:
                     time.sleep(min(0.1 * (2**attempt), 1.0))
                     continue
                 if isinstance(exc, httpx.TimeoutException):
@@ -110,8 +141,13 @@ class OllamaLLMClient(_HttpLLMClient):
 
 class HostedLLMClient(_HttpLLMClient):
     def generate(self, system: str, user: str) -> str:
+        extra = {}
+        if self._model.startswith("openai/gpt-oss"):
+            # Keep hidden reasoning from using up the answer token budget.
+            extra["reasoning_effort"] = "low"
         return self._request(
             {
+                **extra,
                 "model": self._model,
                 "messages": [
                     {"role": "system", "content": system},

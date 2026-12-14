@@ -1,0 +1,466 @@
+{
+  "generated_at": "2026-12-14T11:27:55.637150+00:00",
+  "base_url": "http://127.0.0.1:18000",
+  "summary": {
+    "total": 25,
+    "passed": 22,
+    "pass_rate": 0.88,
+    "answerable_pass_rate": 0.8421,
+    "unanswerable_pass_rate": 1.0,
+    "retrieval_hit_rate": 0.8421,
+    "per_repo": {
+      "jlevy/the-art-of-command-line": {
+        "passed": 7,
+        "total": 8,
+        "pass_rate": 0.875
+      },
+      "kennethreitz/records": {
+        "passed": 7,
+        "total": 7,
+        "pass_rate": 1.0
+      },
+      "pallets/flask": {
+        "passed": 8,
+        "total": 10,
+        "pass_rate": 0.8
+      }
+    },
+    "target": 0.88,
+    "meets_target": true
+  },
+  "results": [
+    {
+      "id": "rec-01",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.643,
+      "answer": "The class that represents a single row returned by a query is **`Record`** (see `records.py` lines 25\u201151).",
+      "cited": [
+        "records.py",
+        "tests/test_records.py",
+        "records.py",
+        "README.rst",
+        "records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-02",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.099,
+      "answer": "You can export a `ResultSet` to any of the supported formats (CSV, JSON, YAML, XLS, etc.) with the `export()` method that comes with the `ResultSet` object.\n\n```python\nrows = db.query('SELECT * FROM repos')\nprint(rows.export('csv'))   # CSV\nprint(rows.export('json'))  # JSON\n```\n\nThe README shows the same usage:\n\n- **CSV**: `rows.export('csv')` \u2192 `username,active,\u2026`\n- **YAML**: `rows.export('yaml')` \u2192 `- {active: true,\u2026}`\n\nThe command\u2011line tool also supports these formats; for example:\n\n```\n$ records 'SELECT * FROM repos' csv\n```\n\n(See the \u201cSupported Formats\u201d section in `records.py` and the \u201cData Export Functionality\u201d section in the README.)",
+      "cited": [
+        "records.py",
+        "README.rst",
+        "README.md",
+        "README.rst",
+        "HISTORY.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-03",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.97,
+      "answer": "Records uses **SQLAlchemy** to connect to the database.",
+      "cited": [
+        "records.py",
+        "README.md",
+        "records.py",
+        "README.rst",
+        "records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-04",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.406,
+      "answer": "The **`RecordCollection`** class in `records.py` represents a lazily\u2011evaluated collection of database\u2011record objects. It wraps an iterator (`self._rows`) and caches rows as they are fetched so that subsequent accesses do not re\u2011run the query.\n\nKey behaviours:\n\n| Feature | What it does |\n|---------|--------------|\n| **Iteration** | Implements `__iter__`, `__next__`, and `next` to allow standard Python iteration. Each call to `__next__` pulls the next row from the underlying iterator, appends it to an internal list (`self._all_rows`), and returns it. When the iterator is exhausted it sets `self.pending = False` and raises `StopIteration`. |\n| **Indexing / Slicing** | `__getitem__` accepts an integer or slice. An integer is converted to a one\u2011element slice. The method ensures that enough rows have been fetched to satisfy the requested slice by repeatedly calling `next(self)` until the slice\u2019s `stop` is reached or the iterator ends. It then returns either a single record (for an integer key) or a new `RecordCollection` containing the sliced rows. |\n| **Length** | `__len__` returns the number of rows that have already been fetched (`len(self._all_rows)`). |\n| **Convenience methods** | `all()`, `as_dict()`, `first()`, `one()`, and `scalar()` (not shown in the snippets but referenced in tests) provide common patterns for retrieving data: |\n| | * `all()` \u2013 consumes the iterator, caches all rows, and returns them as a list (optionally as dicts). |\n| | * `first()` \u2013 returns the first row or a default value (or raises if the default is an exception). |\n| | * `one()` \u2013 returns a single row, raising if there are zero or more than one (unless a default is supplied). |\n| | * `scalar()` \u2013 returns the scalar value of the first row, with similar default/exception handling. |\n\nOverall, `RecordCollection` acts as a lightweight, iterable wrapper that lazily fetches database rows, caches them for repeated access, and offers helper methods for common query result patterns.",
+      "cited": [
+        "records.py",
+        "tests/test_records.py",
+        "records.py",
+        "tests/test_records.py",
+        "tests/test_records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-05",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.03,
+      "answer": "To run a query with bound parameters you pass the parameters as keyword arguments (or as a dictionary) to the `Database.query` method.  \nThe method uses SQLAlchemy\u2019s `text()` binding, so the parameters are safely substituted into the query.\n\n```python\nfrom records import Database\n\n# Create a connection (URL can be passed or taken from $DATABASE_URL)\ndb = Database(\"postgresql://user:pass@host/dbname\")\n\n# Example query with a named placeholder\nsql = \"SELECT * FROM repos WHERE language ~= :lang\"\n\n# Pass the bound value as a keyword argument\nrows = db.query(sql, lang=\"python\")\n\n# Iterate over the returned RecordCollection\nfor row in rows:\n    print(row)          # each row is a Record (dict\u2011like)\n```\n\nIf you prefer to supply the parameters as a dictionary:\n\n```python\nparams = {\"lang\": \"python\"}\nrows = db.query(sql, **params)\n```\n\nThe same approach works from the command line.  \n`records` accepts key\u2011value pairs after the query string:\n\n```\n$ records 'select * from repos where language ~= :lang' lang=python\n```\n\nThe CLI parses `lang=python` into a dictionary and passes it to `Database.query`.",
+      "cited": [
+        "records.py",
+        "records.py",
+        "records.py",
+        "records.py",
+        "README.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-06",
+      "repo": "kennethreitz/records",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.919,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "rec-07",
+      "repo": "kennethreitz/records",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.11,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "fla-01",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.365,
+      "answer": "The method that actually registers a URL rule is defined in **`src/flask/sansio/blueprints.py`** (lines\u202f87\u2011108). It is the `add_url_rule` method of the `Blueprint` class that handles the rule, endpoint, view function, and options, and prefixes the rule with the blueprint\u2019s URL prefix.",
+      "cited": [
+        "src/flask/sansio/blueprints.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/blueprints.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-02",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.05,
+      "answer": "Flask manages the request context by pushing a new context onto a stack at the beginning of each request and popping it at the end. The context is created from the WSGI environment and contains the current request, session, `g`, and `current_app`. When the context is pushed, the global proxies (`request`, `session`, `g`, `current_app`) are bound to the objects stored in that context. When the request finishes, the context is popped, triggering any teardown functions registered with `teardown_request` and `teardown_appcontext`. This stack\u2011based approach allows Flask to support multiple concurrent requests and nested contexts (e.g., when a Flask app is used as WSGI middleware).\u30101\u2020L170-L179\u3011\u30103\u2020L1572-L1584\u3011\u30104\u2020L260-L273\u3011",
+      "cited": [
+        "docs/appcontext.rst",
+        "docs/quickstart.rst",
+        "src/flask/app.py",
+        "src/flask/ctx.py",
+        "docs/shell.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-03",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.131,
+      "answer": "A **Blueprint** is a Flask object that lets you define routes, template filters, static files, and other application\u2011related functions without needing an actual `Flask` application instance at the time of definition.  \nIt records the view functions and other setup code so that they can be attached to a real application later.  \n(See `src/flask/sansio/blueprints.py` for the class definition.)  \n\nTo register a blueprint on an application you call the application\u2019s `register_blueprint()` method (or the blueprint\u2019s own `register_blueprint()` if you are nesting blueprints). The method takes the blueprint instance and optional keyword arguments that override the blueprint\u2019s defaults, such as a URL prefix or a custom name.  \nExample usage:\n\n```python\napp = Flask(__name__)\nbp = Blueprint('my_bp', __name__)\n\n# define routes on bp \u2026\n\napp.register_blueprint(bp, url_prefix='/myprefix')\n```\n\nThe registration process stores the blueprint and its options so that when the application starts, the blueprint\u2019s routes and other resources are added to the app. (See `src/flask/sansio/blueprints.py` lines 255\u2011271 for the implementation.)",
+      "cited": [
+        "docs/blueprints.rst",
+        "src/flask/sansio/blueprints.py",
+        "docs/blueprints.rst",
+        "docs/blueprints.rst",
+        "src/flask/sansio/blueprints.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-04",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.153,
+      "answer": "The `flask` command line tool locates your application by importing a module and looking for an object named `app` (or a name you specify with `--app`).  \nThe logic is implemented in `src/flask/cli.py` in the `locate_app` function:\n\n1. **Import the module** \u2013 `module_name` is the dotted path you give (e.g., `myproject` or `myproject.app`).  \n2. **Find the application object** \u2013  \n   * If `app_name` is provided, it imports that attribute from the module.  \n   * If `app_name` is `None`, it first looks for an attribute named `app`.  \n   * If that fails, it falls back to looking for a `Flask` instance named `application`.  \n3. **Return the found `Flask` instance** \u2013 If `raise_if_not_found` is `True` (the default), an error is raised when no suitable object is found; otherwise `None` is returned.\n\nSo the command line finds your application by importing the specified module and searching for a `Flask` instance named `app` (or the name you provide). This is described in the `locate_app` overloads in `src/flask/cli.py`\u30103\u2020L230-L238\u3011.",
+      "cited": [
+        "src/flask/app.py",
+        "src/flask/app.py",
+        "src/flask/cli.py",
+        "src/flask/app.py",
+        "src/flask/app.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-05",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.891,
+      "answer": "By default Flask stores session data in a signed cookie on the client side. The session object is serialized, signed with the app\u2019s secret key, and sent to the browser as a cookie; on each request the cookie is read, verified, and deserialized back into the session object. This is described in the quick\u2011start documentation and in the session interface implementation.",
+      "cited": [
+        "src/flask/sessions.py",
+        "src/flask/sessions.py",
+        "src/flask/ctx.py",
+        "src/flask/sessions.py",
+        "docs/quickstart.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-06",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.811,
+      "answer": "Flask renders a Jinja template by calling the `render_template` helper (or the lower\u2011level `Template.render` method).  \nWhen `render_template` is invoked, Flask:\n\n1. **Locates the template file** in the `templates` folder of the application or package.  \n2. **Creates a Jinja `Template` object** using the Flask\u2011configured Jinja environment (`app.jinja_env`).  \n3. **Renders the template** with the supplied context variables, returning the final string.  \n\nThe Jinja environment is configured by Flask (auto\u2011escaping, etc.) and can be accessed via `app.jinja_env`. The rendered string is then returned as the response body. This process is described in the documentation sections on Jinja setup and template rendering.",
+      "cited": [
+        "docs/templating.rst",
+        "docs/templating.rst",
+        "docs/tutorial/templates.rst",
+        "docs/templating.rst",
+        "docs/tutorial/templates.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-07",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.143,
+      "answer": "You can load configuration into a Flask app from a Python file or from a Python object (module, class, or instance) by using the `Config` helper methods that Flask exposes on the `app.config` dictionary.\n\n| What you want to load | Method | How to use it |\n|-----------------------|--------|---------------|\n| **From a Python file** | `app.config.from_pyfile(filename)` | Pass the path to the file that contains the configuration constants. The file is executed in a new namespace and any uppercase names are copied into the config. Example:<br>`app.config.from_pyfile('config.py')` |\n| **From a Python object (module, class, or instance)** | `app.config.from_object(obj)` | `obj` can be an import name string, a module, a class, or an instance. Flask will inspect the object for uppercase attributes and copy them into the config. Example:<br>`app.config.from_object('myapp.settings.DevelopmentConfig')`<br>or<br>`app.config.from_object(myapp.settings.DevelopmentConfig())` |\n\n**Key points**\n\n* `from_pyfile` is meant for loading a plain Python file that defines configuration variables.  \n* `from_object` is used when you want to load configuration from a module, a class, or an instantiated object.  \n* If the object is a class that defines `@property` attributes, you must instantiate it first (e.g., `ProductionConfig()`) before passing it to `from_object`.  \n* Both methods only copy attributes whose names are all\u2011uppercase.  \n\nThese helpers are documented in the Flask `Config` class and are the standard way to populate the app\u2019s configuration from Python code.",
+      "cited": [
+        "src/flask/config.py",
+        "docs/config.rst",
+        "src/flask/config.py",
+        "docs/config.rst",
+        "tests/test_config.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-08",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.094,
+      "answer": "The `jsonify` function serializes the given arguments to JSON and returns a Flask `Response` object with the `application/json` MIME type. It accepts either positional or keyword arguments (but not both). If no arguments are provided, `None` is serialized. The function delegates the actual serialization to the current app\u2019s JSON provider (`current_app.json.response`). In debug mode the output may be pretty\u2011printed. The returned `Response` can then be used directly by Flask as a view result.  \n\nCitations:  \n- Definition and behavior in `src/flask/json/__init__.py` lines 138\u2011159.  \n- Delegation to the JSON provider in `src/flask/json/provider.py` lines 94\u2011105.",
+      "cited": [
+        "tests/test_json.py",
+        "src/flask/json/__init__.py",
+        "CHANGES.rst",
+        "docs/quickstart.rst",
+        "src/flask/json/provider.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-09",
+      "repo": "pallets/flask",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.603,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "fla-10",
+      "repo": "pallets/flask",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.807,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-01",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.876,
+      "answer": "Use the `find` command with the `-name` (or `-iname` for case\u2011insensitive) option.  \nExample:  \n\n```sh\nfind . -type f -name \"myfile.txt\"\n```\n\nThis searches the current directory and all sub\u2011directories for files whose names match `myfile.txt`. Replace the pattern with wildcards (`*`, `?`) as needed.",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-02",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.823,
+      "answer": "The guide lists the following tools for checking disk usage:\n\n- `du` \u2013 quick summary of disk usage (`du -hs *`)  \n- `df` \u2013 report file system disk space usage  \n- `ncdu` \u2013 interactive disk usage analyzer (recommended over `du -sh *`)\u30105\u3011\u30103\u3011",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-03",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.999,
+      "answer": "You can list listening sockets with any of the following commands (the README lists them):\n\n- **`netstat`**  \n  ```bash\n  netstat -lntp   # TCP listeners, show PID/Program name\n  ```\n\n- **`ss`**  \n  ```bash\n  ss -plat        # TCP listeners, show PID/Program name\n  ```\n\n- **`lsof`**  \n  ```bash\n  lsof -iTCP -sTCP:LISTEN -P -n\n  ```\n\nEach of these will show the port number, the protocol, and the process (PID and name) that is listening on that port.",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-04",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.773,
+      "answer": "The guide recommends using **`jq`** for working with JSON on the command line. It also mentions interactive alternatives such as **`jid`** and **`jiq`** for interactive use\u30101\u2020L225-L229\u3011.",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "AUTHORS.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-05",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.051,
+      "answer": "The guide explains that `xargs` (or `parallel`) is a powerful tool for handling lists of items. It allows you to control how many items are processed per line with `-L` and how many processes run in parallel with `-P`. If you\u2019re unsure whether it will behave as expected, you can first run `xargs echo` to see what it would do. The `-I{}` option is also handy for inserting each item into a command. Examples given include:\n\n```bash\nfind . -name '*.py' | xargs grep some_function\ncat hosts | xargs -I{} ssh root@{} hostname\n```\n\n(See README.md, lines 94\u2011101.)",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-06",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": false,
+      "refused": true,
+      "latency_s": 0.651,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-07",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.782,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-08",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 1.048,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    }
+  ]
+}
