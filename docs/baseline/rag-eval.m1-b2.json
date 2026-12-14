@@ -1,0 +1,412 @@
+{
+  "generated_at": "2026-12-14T12:20:21.554078+00:00",
+  "base_url": "http://127.0.0.1:18000",
+  "summary": {
+    "total": 25,
+    "passed": 13,
+    "pass_rate": 0.52,
+    "answerable_pass_rate": 0.3684,
+    "unanswerable_pass_rate": 1.0,
+    "retrieval_hit_rate": 0.7,
+    "per_repo": {
+      "jlevy/the-art-of-command-line": {
+        "passed": 4,
+        "total": 8,
+        "pass_rate": 0.5
+      },
+      "kennethreitz/records": {
+        "passed": 5,
+        "total": 7,
+        "pass_rate": 0.7143
+      },
+      "pallets/flask": {
+        "passed": 4,
+        "total": 10,
+        "pass_rate": 0.4
+      }
+    },
+    "target": 0.88,
+    "meets_target": false
+  },
+  "results": [
+    {
+      "id": "rec-01",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 57.657,
+      "answer": "The `Record` class represents a single row returned by a query.",
+      "cited": [
+        "records.py",
+        "tests/test_records.py",
+        "records.py",
+        "README.rst",
+        "records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-02",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.202,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "rec-03",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 37.011,
+      "answer": "Records uses SQLAlchemy to connect to the database.",
+      "cited": [
+        "records.py",
+        "README.md",
+        "records.py",
+        "README.rst",
+        "records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-04",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.179,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "rec-05",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 59.229,
+      "answer": "You can run a query with bound parameters by using the `query` method and passing the query and parameters as keyword arguments. Here's an example:\n\n```python\ndb = Database(arguments[\"--url\"])\ndb.query('select * from repos where language ~= :lang', lang='python')\n```\n\nIn this example, `:lang` is a bound parameter that will be replaced with the value of the `lang` parameter.",
+      "cited": [
+        "records.py",
+        "records.py",
+        "records.py",
+        "records.py",
+        "README.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-06",
+      "repo": "kennethreitz/records",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 19.279,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "rec-07",
+      "repo": "kennethreitz/records",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.038,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "fla-01",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 49.216,
+      "answer": "The `add_url_rule` method that registers a URL rule is defined in the `src/flask/sansio/blueprints.py` file, specifically in the `add_url_rule` method of the `Blueprint` class, which is located at lines 87-108.",
+      "cited": [
+        "src/flask/sansio/blueprints.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/blueprints.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-02",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 50.182,
+      "answer": "Flask manages the request context during a request by pushing and popping contexts as a stack. The active context is at the top of the stack, and Flask pushes and pops contexts during requests, CLI commands, testing, and ``with`` blocks. The proxies access attributes on the active context.",
+      "cited": [
+        "docs/appcontext.rst",
+        "docs/quickstart.rst",
+        "src/flask/app.py",
+        "src/flask/ctx.py",
+        "docs/shell.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-03",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.115,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "fla-04",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.181,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "fla-05",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 35.551,
+      "answer": "Sessions are stored using cookies.",
+      "cited": [
+        "src/flask/sessions.py",
+        "src/flask/sessions.py",
+        "src/flask/ctx.py",
+        "src/flask/sessions.py",
+        "docs/quickstart.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-06",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 50.103,
+      "answer": "Flask renders a Jinja template by using the `render_template` function, which is called from the view function. The `render_template` function takes the name of the template file as an argument and returns the rendered HTML. The template file is stored in the `templates` directory inside the Flask package.",
+      "cited": [
+        "docs/templating.rst",
+        "docs/templating.rst",
+        "docs/tutorial/templates.rst",
+        "docs/templating.rst",
+        "docs/tutorial/templates.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-07",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.199,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "fla-08",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.14,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "fla-09",
+      "repo": "pallets/flask",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 43.986,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "fla-10",
+      "repo": "pallets/flask",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 27.874,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-01",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 41.934,
+      "answer": "You can use the `find` command with the `-name` option to find files by name recursively. For example:\n\n```sh\nfind . -name 'filename'\n```\n\nThis will search for files with the exact name `filename` in the current directory and all its subdirectories.",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-02",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 50.21,
+      "answer": "The guide mentions the following tools for checking disk usage:\n\n1. `du` (for a quick summary of disk usage: `du -hs *`)\n2. `df` (for filesystem management)\n3. `ncdu` (for looking at why a disk is full)",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-03",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.177,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "art-04",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 116.73,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "art-05",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.873,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "art-06",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": false,
+      "refused": true,
+      "latency_s": 27.871,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-07",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 18.514,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-08",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 46.459,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    }
+  ]
+}
