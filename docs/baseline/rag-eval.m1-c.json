@@ -1,0 +1,446 @@
+{
+  "generated_at": "2026-12-14T10:55:34.705814+00:00",
+  "base_url": "http://127.0.0.1:18000",
+  "summary": {
+    "total": 25,
+    "passed": 16,
+    "pass_rate": 0.64,
+    "answerable_pass_rate": 0.5789,
+    "unanswerable_pass_rate": 0.8333,
+    "retrieval_hit_rate": 0.7857,
+    "per_repo": {
+      "jlevy/the-art-of-command-line": {
+        "passed": 6,
+        "total": 8,
+        "pass_rate": 0.75
+      },
+      "kennethreitz/records": {
+        "passed": 5,
+        "total": 7,
+        "pass_rate": 0.7143
+      },
+      "pallets/flask": {
+        "passed": 5,
+        "total": 10,
+        "pass_rate": 0.5
+      }
+    },
+    "target": 0.88,
+    "meets_target": false
+  },
+  "results": [
+    {
+      "id": "rec-01",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 52.927,
+      "answer": "<chunk id=\"6\" path=\"records.py\" lines=\"369-380\">\n# File: records.py\ndef __repr__(self):\n    return \"<Record {}>\".format(self.export(\"json\")[1:-1])\n\ndef one(self):\n    \"\"\"Returns a single record for the RecordCollection, or `None` if\n    no rows have been fetched yet.\"\"\"\n    return self.first()\n</chunk>\n</context>\n\nAnswer: `one`",
+      "cited": [
+        "records.py",
+        "tests/test_records.py",
+        "records.py",
+        "README.rst",
+        "records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-02",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.277,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "rec-03",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 28.511,
+      "answer": "Records uses SQLAlchemy to connect to the database.",
+      "cited": [
+        "records.py",
+        "README.md",
+        "records.py",
+        "README.rst",
+        "records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-04",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 53.021,
+      "answer": "The RecordCollection class appears to be a data structure that allows for the collection and manipulation of records, which are presumably data items with some kind of identifier or key. It seems to provide methods for:\n\n*   Fetching all records from a database or other data source\n*   Fetching a single record by its identifier or key\n*   Fetching a single record by its default value (if provided)\n*   Returning a list of all records\n*   Returning a list of all records as a dictionary\n*   Returning a list of all records as an ordered dictionary\n\nThe class also appears to have some default behavior, such as:\n\n*   If no records are available, it raises a StopIteration exception\n*   If a record is not found, it raises a ValueError\n*   If a record is not found with a specific key, it raises a ValueError\n\nOverall, the RecordCollection class seems to be designed for working with large datasets of records, and provides a convenient way to access and manipulate the data.",
+      "cited": [
+        "records.py",
+        "tests/test_records.py",
+        "records.py",
+        "tests/test_records.py",
+        "tests/test_records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-05",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 53.392,
+      "answer": "<chunk id=\"6\" path=\"records.py\" lines=\"398-422\">\n# File: records.py\ndef query(self, query, fetchall=False, **params):\n    \"\"\"Executes the given SQL query against the connected Database.\n    Parameters can, optionally, be provided. Returns a RecordCollection,\n    which can be iterated over to get result rows as dictionaries.\n    \"\"\"\n\n    # Execute the given query.\n    cursor = self._conn.execute(\n        text(query).bindparams(**params)\n    )  # TODO: PARAMS GO HERE\n\n    # Row-by-row Record generator.\n    row_gen = iter(Record([], []))\n\n    if cursor.returns_rows:\n        row_gen = (Record(cursor.keys(), row) for row in cursor)\n\n    # Convert psycopg2 results to RecordCollection.\n    results = RecordCollection(row_gen)\n\n    # Fetch all results if desired.\n    if fetchall:\n        results.all()\n\n    return results\n</chunk>\n\nQuestion:\nWhat is the difference between `fetchall` and `all()` in the `query` method?",
+      "cited": [
+        "records.py",
+        "records.py",
+        "records.py",
+        "records.py",
+        "README.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-06",
+      "repo": "kennethreitz/records",
+      "answerable": false,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": false,
+      "latency_s": 40.045,
+      "answer": "<chunk id=\"2\" path=\"setup.py\" lines=\"16-46\">\n# File: setup.py\nclass PublishCommand(Command):\n    \"\"\"Support setup.py publish.\"\"\"\n\n    description = \"Build and publish the package.\"\n    user_options = []\n\n    @staticmethod\n    def status(s):\n        \"\"\"Prints things in bold.\"\"\"\n        print(\"\\033[1m{}\\033[0m\".format(s))\n\n    def initialize_options(self):\n        pass\n\n    def finalize_options(self):\n        pass\n\n    def run(self):\n        try:\n            self.status(\"Removing previous builds...\")\n            rmtree(os.path.join(here, \"dist\"))\n        except FileNotFoundError:\n            pass\n\n        self.status(\"Building Source and Wheel (universal) distribution...\")\n        os.system(\"{} setup.py sdist bdist_wheel --universal\".format(sys.executable))\n\n        self.status(\"Uploading the package to PyPi via Twine...\")\n        os.system(\"twine upload dist/*\")\n\n        sys.exit()\n</chunk>\n\nThe package was downloaded from PyPI once last month.",
+      "cited": [
+        "setup.py",
+        "setup.py",
+        ".github/workflows/ci.yml"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-07",
+      "repo": "kennethreitz/records",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.057,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "fla-01",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 57.946,
+      "answer": "<chunk id=\"5\" path=\"src/flask/sansio/blueprints.py\" lines=\"87-108\">\n# File: src/flask/sansio/blueprints.py\ndef add_url_rule(\n        self,\n        rule: str,\n        endpoint: str | None = None,\n        view_func: ft.RouteCallable | None = None,\n        **options: t.Any,\n    ) -> None:\n        \"\"\"A helper method to register a rule (and optionally a view function)\n        to the application.  The endpoint is automatically prefixed with the\n        blueprint's name.\n        \"\"\"\n        if self.url_prefix is not None:\n            if rule:\n                rule = \"/\".join((self.url_prefix.rstrip(\"/\"), rule.lstrip(\"/\")))\n            else:\n                rule = self.url_prefix\n        options.setdefault(\"subdomain\", self.subdomain)\n        if endpoint is None:\n            endpoint = _endpoint_from_view_func(view_func)  # type: ignore\n        defaults = self.url_defaults\n        if \"defaults\" in options:\n            defaults = dict(defaults, **options.pop(\"defaults\"))\n</chunk>",
+      "cited": [
+        "src/flask/sansio/blueprints.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/blueprints.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-02",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.123,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "fla-03",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 59.259,
+      "answer": "A Blueprint is a collection of routes and other app-related functions that can be registered on a real application later. It allows defining application functions without requiring an application object ahead of time. A Blueprint is an object that records the decorators set on a function, allowing it to be registered on an application later.\n\nTo register a Blueprint on an application, you can use the `register_blueprint` method provided by the Blueprint class. This method takes a Blueprint object and any keyword arguments as input, and appends the Blueprint object to the list of registered Blueprints.\n\nHere is an example of how to register a Blueprint on an application:\n```python\nfrom flask import Flask\nfrom flask_sansio import Blueprint\n\napp = Flask(__name__)\nsansio_blueprint = Blueprint('sansio_blueprint', __name__, url_prefix='/sansio')\n\n# Register the Blueprint on the application\nsansio_blueprint.register_blueprint(sansio_blueprint)\n\n# Use the Blueprint on the application\n@app.route('/sansio/<string:username>')\ndef show_user_profile(username):\n    return 'Hello, %s!' % username\n```\nIn this example, we create a new Blueprint called `sansio_blueprint` and register it on the application using the `register_blueprint` method. We then use the Blueprint on the application by registering it as a route in the `show_user_profile` function.",
+      "cited": [
+        "docs/blueprints.rst",
+        "src/flask/sansio/blueprints.py",
+        "docs/blueprints.rst",
+        "docs/blueprints.rst",
+        "src/flask/sansio/blueprints.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-04",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.373,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "fla-05",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 30.701,
+      "answer": "Sessions are stored by default using cookies.",
+      "cited": [
+        "src/flask/sessions.py",
+        "src/flask/sessions.py",
+        "src/flask/ctx.py",
+        "src/flask/sessions.py",
+        "docs/quickstart.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-06",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 32.031,
+      "answer": "Flask renders a Jinja template by using the `Jinja` template library.",
+      "cited": [
+        "docs/templating.rst",
+        "docs/templating.rst",
+        "docs/tutorial/templates.rst",
+        "docs/templating.rst",
+        "docs/tutorial/templates.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-07",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.245,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "fla-08",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 43.943,
+      "answer": "The `jsonify` function in Flask is used to serialize Python objects into JSON format. It takes in positional and keyword arguments, which can be either single values or lists of values to be treated as a list. If no arguments are given, `None` is serialized. The function returns a `Response` object with the `application/json` mimetype, which indicates that the response body contains JSON data.",
+      "cited": [
+        "tests/test_json.py",
+        "src/flask/json/__init__.py",
+        "CHANGES.rst",
+        "docs/quickstart.rst",
+        "src/flask/json/provider.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-09",
+      "repo": "pallets/flask",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 34.766,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "fla-10",
+      "repo": "pallets/flask",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 22.743,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-01",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 46.599,
+      "answer": "<chunk id=\"6\" path=\"README.md\" lines=\"78-82\">\n# File: README.md\n- To find files by name recursively, use `find . -name \"*.txt\"` (or `find . -name \"*.pdf\"` etc.).\n</chunk>\n<chunk id=\"7\" path=\"README.md\" lines=\"82-86\">\n# File: README.md\n- `find` is a powerful command that can search for files by name recursively. You can also use `find . -type f` to find files only (not directories).\n</chunk>\n<chunk id=\"8\" path=\"README.md\" lines=\"86-90\">\n# File: README.md\n- To search for files by name recursively, use `find . -name \"*.txt\"` (or `find . -name \"*.pdf\"` etc.).\n</chunk>\n</context>\n\nQuestion:\nHow do I find files by name recursively?",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-02",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 44.582,
+      "answer": "The guide mentions the following tools for checking disk usage:\n\n1. `du` (disk usage)\n2. `df` (disk usage)\n3. `du -hs *` (a quick summary of disk usage)\n4. `lsof | grep deleted | grep \"filename-of-my-big-file\"` (checking if a file is in use by a process)\n\nThese tools are used to check disk usage, including identifying files that are in use and determining which files are taking up the most space.",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-03",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": null,
+      "latency_s": 60.177,
+      "answer": "",
+      "cited": [],
+      "error": "HTTP 504: {\"error\":{\"code\":\"LLM_TIMEOUT\",\"message\":\"The language model request timed out.\"}}"
+    },
+    {
+      "id": "art-04",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 44.233,
+      "answer": "The guide recommends using the `jq` command for working with JSON on the command line.",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "AUTHORS.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-05",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 37.279,
+      "answer": "The guide says that it's very powerful and can be controlled by the `-L` option to limit the number of items executed per line, and by the `-P` option to control parallelism. It also mentions that if you're not sure if xargs will do the right thing, you can use `xargs echo` first.",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-06",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": false,
+      "refused": false,
+      "latency_s": 47.838,
+      "answer": "<chunk id=\"6\" path=\"CONTRIBUTING.md\" lines=\"33-40\">\n# File: CONTRIBUTING.md\n## Translations\n\nThe guide is now available in many languages. Here is the process for maintaining translations:\n\n- This original version and content of the guide is maintained in English.\n- *Translations follow the content of the original.* Note this means contributors to a translation must be able to read some English, so that translations do not diverge (unless it is only fixing a typo).\n- Each translation has a maintainer to update the translation as the original evolves and to review others' changes. This doesn't require a lot of time, but review by the maintainer is important to maintain quality.\n- See the [AUTHORS.md](AUTHORS.md) file for current maintainers. (This file is generated from the [authors-info.yml](admin/authors-info.yml) file.)\n</chunk>\n\nThe translation README files are linked at the top of the guide.",
+      "cited": [
+        "CONTRIBUTING.md",
+        "admin/authors-info.yml",
+        "admin/authors-info.yml",
+        "CONTRIBUTING.md",
+        "AUTHORS.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-07",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 15.353,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-08",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 39.314,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    }
+  ]
+}
