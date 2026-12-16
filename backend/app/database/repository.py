@@ -104,10 +104,10 @@ class RepoRepository:
             ).fetchone()
             if row is not None:
                 record = _row_to_record(row)
-                if record.status in (
-                    RepoStatus.PENDING,
-                    RepoStatus.PROCESSING,
-                ) and self._can_retry(record, now):
+                if (
+                    record.status in (RepoStatus.PENDING, RepoStatus.PROCESSING)
+                    and self._can_retry(record, now)
+                ):
                     cursor = connection.execute(
                         "UPDATE repos SET status = ?, error = NULL, files_count = 0, "
                         "chunks_count = 0, updated_at = ? "
