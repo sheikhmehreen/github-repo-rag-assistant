@@ -44,8 +44,8 @@ class Settings(BaseSettings):
     )
 
     # Chunking (units: characters)
-    chunk_size: int = Field(default=1000, gt=0)
-    chunk_overlap: int = Field(default=150, ge=0)
+    chunk_size: int = Field(default=200, gt=0)
+    chunk_overlap: int = Field(default=30, ge=0)
     chroma_persist_dir: Path = Field(default=Path("data/chroma"))
     max_chunks_per_repo: int = Field(default=5000, gt=0)
 

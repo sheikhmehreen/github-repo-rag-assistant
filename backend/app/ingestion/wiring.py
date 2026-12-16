@@ -15,6 +15,7 @@ from app.ingestion.pipeline import IngestionPipeline, PipelineConfig, PipelineDe
 from app.ingestion.types import Chunk, RepoInfo, SourceFile
 from app.ingestion.url_validator import validate_github_url
 from app.rag.chunker import RepoChunker
+from app.rag.tokens import MAX_EMBEDDING_TOKENS, TokenCounter
 from app.retrieval.embedding_service import EmbeddingService
 from app.retrieval.vector_store import ChromaVectorStore
 
@@ -72,7 +73,12 @@ def _read(root: Path, path: Path) -> SourceFile | None:
 @lru_cache(maxsize=1)
 def _chunker() -> RepoChunker:
     settings = get_settings()
-    return RepoChunker(settings.chunk_size, settings.chunk_overlap)
+    return RepoChunker(
+        settings.chunk_size,
+        settings.chunk_overlap,
+        TokenCounter(settings.embedding_model_name),
+        MAX_EMBEDDING_TOKENS,
+    )
 
 
 def _chunk(source: SourceFile) -> list[Chunk]:
