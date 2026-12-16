@@ -1,4 +1,4 @@
-﻿"""Save the setup behind an evaluation run (FR-24). Run from backend/."""
+"""Save the setup behind an evaluation run (FR-24). Run from backend/."""
 
 import json
 import os

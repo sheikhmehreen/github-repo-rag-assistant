@@ -63,7 +63,8 @@ def make_service(
 def test_query_returns_answer_and_citation_from_used_chunk():
     service, llm = make_service()
     result = service.query("repo", "How does login work?")
-    assert result.answer == "JWT is used."
+    assert result.answer.startswith("**Answer:** JWT is used.")
+    assert "- `auth.py:4-8`" in result.answer
     assert result.found is True
     assert [citation.label for citation in result.citations] == ["auth.py:4-8"]
     assert "login uses JWT" in llm.calls[0][1]
