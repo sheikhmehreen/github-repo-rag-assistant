@@ -1,4 +1,4 @@
-# Epic 7: Testing and Evaluation
+`# Epic 7: Testing and Evaluation
 
 ## Evaluation method
 
@@ -12,7 +12,9 @@ python -m scripts.run_eval --target 0.XX
 
 Replace `0.XX` with the evaluation threshold in project requirements v1.0. That threshold is not recorded in the repository or the supplied Epic 7 guide; the runner therefore requires an explicit target rather than assuming the guide's example value. Reports are written to `backend/tests/eval/results/latest.json`, which is ignored by Git.
 
-Evaluation results: no live retrieval and generation evaluation has been recorded yet. The required pass threshold remains unknown until requirements v1.0 is consulted.
+For a resumable baseline run that checkpoints each finished question, run `python docs/baseline/run_eval_incremental.py` from the repository root. It writes to `docs/baseline/rag-eval.incremental.json` and skips question IDs already recorded there.
+
+Live baseline (2026-12-10): **17/25** total questions passed the lexical scorer; **11/19** answerable questions passed both the expected-file and keyword checks. Of 14 completed answerable queries, **11/14** matched an expected citation (78.6%) and **13/14** matched an expected answer keyword. All **6/6** unanswerable questions were refused; there was **1** false refusal on an answerable question. Median latency was **86.733 s**, slowest was **120.019 s**, and **5** queries timed out. Per-question raw data is in `docs/baseline/rag-eval.incremental.json`; the derived summary is in `docs/baseline/rag-eval.summary.json`. The required pass threshold remains unknown until requirements v1.0 is consulted, so no acceptance target was applied.
 
 Known limitations: matching is lexical; a semantically correct answer with different wording can fail, and a keyword in an incorrect answer can pass. Refusal phrases are a fixed list. The set is intended for regression checks, not broad model comparison.
 
@@ -22,7 +24,7 @@ Set `BENCH_TIMINGS_FILE` in the environment of the API process to enable JSONL s
 
 The pipeline records download, processing (archive extraction and file selection), chunking, embedding, and vector insertion separately, plus kept-file and chunk counts. The benchmark runner also records API wall time. Repeated runs should use a warm-up run followed by three measured clean runs; report median stage values.
 
-Benchmark results: no measurements have been captured yet. The documented defaults are 2,000 files and a 300-second ingestion timeout. These settings remain unvalidated until the approximately 100, 500, and 2,000 kept-file cases have been measured.
+Baseline observation: a first run against `pallets/click` kept 169 files and took about 221 seconds end-to-end (218.97 seconds pipeline time). This is a single first-run observation, not a warm-up plus three measured trials and not the approximately 100-file case. The approximately 500- and 2,000-file cases were not measured. The documented defaults are 2,000 files and a 300-second ingestion timeout; these settings remain unvalidated.
 
 ## Coverage and test commands
 
