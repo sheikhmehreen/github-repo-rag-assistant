@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from app.database.models import SCHEMA_SQL, RepoRecord, RepoStatus
+from app.database.models import INDEX_VERSION, SCHEMA_SQL, RepoRecord, RepoStatus
 
 _MAX_ERROR_LENGTH = 1000
 
@@ -42,6 +42,7 @@ def _row_to_record(row: sqlite3.Row) -> RepoRecord:
         error=row["error"],
         created_at=row["created_at"],
         updated_at=row["updated_at"],
+        index_version=row["index_version"],
     )
 
 
@@ -57,6 +58,16 @@ class RepoRepository:
         with self._connection() as connection:
             connection.execute("PRAGMA journal_mode=WAL")
             connection.executescript(SCHEMA_SQL)
+            self._migrate(connection)
+
+    @staticmethod
+    def _migrate(connection: sqlite3.Connection) -> None:
+        columns = {row["name"] for row in connection.execute("PRAGMA table_info(repos)")}
+        if "index_version" not in columns:
+            connection.execute(
+                "ALTER TABLE repos ADD COLUMN "
+                "index_version INTEGER NOT NULL DEFAULT 1"
+            )
 
     @contextmanager
     def _connection(self) -> Iterator[sqlite3.Connection]:
@@ -107,6 +118,7 @@ class RepoRepository:
                 if record.status in (
                     RepoStatus.PENDING,
                     RepoStatus.PROCESSING,
+                    RepoStatus.READY,
                 ) and self._can_retry(record, now):
                     cursor = connection.execute(
                         "UPDATE repos SET status = ?, error = NULL, files_count = 0, "
@@ -243,7 +255,7 @@ class RepoRepository:
         if record.status in (RepoStatus.PENDING, RepoStatus.PROCESSING):
             updated = datetime.fromisoformat(record.updated_at)
             return now - updated > self._stale_after
-        return False
+        return record.index_version < INDEX_VERSION
 
     def mark_processing(self, repo_id: str) -> RepoRecord:
         return self._set_status(repo_id, RepoStatus.PROCESSING)
@@ -310,4 +322,9 @@ class RepoRepository:
             )
             if cursor.rowcount == 0:
                 raise RepoNotFoundError(repo_id)
+            if status is RepoStatus.READY:
+                connection.execute(
+                    "UPDATE repos SET index_version = ? WHERE repo_id = ?",
+                    (INDEX_VERSION, repo_id),
+                )
             return self._fetch(connection, repo_id)

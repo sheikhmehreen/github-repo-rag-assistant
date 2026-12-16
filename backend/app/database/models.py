@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 
+INDEX_VERSION = 2  # raise this whenever chunking or embedding changes
+
 
 class RepoStatus(str, Enum):
     PENDING = "pending"
@@ -26,6 +28,7 @@ class RepoRecord:
     error: str | None
     created_at: str
     updated_at: str
+    index_version: int = 1
 
 
 SCHEMA_SQL = """

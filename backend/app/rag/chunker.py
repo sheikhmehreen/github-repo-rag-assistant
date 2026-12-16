@@ -1,5 +1,6 @@
 """Language-aware splitting of repository files into searchable chunks."""
 
+from collections.abc import Callable
 from pathlib import PurePosixPath
 
 from langchain_core.documents import Document
@@ -26,54 +27,81 @@ _EXTENSION_LANGUAGE: dict[str, Language] = {
     ".swift": Language.SWIFT,
 }
 
+_SPECIAL_TOKENS = 2  # the model adds [CLS] and [SEP]
+_MIN_SIZE = 16
+
 
 class RepoChunker:
     """Split repository files into overlapping chunks with source metadata."""
 
-    def __init__(self, chunk_size: int = 1000, chunk_overlap: int = 150) -> None:
+    def __init__(
+        self,
+        chunk_size: int = 1000,
+        chunk_overlap: int = 150,
+        count_tokens: Callable[[str], int] | None = None,
+        max_tokens: int | None = None,
+    ) -> None:
         if chunk_size <= 0:
             raise ValueError("chunk_size must be positive")
         if not 0 <= chunk_overlap < chunk_size:
             raise ValueError("chunk_overlap must be >= 0 and < chunk_size")
         self._chunk_size = chunk_size
         self._chunk_overlap = chunk_overlap
-        self._splitters: dict[Language | None, RecursiveCharacterTextSplitter] = {}
+        self._length = count_tokens or len
+        self._max_tokens = max_tokens
+        self._splitters: dict[
+            tuple[Language | None, int], RecursiveCharacterTextSplitter
+        ] = {}
+
+    def _size_for(self, header: str) -> int:
+        """Leave room for the file header and special tokens."""
+        if self._max_tokens is None:
+            return self._chunk_size
+        room = self._max_tokens - self._length(header) - _SPECIAL_TOKENS
+        return max(min(self._chunk_size, room), _MIN_SIZE)
 
     def _splitter_for(
-        self, language: Language | None
+        self, language: Language | None, size: int
     ) -> RecursiveCharacterTextSplitter:
-        if language not in self._splitters:
+        key = (language, size)
+        if key not in self._splitters:
             options = {
-                "chunk_size": self._chunk_size,
-                "chunk_overlap": self._chunk_overlap,
-                "add_start_index": True,
+                "chunk_size": size,
+                "chunk_overlap": min(self._chunk_overlap, size // 2),
+                "length_function": self._length,
             }
-            self._splitters[language] = (
+            self._splitters[key] = (
                 RecursiveCharacterTextSplitter(**options)
                 if language is None
                 else RecursiveCharacterTextSplitter.from_language(language, **options)
             )
-        return self._splitters[language]
+        return self._splitters[key]
 
     def chunk_file(self, repo_id: str, source: SourceFile) -> list[Document]:
         text = source.content.replace("\r\n", "\n")
         if not text.strip():
             return []
         language = _EXTENSION_LANGUAGE.get(PurePosixPath(source.path).suffix.lower())
-        pieces = self._splitter_for(language).create_documents([text])
         header = f"# File: {source.path}\n"
-        return [
-            Document(
-                page_content=header + piece.page_content,
-                metadata={
-                    "chunk_id": f"{repo_id}:{source.path}:{index}",
-                    "repo_id": repo_id,
-                    "path": source.path,
-                    "language": language.value if language else "text",
-                    "chunk_index": index,
-                    "start_line": text.count("\n", 0, piece.metadata["start_index"])
-                    + 1,
-                },
+        splitter = self._splitter_for(language, self._size_for(header))
+
+        documents: list[Document] = []
+        start = -1
+        # LangChain's start index assumes character overlap, so locate pieces here.
+        for index, piece in enumerate(splitter.split_text(text)):
+            found = text.find(piece, start + 1)
+            start = found if found >= 0 else max(start, 0)
+            documents.append(
+                Document(
+                    page_content=header + piece,
+                    metadata={
+                        "chunk_id": f"{repo_id}:{source.path}:{index}",
+                        "repo_id": repo_id,
+                        "path": source.path,
+                        "language": language.value if language else "text",
+                        "chunk_index": index,
+                        "start_line": text.count("\n", 0, start) + 1,
+                    },
+                )
             )
-            for index, piece in enumerate(pieces)
-        ]
+        return documents
