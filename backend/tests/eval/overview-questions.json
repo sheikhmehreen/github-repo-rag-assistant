@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "repos": {
+    "kennethreitz/records": {
+      "url": "https://github.com/kennethreitz/records",
+      "size": "small"
+    },
+    "pallets/flask": {
+      "url": "https://github.com/pallets/flask",
+      "size": "medium"
+    },
+    "jlevy/the-art-of-command-line": {
+      "url": "https://github.com/jlevy/the-art-of-command-line",
+      "size": "docs-heavy"
+    }
+  },
+  "questions": [
+    {
+      "id": "ov-01",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "question": "What does this repo do?",
+      "expected_files": ["README.md"],
+      "expected_keywords": ["SQL"]
+    },
+    {
+      "id": "ov-02",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "question": "What does this repo do?",
+      "expected_files": ["README.md"],
+      "expected_keywords": ["web"]
+    },
+    {
+      "id": "ov-03",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "question": "What does this repo do?",
+      "expected_files": ["README.md"],
+      "expected_keywords": ["command"]
+    }
+  ]
+}

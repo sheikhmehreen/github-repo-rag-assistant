@@ -126,6 +126,13 @@ class Retriever:
         )
         return passed[:k]
 
+    def closest_paths(self, repo_id: str, question: str, limit: int = 3) -> list[str]:
+        """Paths of the best matches, even below the threshold (for not-found)."""
+        if not question.strip():
+            return []
+        hits = self._search.query(repo_id, self._embed_query(question), self._top_k)
+        return list(dict.fromkeys(hit.path for hit in hits if hit.path))[:limit]
+
 
 def _is_readme(path: str) -> bool:
     filename = PurePosixPath(path.replace("\\", "/")).name.casefold()

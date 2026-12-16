@@ -20,9 +20,16 @@ from app.generation.errors import (
     RepoNotReadyError,
 )
 from app.generation.llm_client import LLMClient, build_llm_client
+from app.generation.not_found import NotFoundMessage
 from app.generation.prompt_builder import NOT_FOUND_ANSWER, PromptBuilder
 from app.retrieval.chroma_search import ChromaVectorSearch
 from app.retrieval.embedding_service import EmbeddingService
+from app.retrieval.overview import (
+    ChromaOverviewSource,
+    OverviewLoader,
+    is_overview_question,
+    merge_chunks,
+)
 from app.retrieval.retriever import Retriever
 
 logger = logging.getLogger(__name__)
@@ -45,6 +52,7 @@ class QueryService:
         citation_builder: CitationBuilder,
         *,
         max_question_chars: int = 1000,
+        overview_loader: OverviewLoader | None = None,
     ) -> None:
         self._retriever = retriever
         self._repo_status = repo_status
@@ -52,6 +60,8 @@ class QueryService:
         self._prompts = prompt_builder
         self._citations = citation_builder
         self._template = AnswerTemplate()
+        self._not_found = NotFoundMessage()
+        self._overview = overview_loader
         self._max_question_chars = max_question_chars
 
     def query(self, repo_id: str, question: str) -> QueryResult:
@@ -71,15 +81,25 @@ class QueryService:
             raise RepoNotReadyError()
         timings: dict[str, float] = {}
         chunks: list = []
+        is_overview = False
         outcome = "error"
         started = time.perf_counter()
         try:
             chunks = self._retriever.retrieve(repo_id, question)
+            overview = None
+            if self._overview is not None and is_overview_question(question):
+                overview = self._overview.load(repo_id)
+                is_overview = overview is not None
+            if overview is not None:
+                chunks = merge_chunks(overview.readme, chunks)
             timings["retrieval_s"] = round(time.perf_counter() - started, 3)
             if not chunks:
                 outcome = "no_chunks"
-                return QueryResult(NOT_FOUND_ANSWER, [], False)
-            prompt = self._prompts.build(question, chunks)
+                closest = self._retriever.closest_paths(repo_id, question)
+                return QueryResult(self._not_found.build(closest), [], False)
+            prompt = self._prompts.build(
+                question, chunks, overview.tree if overview is not None else ""
+            )
             llm_started = time.perf_counter()
             try:
                 answer = self._llm.generate(prompt.system, prompt.user)
@@ -92,7 +112,8 @@ class QueryService:
                     outcome = "answered"
                     return QueryResult(formatted, citations, True)
             outcome = "not_found"
-            return QueryResult(NOT_FOUND_ANSWER, [], False)
+            closest = [chunk.path for chunk in prompt.used_chunks]
+            return QueryResult(self._not_found.build(closest), [], False)
         finally:
             logger.info(
                 "query_timing",
@@ -100,6 +121,7 @@ class QueryService:
                     "repo_id": repo_id,
                     "question_chars": len(question),
                     "outcome": outcome,
+                    "overview": is_overview,
                     "total_s": round(time.perf_counter() - started, 3),
                     "chunks": [
                         {"path": c.path, "score": round(c.similarity, 3)}
@@ -141,6 +163,9 @@ def build_query_service(
         PromptBuilder(settings.max_prompt_chars),
         CitationBuilder(),
         max_question_chars=settings.max_question_chars,
+        overview_loader=OverviewLoader(
+            ChromaOverviewSource(chroma_client, collection_name_for)
+        ),
     )
 
 
