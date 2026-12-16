@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-16T04:14:26.010340+00:00",
+  "commit_sha": "17e8e3a6f553d17c521cc59cf6dd76ec18070641",
+  "model": "openai/gpt-oss-20b",
+  "provider": "hosted",
+  "chunk_size_chars": 1000,
+  "chunk_overlap_chars": 150,
+  "top_k": 5,
+  "max_prompt_chars": 12000,
+  "max_answer_length": 512,
+  "threshold": 0.29,
+  "llm_timeout_s": 110.0,
+  "llm_max_retries": 2,
+  "ingestion_timeout_s": 300,
+  "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "logical_cpus": 8,
+  "os": "Windows-10-10.0.19045-SP0"
+}

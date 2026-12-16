@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-12-16T04:43:02.547033+00:00",
+  "base_url": "http://127.0.0.1:18000",
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "pass_rate": 1.0,
+    "answerable_pass_rate": 1.0,
+    "unanswerable_pass_rate": 0,
+    "retrieval_hit_rate": 1.0,
+    "per_repo": {
+      "jlevy/the-art-of-command-line": {
+        "passed": 1,
+        "total": 1,
+        "pass_rate": 1.0
+      },
+      "kennethreitz/records": {
+        "passed": 1,
+        "total": 1,
+        "pass_rate": 1.0
+      },
+      "pallets/flask": {
+        "passed": 1,
+        "total": 1,
+        "pass_rate": 1.0
+      }
+    },
+    "target": 1.0,
+    "meets_target": true
+  },
+  "results": [
+    {
+      "id": "ov-01",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.987,
+      "answer": "**Answer:** The repository contains a lightweight Python library called **Records** that lets users execute raw SQL queries against various relational databases (PostgreSQL, MySQL, SQLite, etc.) and provides a convenient, record\u2011style interface for accessing query results.\n\n**Steps:**  \n1. The `records.py` module defines a `Database` class that connects to a database via a connection string.  \n2. Users call `db.query(sql)` or `db.query_file(path)` to run SQL.  \n3. The result is a `Rows` object that supports indexing, iteration, and methods like `.first()`, `.all()`, `.as_dict()`, and `.as_dict(ordered=True)` for easy data access.\n\n**Files used:**\n- `README.md:1-16`\n- `README.md:18-60`\n- `README.md:54-63`\n- `.github/FUNDING.yml:1-1`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        ".github/FUNDING.yml"
+      ],
+      "error": null
+    },
+    {
+      "id": "ov-02",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 2.533,
+      "answer": "**Answer:** The repository contains the source code and documentation for Flask, a lightweight WSGI web application framework written in Python.\n\n**Steps:**\n1. The `README.md` explains Flask\u2019s purpose and provides a simple \u201cHello, World!\u201d example.  \n2. The `docs/` directory holds detailed deployment and pattern guides for using Flask with various servers and tools.  \n3. Configuration files like `.pre-commit-config.yaml` set up code quality checks for the project.\n\n**Files used:**\n- `README.md:1-22`\n- `README.md:20-53`\n- `.pre-commit-config.yaml:1-24`",
+      "cited": [
+        "README.md",
+        "README.md",
+        ".pre-commit-config.yaml"
+      ],
+      "error": null
+    },
+    {
+      "id": "ov-03",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.969,
+      "answer": "**Answer:** The repository hosts \u201cThe Art of Command Line,\u201d a concise guide with tips, tricks, and best practices for using the command line, primarily focused on Linux but also covering macOS and Windows.\n\n**Steps:**\n1. The `README.md` introduces the guide and its purpose.  \n2. The file lists sections such as Basics, Everyday use, System debugging, etc.  \n3. `AUTHORS.md` and `admin/authors-info.yml` document contributors and maintainers.\n\n**Files used:**\n- `README.md:1-2`\n- `README.md:5-22`\n- `README.md:24-24`\n- `AUTHORS.md:1-11`\n- `CONTRIBUTING.md:57-59`\n- `CONTRIBUTING.md:61-65`\n- `CONTRIBUTING.md:26-30`\n- `admin/authors-info.yml:1-21`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "AUTHORS.md",
+        "CONTRIBUTING.md",
+        "CONTRIBUTING.md",
+        "CONTRIBUTING.md",
+        "admin/authors-info.yml"
+      ],
+      "error": null
+    }
+  ]
+}
