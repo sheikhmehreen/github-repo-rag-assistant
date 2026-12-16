@@ -107,6 +107,15 @@ def is_refusal(answer: str) -> bool:
     return any(marker in normalized for marker in REFUSAL_MARKERS)
 
 
+def _without_file_list(answer: str) -> str:
+    """Drop the app-built file list so paths cannot satisfy a keyword."""
+    head, marker, tail = answer.partition("**Files used:**")
+    if not marker:
+        return answer
+    _, gap, rest = tail.partition("\n\n")
+    return head + gap + rest
+
+
 def keyword_hit(answer: str, keywords: tuple[str, ...] | list[str]) -> bool:
     normalized = _squash(answer)
     return any(_squash(word) in normalized for word in keywords)
@@ -157,7 +166,7 @@ def score_question(
         else None
     )
     keywords = (
-        keyword_hit(answer, question.expected_keywords)
+        keyword_hit(_without_file_list(answer), question.expected_keywords)
         if question.answerable and not error
         else None
     )

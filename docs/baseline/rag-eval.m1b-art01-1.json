@@ -1,0 +1,157 @@
+{
+  "generated_at": "2026-12-15T15:15:14.042916+00:00",
+  "base_url": "http://127.0.0.1:18000",
+  "summary": {
+    "total": 8,
+    "passed": 7,
+    "pass_rate": 0.875,
+    "answerable_pass_rate": 0.8333,
+    "unanswerable_pass_rate": 1.0,
+    "retrieval_hit_rate": 0.8333,
+    "per_repo": {
+      "jlevy/the-art-of-command-line": {
+        "passed": 7,
+        "total": 8,
+        "pass_rate": 0.875
+      }
+    },
+    "target": 0.88,
+    "meets_target": false
+  },
+  "results": [
+    {
+      "id": "art-01",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.088,
+      "answer": "**Answer:** Use the `find` command with the `-name` option, e.g.  \n```sh\nfind . -name '*.py'\n```\nThis searches the current directory and all subdirectories for files whose names match the pattern.\n\n**Steps:**  \n1. Run `find` in the desired root directory.  \n2. Use `-name` followed by a glob pattern (e.g., `*.txt`, `myfile*`).  \n3. `find` will recursively list all matching files.\n\n**Files used:**\n- `README.md:378-387`\n- `README.md:368-382`\n- `README.md:74-76`\n- `README.md:94-101`\n- `README.md:254-263`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-02",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.72,
+      "answer": "**Answer:** The guide lists `du` (e.g., `du -hs *`) and `df` for quick disk\u2011usage summaries, and recommends `ncdu` as a more interactive tool for exploring disk usage.\n\n**Steps:**  \n1. `du` reports space used by files/directories.  \n2. `df` shows filesystem disk space usage.  \n3. `ncdu` provides a navigable, ncurses\u2011based view of disk usage.\n\n**Files used:**\n- `README.md:312-322`\n- `README.md:533-549`\n- `README.md:324-332`\n- `README.md:350-353`\n- `README.md:64-74`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-03",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.13,
+      "answer": "**Answer:** Use `netstat -lntp`, `ss -plat`, or `lsof -iTCP -sTCP:LISTEN -P -n` to list processes listening on ports.\n\n**Steps:**\n1. Run `netstat -lntp` to show listening TCP sockets with process IDs.  \n2. Alternatively, use `ss -plat` for a similar, more modern output.  \n3. Or execute `lsof -iTCP -sTCP:LISTEN -P -n` to list listening sockets and the owning processes.\n\n**Files used:**\n- `README.md:102-118`\n- `README.md:340-350`\n- `README.md:501-533`\n- `README.md:312-322`\n- `README.md:324-332`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-04",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.545,
+      "answer": "**Answer:** The guide recommends using `jq` for JSON processing, and for interactive use it also suggests `jid` and `jiq`.\n\n**Steps:**\n1. `jq` is the primary tool for querying and manipulating JSON data.  \n2. `jid` and `jiq` are interactive wrappers that make working with `jq` more convenient.  \n\n```markdown\n- For JSON, use [`jq`](http://stedolan.github.io/jq/). For interactive use, also see [`jid`](https://github.com/simeji/jid) and [`jiq`](https://github.com/fiatjaf/jiq).\n```\n(README.md, lines 225\u2011237)\n\n**Files used:**\n- `README.md:225-237`\n- `README.md:5-22`\n- `README.md:34-43`\n- `README.md:55-62`\n- `AUTHORS.md:104-107`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "AUTHORS.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-05",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 12.957,
+      "answer": "**Answer:** The guide explains that `xargs` (or `parallel`) is very powerful, letting you control how many items execute per line with `-L` and parallelism with `-P`. It suggests testing with `xargs echo` first and notes that `-I{}` is handy for placeholder substitution. Examples include:\n\n```bash\nfind . -name '*.py' | xargs grep some_function\ncat hosts | xargs -I{} ssh root@{} hostname\n```\n\n**Steps:**\n1. Use `xargs` to pipe input into commands.  \n2. Control line and parallel limits with `-L` and `-P`.  \n3. Test with `xargs echo` to verify behavior.  \n4. Use `-I{}` for placeholder substitution in commands.\n\n**Files used:**\n- `README.md:94-101`\n- `README.md:34-43`\n- `README.md:471-503`\n- `README.md:24-24`\n- `README.md:606-613`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-06",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": false,
+      "refused": true,
+      "latency_s": 2.007,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-07",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 1.332,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-08",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 2.439,
+      "answer": "Not found in the repo.",
+      "cited": [],
+      "error": null
+    }
+  ]
+}

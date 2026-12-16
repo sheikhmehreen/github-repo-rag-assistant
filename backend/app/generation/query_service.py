@@ -11,6 +11,7 @@ from app.core.config import Settings
 from app.database.models import RepoStatus
 from app.database.repository import RepoNotFoundError as DatabaseRepoNotFoundError
 from app.database.repository import RepoRepository
+from app.generation.answer_template import AnswerTemplate
 from app.generation.citations import Citation, CitationBuilder
 from app.generation.errors import (
     QuestionInvalidError,
@@ -50,6 +51,7 @@ class QueryService:
         self._llm = llm
         self._prompts = prompt_builder
         self._citations = citation_builder
+        self._template = AnswerTemplate()
         self._max_question_chars = max_question_chars
 
     def query(self, repo_id: str, question: str) -> QueryResult:
@@ -83,12 +85,14 @@ class QueryService:
                 answer = self._llm.generate(prompt.system, prompt.user)
             finally:
                 timings["llm_s"] = round(time.perf_counter() - llm_started, 3)
-            if answer.strip().casefold().startswith(NOT_FOUND_ANSWER.casefold()):
-                outcome = "not_found"
-                return QueryResult(NOT_FOUND_ANSWER, [], False)
-            citations = self._citations.build(prompt.used_chunks)
-            outcome = "answered"
-            return QueryResult(answer, citations, True)
+            if not self._template.is_refusal(answer, NOT_FOUND_ANSWER):
+                citations = self._citations.build(prompt.used_chunks)
+                formatted = self._template.render(answer, citations)
+                if formatted is not None:
+                    outcome = "answered"
+                    return QueryResult(formatted, citations, True)
+            outcome = "not_found"
+            return QueryResult(NOT_FOUND_ANSWER, [], False)
         finally:
             logger.info(
                 "query_timing",
