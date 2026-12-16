@@ -44,7 +44,9 @@ def server():
 
 
 def test_none_provider_makes_no_call():
-    assert trigger_deploy.build_request("none", "https://hook.example/x", "sha-1") is None
+    assert (
+        trigger_deploy.build_request("none", "https://hook.example/x", "sha-1") is None
+    )
     assert trigger_deploy.build_request("", None, None) is None
     assert trigger_deploy.build_request(None, None, None) is None
 
@@ -78,9 +80,7 @@ def test_unknown_provider_and_missing_hook_are_errors():
 
 def test_main_never_prints_the_hook_url(monkeypatch, capsys):
     monkeypatch.setenv("DEPLOY_PROVIDER", "render")
-    monkeypatch.setenv(
-        "DEPLOY_HOOK_URL", "https://hook.example/deploy?key=SUPERSECRET"
-    )
+    monkeypatch.setenv("DEPLOY_HOOK_URL", "https://hook.example/deploy?key=SUPERSECRET")
     monkeypatch.setattr(sys, "argv", ["trigger_deploy.py", "--dry-run"])
     assert trigger_deploy.main() == 0
     captured = capsys.readouterr()
