@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 
-INDEX_VERSION = 3  # raise this whenever chunking or embedding changes
+INDEX_VERSION = 4  # raise this whenever chunking or embedding changes
 
 
 class RepoStatus(str, Enum):

@@ -13,9 +13,13 @@ from dataclasses import dataclass
 from pathlib import PurePosixPath
 from typing import Protocol
 
+from app.retrieval.fusion import reciprocal_rank_fusion
+from app.retrieval.keyword_index import KeywordHit
+
 logger = logging.getLogger(__name__)
 MAX_TOP_K = 20
 README_FALLBACK_MIN_SIMILARITY = 0.20
+CANDIDATE_POOL = 20
 
 
 @dataclass(frozen=True)
@@ -31,13 +35,13 @@ class RawHit:
 
 @dataclass(frozen=True)
 class RetrievedChunk:
-    """A retrieved chunk that met the configured similarity threshold."""
+    """A retrieved chunk that is relevant enough to use."""
 
     text: str
     path: str
     start_line: int
     end_line: int
-    similarity: float
+    similarity: float | None  # None: found by keyword search only
 
 
 class VectorSearch(Protocol):
@@ -46,6 +50,10 @@ class VectorSearch(Protocol):
     def query(
         self, repo_id: str, embedding: Sequence[float], top_k: int
     ) -> list[RawHit]: ...
+
+
+class KeywordSearch(Protocol):
+    def search(self, repo_id: str, question: str, limit: int) -> list[KeywordHit]: ...
 
 
 EmbedQuery = Callable[[str], Sequence[float]]
@@ -75,12 +83,14 @@ class Retriever:
         *,
         top_k: int = 5,
         min_similarity: float = 0.30,
+        keyword_search: KeywordSearch | None = None,
     ) -> None:
         _validate(top_k, min_similarity)
         self._embed_query = embed_query
         self._search = vector_search
         self._top_k = top_k
         self._min_similarity = min_similarity
+        self._keywords = keyword_search
 
     def retrieve(
         self,
@@ -90,14 +100,15 @@ class Retriever:
         top_k: int | None = None,
         min_similarity: float | None = None,
     ) -> list[RetrievedChunk]:
-        """Return above-threshold chunks in descending similarity order."""
+        """Return relevant chunks, best first (fused rank in hybrid mode)."""
         if not question.strip():
             return []
         k = self._top_k if top_k is None else top_k
         threshold = self._min_similarity if min_similarity is None else min_similarity
         _validate(k, threshold)
         embedding = self._embed_query(question)
-        hits = self._search.query(repo_id, embedding, k)
+        pool = k if self._keywords is None else CANDIDATE_POOL
+        hits = self._search.query(repo_id, embedding, pool)
         chunks = [
             RetrievedChunk(
                 text=hit.text,
@@ -117,6 +128,10 @@ class Retriever:
                 and chunk.similarity >= README_FALLBACK_MIN_SIMILARITY
             ]
         passed.sort(key=lambda chunk: chunk.similarity, reverse=True)
+        # Keywords only re-order and add to a relevant result. They never turn a
+        # refusal into an answer, because almost any question shares some word.
+        if passed and self._keywords is not None:
+            passed = self._fuse(repo_id, question, chunks, passed)
         logger.info(
             "retrieval repo_id=%s fetched=%d passed=%d threshold=%.2f",
             repo_id,
@@ -126,12 +141,37 @@ class Retriever:
         )
         return passed[:k]
 
+    def _fuse(
+        self,
+        repo_id: str,
+        question: str,
+        candidates: list[RetrievedChunk],
+        passed: list[RetrievedChunk],
+    ) -> list[RetrievedChunk]:
+        by_key = {_key(chunk): chunk for chunk in candidates}
+        keyword_keys = []
+        for hit in self._keywords.search(repo_id, question, CANDIDATE_POOL):
+            key = _key(hit)
+            keyword_keys.append(key)
+            by_key.setdefault(
+                key,
+                RetrievedChunk(
+                    hit.text, hit.path, hit.start_line, hit.end_line, None
+                ),
+            )
+        order = reciprocal_rank_fusion([[_key(c) for c in passed], keyword_keys])
+        return [by_key[key] for key in order]
+
     def closest_paths(self, repo_id: str, question: str, limit: int = 3) -> list[str]:
         """Paths of the best matches, even below the threshold (for not-found)."""
         if not question.strip():
             return []
         hits = self._search.query(repo_id, self._embed_query(question), self._top_k)
         return list(dict.fromkeys(hit.path for hit in hits if hit.path))[:limit]
+
+
+def _key(item: RetrievedChunk | KeywordHit) -> tuple[str, int, int]:
+    return (item.path, item.start_line, item.end_line)
 
 
 def _is_readme(path: str) -> bool:

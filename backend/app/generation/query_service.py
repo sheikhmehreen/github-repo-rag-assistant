@@ -124,7 +124,12 @@ class QueryService:
                     "overview": is_overview,
                     "total_s": round(time.perf_counter() - started, 3),
                     "chunks": [
-                        {"path": c.path, "score": round(c.similarity, 3)}
+                        {
+                            "path": c.path,
+                            "score": None
+                            if c.similarity is None
+                            else round(c.similarity, 3),
+                        }
                         for c in chunks
                     ],
                     **timings,
@@ -140,6 +145,7 @@ def build_query_service(
     repo_status: Callable[[str], object],
     llm: LLMClient | None = None,
 ) -> QueryService:
+    from app.retrieval.keyword_index import SqliteKeywordIndex
     from app.retrieval.retriever import Retriever
 
     def timed_embed(text: str) -> list[float]:
@@ -155,6 +161,9 @@ def build_query_service(
         ChromaVectorSearch(chroma_client, collection_name_for),
         top_k=settings.retrieval_top_k,
         min_similarity=settings.retrieval_min_similarity,
+        keyword_search=SqliteKeywordIndex(settings.keyword_index_path)
+        if settings.hybrid_search
+        else None,
     )
     return QueryService(
         retriever,

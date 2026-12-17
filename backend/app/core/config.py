@@ -52,6 +52,7 @@ class Settings(BaseSettings):
 
     # Retrieval (Epic 5)
     retrieval_top_k: int = Field(default=8, ge=1, le=20)
+    hybrid_search: bool = True
     retrieval_min_similarity: float = Field(default=0.29, ge=-1.0, le=1.0)
     max_question_chars: int = Field(default=1000, ge=1)
     max_prompt_chars: int = Field(default=12_000, ge=2000)
@@ -127,6 +128,11 @@ class Settings(BaseSettings):
         return self
 
     # Helper Unit Properties
+    @property
+    def keyword_index_path(self) -> Path:
+        # Next to the SQLite repo database, so Docker keeps it in the same volume.
+        return self.sqlite_path.with_name("keywords.db")
+    
     @property
     def max_file_size_bytes(self) -> int:
         return self.max_file_size_kb * 1024
