@@ -56,7 +56,7 @@ def test_epic_four_defaults_include_batched_embeddings_and_storage_paths() -> No
 def test_epic_five_retrieval_and_generation_limits_are_bounded() -> None:
     settings = Settings(_env_file=None, debug=False)
 
-    assert settings.retrieval_top_k == 5
+    assert settings.retrieval_top_k == 8
     assert settings.retrieval_min_similarity == 0.29
     assert settings.max_question_chars == 1000
     assert settings.max_prompt_chars == 12_000
