@@ -6,6 +6,7 @@ from pathlib import PurePosixPath
 from langchain_core.documents import Document
 from langchain_text_splitters import Language, RecursiveCharacterTextSplitter
 
+from app.rag.code_splitter import CodeSplitter
 from app.rag.models import SourceFile
 
 _EXTENSION_LANGUAGE: dict[str, Language] = {
@@ -40,6 +41,7 @@ class RepoChunker:
         chunk_overlap: int = 150,
         count_tokens: Callable[[str], int] | None = None,
         max_tokens: int | None = None,
+                code_aware: bool = True,
     ) -> None:
         if chunk_size <= 0:
             raise ValueError("chunk_size must be positive")
@@ -49,6 +51,7 @@ class RepoChunker:
         self._chunk_overlap = chunk_overlap
         self._length = count_tokens or len
         self._max_tokens = max_tokens
+        self._code_splitter = CodeSplitter() if code_aware else None
         self._splitters: dict[
             tuple[Language | None, int], RecursiveCharacterTextSplitter
         ] = {}
@@ -83,25 +86,34 @@ class RepoChunker:
             return []
         language = _EXTENSION_LANGUAGE.get(PurePosixPath(source.path).suffix.lower())
         header = f"# File: {source.path}\n"
-        splitter = self._splitter_for(language, self._size_for(header))
+        size = self._size_for(header)
+        splitter = self._splitter_for(language, size)
+
+        blocks = None
+        if self._code_splitter is not None:
+            blocks = self._code_splitter.split(
+                source.path, text, lambda block: self._length(block) <= size
+            )
 
         documents: list[Document] = []
-        start = -1
-        # LangChain's start index assumes character overlap, so locate pieces here.
-        for index, piece in enumerate(splitter.split_text(text)):
-            found = text.find(piece, start + 1)
-            start = found if found >= 0 else max(start, 0)
-            documents.append(
-                Document(
-                    page_content=header + piece,
-                    metadata={
-                        "chunk_id": f"{repo_id}:{source.path}:{index}",
-                        "repo_id": repo_id,
-                        "path": source.path,
-                        "language": language.value if language else "text",
-                        "chunk_index": index,
-                        "start_line": text.count("\n", 0, start) + 1,
-                    },
+        for first_line, block in blocks if blocks is not None else [(1, text)]:
+            start = -1
+            # LangChain's start index assumes character overlap, so locate pieces.
+            for piece in splitter.split_text(block):
+                found = block.find(piece, start + 1)
+                start = found if found >= 0 else max(start, 0)
+                index = len(documents)
+                documents.append(
+                    Document(
+                        page_content=header + piece,
+                        metadata={
+                            "chunk_id": f"{repo_id}:{source.path}:{index}",
+                            "repo_id": repo_id,
+                            "path": source.path,
+                            "language": language.value if language else "text",
+                            "chunk_index": index,
+                            "start_line": first_line + block.count("\n", 0, start),
+                        },
+                    )
                 )
-            )
         return documents
