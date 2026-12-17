@@ -78,6 +78,7 @@ def _chunker() -> RepoChunker:
         settings.chunk_overlap,
         TokenCounter(settings.embedding_model_name),
         MAX_EMBEDDING_TOKENS,
+                code_aware=settings.code_aware_chunking,
     )
 
 

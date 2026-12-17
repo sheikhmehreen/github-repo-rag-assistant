@@ -24,6 +24,7 @@ def build_indexing_service() -> IndexingService:
             settings.chunk_overlap,
             TokenCounter(settings.embedding_model_name),
             MAX_EMBEDDING_TOKENS,
+                    code_aware=settings.code_aware_chunking,
         ),
         store=build_vector_store(),
         max_chunks_per_repo=settings.max_chunks_per_repo,

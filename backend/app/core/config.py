@@ -43,9 +43,10 @@ class Settings(BaseSettings):
         default_factory=lambda: {"api.github.com", "codeload.github.com"}
     )
 
-    # Chunking (units: characters)
+    # Chunking (units: tokens)
     chunk_size: int = Field(default=200, gt=0)
     chunk_overlap: int = Field(default=30, ge=0)
+    code_aware_chunking: bool = True
     chroma_persist_dir: Path = Field(default=Path("data/chroma"))
     max_chunks_per_repo: int = Field(default=5000, gt=0)
 
