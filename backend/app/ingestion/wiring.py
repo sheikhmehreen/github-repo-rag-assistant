@@ -17,6 +17,7 @@ from app.ingestion.url_validator import validate_github_url
 from app.rag.chunker import RepoChunker
 from app.rag.tokens import MAX_EMBEDDING_TOKENS, TokenCounter
 from app.retrieval.embedding_service import EmbeddingService
+from app.retrieval.keyword_index import SqliteKeywordIndex
 from app.retrieval.vector_store import ChromaVectorStore
 
 
@@ -141,6 +142,7 @@ def build_pipeline() -> IngestionPipeline:
         embedder=get_embedding_service(),
         vector_store=get_vector_store(),
         repository=get_repository(),
+        keyword_index=SqliteKeywordIndex(settings.keyword_index_path),
     )
     config = PipelineConfig(
         timeout_seconds=settings.ingestion_timeout_seconds,

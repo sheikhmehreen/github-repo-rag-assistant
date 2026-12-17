@@ -18,6 +18,7 @@ from app.core.stage_timing import StageRecorder
 from app.database.models import RepoRecord
 from app.database.repository import RepoRepository, SubmitResult
 from app.ingestion.types import Chunk, RepoInfo, SourceFile
+from app.retrieval.keyword_index import SqliteKeywordIndex
 from app.retrieval.vector_store import VectorStore, collection_name_for
 
 logger = logging.getLogger(__name__)
@@ -73,6 +74,7 @@ class PipelineDeps:
     embedder: Embedder
     vector_store: VectorStore
     repository: RepoRepository
+    keyword_index: SqliteKeywordIndex | None = None
 
 
 class _Deadline:
@@ -150,6 +152,8 @@ class IngestionPipeline:
         try:
             deps.repository.mark_processing(repo_id)
             deps.vector_store.delete_collection(collection)
+            if deps.keyword_index is not None:
+                deps.keyword_index.delete_repo(repo_id)
 
             step = "download"
             deadline.check(step)
@@ -229,6 +233,14 @@ class IngestionPipeline:
                             for chunk in batch
                         ],
                     )
+                    if deps.keyword_index is not None:
+                        deps.keyword_index.add_chunks(
+                            repo_id,
+                            [
+                                (c.file_path, c.text, c.start_line, c.end_line)
+                                for c in batch
+                            ],
+                        )
 
             step = "finalize"
             done = deps.repository.mark_ready(
@@ -281,6 +293,8 @@ class IngestionPipeline:
         logger.error("Ingestion failed for %s: %s", repo_id, message, exc_info=exc)
         try:
             self._deps.vector_store.delete_collection(collection)
+            if self._deps.keyword_index is not None:
+                self._deps.keyword_index.delete_repo(repo_id)
         except Exception:
             logger.warning(
                 "Could not remove partial collection %s", collection, exc_info=True

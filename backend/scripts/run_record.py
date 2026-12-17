@@ -34,6 +34,7 @@ def collect() -> dict:
         "chunk_size_chars": s.chunk_size,
         "chunk_overlap_chars": s.chunk_overlap,
         "top_k": s.retrieval_top_k,
+        "hybrid_search": s.hybrid_search,
         "max_prompt_chars": s.max_prompt_chars,
         "max_answer_length": s.llm_max_output_tokens,
         "threshold": s.retrieval_min_similarity,
