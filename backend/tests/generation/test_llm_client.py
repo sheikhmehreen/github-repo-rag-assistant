@@ -135,7 +135,7 @@ def test_client_factory_and_fake():
         build_llm_client(Settings(llm_provider="ollama")), OllamaLLMClient
     )
     with pytest.raises(LLMConfigError):
-        build_llm_client(Settings(llm_provider="hosted"))
+        build_llm_client(Settings(llm_provider="hosted", _env_file=None))
     fake = FakeLLMClient("yes")
     assert fake.generate("system", "question") == "yes"
     assert fake.calls == [("system", "question")]
