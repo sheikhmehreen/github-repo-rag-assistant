@@ -52,7 +52,7 @@ class Settings(BaseSettings):
 
     # Retrieval (Epic 5)
     retrieval_top_k: int = Field(default=8, ge=1, le=20)
-    hybrid_search: bool = True
+    hybrid_search: bool = False
     retrieval_min_similarity: float = Field(default=0.29, ge=-1.0, le=1.0)
     max_question_chars: int = Field(default=1000, ge=1)
     max_prompt_chars: int = Field(default=12_000, ge=2000)
