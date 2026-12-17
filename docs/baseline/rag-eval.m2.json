@@ -1,0 +1,460 @@
+{
+  "generated_at": "2026-12-16T12:41:45.461959+00:00",
+  "base_url": "http://127.0.0.1:18000",
+  "summary": {
+    "total": 25,
+    "passed": 22,
+    "pass_rate": 0.88,
+    "answerable_pass_rate": 0.8421,
+    "unanswerable_pass_rate": 1.0,
+    "retrieval_hit_rate": 0.8421,
+    "per_repo": {
+      "jlevy/the-art-of-command-line": {
+        "passed": 6,
+        "total": 8,
+        "pass_rate": 0.75
+      },
+      "kennethreitz/records": {
+        "passed": 7,
+        "total": 7,
+        "pass_rate": 1.0
+      },
+      "pallets/flask": {
+        "passed": 9,
+        "total": 10,
+        "pass_rate": 0.9
+      }
+    },
+    "target": 0.88,
+    "meets_target": true
+  },
+  "results": [
+    {
+      "id": "rec-01",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.943,
+      "answer": "**Answer:** The `Record` class represents a single row returned by a query.\n\n**Steps:**\n1. The `Record` class is defined in `records.py` and holds `_keys` and `_values` for a row.\n\n**Files used:**\n- `records.py:107-116`\n- `records.py:25-46`\n- `records.py:252-255`\n- `records.py:371-389`\n- `tests/test_records.py:99-113`",
+      "cited": [
+        "records.py",
+        "records.py",
+        "records.py",
+        "records.py",
+        "tests/test_records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-02",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.039,
+      "answer": "**Answer:** Use the `export()` method on the result set, passing the desired format name (e.g., `'csv'` or `'json'`). For example:\n\n```python\nrows = records('SELECT * FROM users')\nprint(rows.export('csv'))   # CSV output\nprint(rows.export('json'))  # JSON output\n```\n\n**Steps:**  \n1. Run a query to obtain a `rows` object.  \n2. Call `rows.export('csv')` or `rows.export('json')` to get the data in that format.  \n3. Print or write the returned string/bytes to a file as needed.\n\n**Files used:**\n- `records.py:460-475`\n- `README.md:112-125`\n- `records.py:474-484`\n- `README.md:82-94`\n- `README.rst:115-132`",
+      "cited": [
+        "records.py",
+        "README.md",
+        "records.py",
+        "README.md",
+        "README.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-03",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.853,
+      "answer": "**Answer:** Records uses **SQLAlchemy** to connect to the database.\n\n**Steps:**\n1. The README mentions \u201cRecords is proudly powered by [SQLAlchemy]\u201d.\n2. The code imports and uses `self._engine` and `self._engine.connect()`, which are SQLAlchemy engine objects.\n\n**Files used:**\n- `README.md:79-80`\n- `records.py:371-389`\n- `README.md:15-16`\n- `records.py:297-307`\n- `records.py:274-295`",
+      "cited": [
+        "README.md",
+        "records.py",
+        "README.md",
+        "records.py",
+        "records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-04",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.029,
+      "answer": "**Answer:** The `RecordCollection` class wraps an iterator of database rows, lazily fetching rows as they are iterated or accessed, caching them internally, and providing convenient methods (`scalar`, `one`, etc.) to retrieve single values or enforce row counts.\n\n**Steps:**  \n1. Stores the original iterator in `_rows` and keeps a list `_all_rows` for cached rows.  \n2. Implements `__iter__`, `__next__`, and `__getitem__` to fetch rows on demand, appending each fetched row to `_all_rows`.  \n3. Tracks whether more rows are pending via the `pending` flag, turning it off when the iterator is exhausted.  \n4. Provides helper methods (`scalar`, `one`, etc.) that use the cached rows to return single values or raise errors when the result set does not match expectations.\n\n**Files used:**\n- `records.py:107-116`\n- `records.py:136-165`\n- `records.py:233-250`\n- `tests/test_records.py:113-129`\n- `tests/test_records.py:15-31`",
+      "cited": [
+        "records.py",
+        "records.py",
+        "records.py",
+        "tests/test_records.py",
+        "tests/test_records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-05",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.959,
+      "answer": "**Answer:** Use the `Database.query` method and pass the parameters as keyword arguments, e.g.:\n\n```python\ndb = Database()\nrows = db.query('SELECT * FROM users WHERE id=:user_id', user_id=42)\n```\n\nThe `:user_id` placeholder is bound to the value `42` safely.\n\n**Steps:**  \n1. Create a `Database` instance.  \n2. Call `query` with an SQL string containing `:param` placeholders.  \n3. Provide the bound values as keyword arguments (`param=value`).  \n4. Iterate over the returned `RecordCollection` to access the rows.\n\n**Files used:**\n- `records.py:497-517`\n- `records.py:371-389`\n- `README.rst:68-78`\n- `README.rst:1-17`\n- `README.md:65-77`",
+      "cited": [
+        "records.py",
+        "records.py",
+        "README.rst",
+        "README.rst",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "rec-06",
+      "repo": "kennethreitz/records",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.85,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `setup.py`\n- `.github/workflows/ci.yml`",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "rec-07",
+      "repo": "kennethreitz/records",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.182,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `records.py`\n- `README.md`",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "fla-01",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.22,
+      "answer": "**Answer:** The `add_url_rule` method that registers a URL rule is defined in `src/flask/sansio/scaffold.py`.\n\n**Steps:**  \n1. Open `src/flask/sansio/scaffold.py`.  \n2. Locate the `@setupmethod` decorated `add_url_rule` definition.  \n3. This method handles rule registration for the application.\n\n**Files used:**\n- `src/flask/sansio/blueprints.py:412-428`\n- `src/flask/sansio/scaffold.py:373-401`\n- `src/flask/sansio/app.py:601-617`\n- `src/flask/sansio/scaffold.py:339-358`\n- `src/flask/sansio/blueprints.py:87-104`",
+      "cited": [
+        "src/flask/sansio/blueprints.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sansio/blueprints.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-02",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.864,
+      "answer": "**Answer:** Flask manages the request context by pushing a new context onto a stack at the start of a request and popping it when the request finishes. The active context is kept at the top of this stack, and Flask automatically pushes and pops contexts during requests, CLI commands, testing, and `with` blocks, ensuring that global proxies like `request`, `session`, `g`, and `current_app` refer to the correct context.\n\n**Steps:**\n1. When a request begins, Flask creates an `AppContext` (or `RequestContext`) and pushes it onto the context stack.  \n2. The active context becomes the top of the stack, and proxies forward attribute access to this context.  \n3. During the request lifecycle, Flask may push or pop additional contexts (e.g., during testing or nested `with` blocks).  \n4. After the request completes, Flask pops the context, restoring the previous one on the stack.\n\n**Files used:**\n- `docs/appcontext.rst:170-182`\n- `docs/quickstart.rst:449-466`\n- `src/flask/app.py:1572-1587`\n- `docs/appcontext.rst:144-150`\n- `docs/quickstart.rst:258-277`",
+      "cited": [
+        "docs/appcontext.rst",
+        "docs/quickstart.rst",
+        "src/flask/app.py",
+        "docs/appcontext.rst",
+        "docs/quickstart.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-03",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.08,
+      "answer": "**Answer:** A Blueprint is a collection of routes, templates, static files, and other application components that can be defined without an application instance and later registered on a Flask application. To register a blueprint, create it with `flask.Blueprint(name, import_name)` and then call `app.register_blueprint(blueprint, **options)` on the Flask app instance, optionally passing URL prefix or other options.  \n\n**Steps:**  \n1. Import `flask` and create a blueprint: `bp = flask.Blueprint('bp', __name__)`.  \n2. Define routes and other functions on `bp` using its decorators.  \n3. In your application factory or main file, instantiate the Flask app: `app = flask.Flask(__name__)`.  \n4. Register the blueprint: `app.register_blueprint(bp, url_prefix='/bp')`.  \n5. The blueprint\u2019s routes become available under the specified prefix.\n\n**Files used:**\n- `docs/blueprints.rst:19-33`\n- `src/flask/sansio/blueprints.py:119-133`\n- `tests/test_blueprints.py:1080-1083`\n- `docs/blueprints.rst:153-172`\n- `src/flask/sansio/blueprints.py:255-271`",
+      "cited": [
+        "docs/blueprints.rst",
+        "src/flask/sansio/blueprints.py",
+        "tests/test_blueprints.py",
+        "docs/blueprints.rst",
+        "src/flask/sansio/blueprints.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-04",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.438,
+      "answer": "**Answer:** The `flask` command line uses the `locate_app` helper to import a module or package named by the `FLASK_APP` environment variable (or the `--app` option). It then looks for an object named `app` (or the name given by `--app`), imports it, and returns it as a `Flask` instance.\n\n**Steps:**\n1. Read the `FLASK_APP` environment variable or the `--app` CLI argument.  \n2. Call `locate_app(module_name, app_name)` where `module_name` is the module/package name and `app_name` is the object name (default `\"app\"`).  \n3. `locate_app` imports the specified module/package.  \n4. It searches the module for an attribute matching `app_name`.  \n5. If found, it returns that attribute as a `Flask` instance; otherwise it raises an error (unless `raise_if_not_found=False`).\n\n**Files used:**\n- `src/flask/app.py:200-203`\n- `src/flask/cli.py:230-238`\n- `src/flask/app.py:108-119`\n- `src/flask/app.py:119-137`\n- `docs/lifecycle.rst:1-19`",
+      "cited": [
+        "src/flask/app.py",
+        "src/flask/cli.py",
+        "src/flask/app.py",
+        "src/flask/app.py",
+        "docs/lifecycle.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-05",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.935,
+      "answer": "**Answer:** By default Flask stores sessions in signed cookies on the client side. The `SecureCookieSession` class, which is the default session interface, serializes the session data into a cookie that is sent with each response.\n\n**Steps:**  \n1. Flask uses `SecureCookieSession` as the default session implementation.  \n2. `SecureCookieSession` inherits from `CallbackDict` and `SessionMixin`, storing session data in a dictionary.  \n3. When a response is sent, `save_session` adds the session data to a cookie (via `set_cookie`), and the cookie is signed to prevent tampering.  \n4. The cookie is sent back to the client and returned on subsequent requests, allowing Flask to reconstruct the session.\n\n**Files used:**\n- `src/flask/sessions.py:124-141`\n- `src/flask/ctx.py:390-403`\n- `src/flask/sessions.py:41-54`\n- `src/flask/sessions.py:337-350`\n- `src/flask/sessions.py:57-71`",
+      "cited": [
+        "src/flask/sessions.py",
+        "src/flask/ctx.py",
+        "src/flask/sessions.py",
+        "src/flask/sessions.py",
+        "src/flask/sessions.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-06",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.824,
+      "answer": "**Answer:** Flask renders a Jinja template by retrieving the current application context, obtaining the template from the app\u2019s `jinja_env`, and then rendering it with the supplied context variables.  \n\n**Steps:**  \n1. Get the current app context: `ctx = app_ctx._get_current_object()`.  \n2. Load the template from the Jinja environment: `template = ctx.app.jinja_env.from_string(source)` (or `get_template` for files).  \n3. Render the template with the context: `return _render(ctx, template, context)`.\n\n**Files used:**\n- `docs/templating.rst:1-18`\n- `src/flask/templating.py:151-160`\n- `docs/templating.rst:189-205`\n- `docs/design.rst:96-108`\n- `docs/templating.rst:31-62`",
+      "cited": [
+        "docs/templating.rst",
+        "src/flask/templating.py",
+        "docs/templating.rst",
+        "docs/design.rst",
+        "docs/templating.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-07",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.345,
+      "answer": "**Answer:** Use `app.config.from_object()` to load configuration from a Python module or class.  \nIf you pass a string, Flask imports the module or class; if you pass an instance, it loads the attributes directly.\n\n**Steps:**\n1. Import the module or class containing the config.  \n2. Call `app.config.from_object('module.ClassName')` or `app.config.from_object(ClassName())`.  \n3. Flask will copy all uppercase attributes into the config dictionary.\n\n**Files used:**\n- `docs/config.rst:515-534`\n- `src/flask/config.py:236-254`\n- `docs/config.rst:702-717`\n- `src/flask/config.py:50-67`\n- `docs/config.rst:14-29`",
+      "cited": [
+        "docs/config.rst",
+        "src/flask/config.py",
+        "docs/config.rst",
+        "src/flask/config.py",
+        "docs/config.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-08",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.746,
+      "answer": "**Answer:**\n\n`jsonify` serializes its arguments to JSON and returns a `flask.Response` object with the `application/json` MIME type. It delegates the actual response creation to the active app\u2019s JSON provider (`app.json.response()`), formatting the output with indentation in debug mode.\n\n**Steps:**  \n1. Accepts positional or keyword arguments (but not both).  \n2. Serializes the arguments to a JSON string.  \n3. Calls `app.json.response()` to create a `Response` object with `application/json` MIME type.  \n4. Returns the `Response` object.\n\n**Files used:**\n- `CHANGES.rst:326-328`\n- `docs/quickstart.rst:644-657`\n- `src/flask/json/__init__.py:138-151`\n- `tests/test_json.py:78-97`\n- `docs/quickstart.rst:631-642`",
+      "cited": [
+        "CHANGES.rst",
+        "docs/quickstart.rst",
+        "src/flask/json/__init__.py",
+        "tests/test_json.py",
+        "docs/quickstart.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "fla-09",
+      "repo": "pallets/flask",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.611,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `docs/extensiondev.rst`\n- `docs/design.rst`\n- `src/flask/cli.py`",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "fla-10",
+      "repo": "pallets/flask",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.737,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `README.md`\n- `docs/tutorial/install.rst`\n- `docs/extensiondev.rst`",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-01",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.825,
+      "answer": "**Answer:** Use the `find` command, e.g. `find . -iname '*pattern*'` to search for files whose names match *pattern* recursively from the current directory.\n\n**Steps:**\n1. Open a terminal in the directory you want to search.  \n2. Run `find . -iname '*pattern*'` (replace `pattern` with the text you\u2019re looking for).  \n3. `find` will list all matching files and directories under the current directory and its subdirectories.\n\n**Files used:**\n- `README.md:370-382`\n- `README.md:215-219`\n- `README.md:254-263`\n- `README.md:98-101`\n- `README.md:124-126`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-02",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.962,
+      "answer": "**Answer:** The guide lists `du` and `df` for quick disk\u2011usage summaries, and recommends `ncdu` for a more interactive view of disk usage.\n\n**Steps:**\n1. `du -hs *` shows per\u2011directory sizes.  \n2. `df -h` reports overall filesystem usage.  \n3. `ncdu` provides a navigable, disk\u2011usage explorer.\n\n**Files used:**\n- `README.md:312-320`\n- `README.md:326-332`\n- `README.md:68-68`\n- `README.md:350-353`\n- `README.md:539-549`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-03",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.04,
+      "answer": "**Answer:** Use a command like `netstat -lntp`, `ss -plat`, or `lsof -iTCP -sTCP:LISTEN -P -n` to list processes that are listening on TCP ports.\n\n**Steps:**\n1. Run `netstat -lntp` to show listening TCP sockets with the owning process ID and name.  \n2. Alternatively, use `ss -plat` for a similar listing with more detail.  \n3. Or execute `lsof -iTCP -sTCP:LISTEN -P -n` to display listening sockets and the processes that opened them.\n\n**Files used:**\n- `README.md:102-114`\n- `README.md:501-515`\n- `README.md:312-320`\n- `README.md:334-336`\n- `README.md:326-332`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-04",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.977,
+      "answer": "**Answer:** The guide recommends using **`jq`** for JSON processing, and mentions interactive tools **`jid`** and **`jiq`** as additional options.\n\n**Steps:**\n1. `jq` is highlighted as the primary JSON tool.  \n2. `jid` and `jiq` are listed as interactive alternatives.\n\n**Files used:**\n- `AUTHORS.md:107-107`\n- `AUTHORS.md:109-109`\n- `README.md:5-7`\n- `README.md:221-227`\n- `README.md:22-24`",
+      "cited": [
+        "AUTHORS.md",
+        "AUTHORS.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "art-05",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": false,
+      "refused": true,
+      "latency_s": 1.338,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `README.md`",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-06",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": false,
+      "refused": true,
+      "latency_s": 1.403,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `CONTRIBUTING.md`\n- `admin/authors-info.yml`",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-07",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.673,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `README.md`\n- `AUTHORS.md`",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "art-08",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 1.583,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `AUTHORS.md`\n- `admin/authors-info.yml`",
+      "cited": [],
+      "error": null
+    }
+  ]
+}
