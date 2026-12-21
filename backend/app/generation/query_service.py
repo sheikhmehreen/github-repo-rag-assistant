@@ -30,6 +30,7 @@ from app.retrieval.overview import (
     is_overview_question,
     merge_chunks,
 )
+from app.retrieval.reranker import Reranker
 from app.retrieval.retriever import Retriever
 
 logger = logging.getLogger(__name__)
@@ -129,12 +130,36 @@ class QueryService:
                             "score": None
                             if c.similarity is None
                             else round(c.similarity, 3),
+                            "rerank": None
+                            if c.rerank_score is None
+                            else round(c.rerank_score, 3),
                         }
                         for c in chunks
                     ],
                     **timings,
                 },
             )
+
+
+def build_reranker(
+    settings: Settings,
+    factory: Callable[[str, int], Reranker] | None = None,
+) -> Reranker | None:
+    """Return a loaded reranker, or None when it is off or cannot be loaded."""
+    if not settings.rerank_enabled:
+        return None
+    if factory is None:
+        from app.retrieval.reranker import CrossEncoderReranker
+
+        factory = CrossEncoderReranker
+    try:
+        reranker = factory(settings.rerank_model_name, settings.rerank_batch_size)
+        reranker.warm_up()
+    except Exception:
+        # A missing model must not stop the service: answer without reranking.
+        logger.exception("reranker could not be loaded; reranking is off")
+        return None
+    return reranker
 
 
 def build_query_service(
@@ -164,6 +189,8 @@ def build_query_service(
         keyword_search=SqliteKeywordIndex(settings.keyword_index_path)
         if settings.hybrid_search
         else None,
+        reranker=build_reranker(settings),
+        rerank_candidates=settings.rerank_candidates,
     )
     return QueryService(
         retriever,

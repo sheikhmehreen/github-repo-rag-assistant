@@ -8,13 +8,15 @@ similarity. We convert exactly once in :func:`distance_to_similarity`.
 from __future__ import annotations
 
 import logging
+import time
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import PurePosixPath
 from typing import Protocol
 
 from app.retrieval.fusion import reciprocal_rank_fusion
 from app.retrieval.keyword_index import KeywordHit
+from app.retrieval.reranker import Reranker
 
 logger = logging.getLogger(__name__)
 MAX_TOP_K = 20
@@ -41,13 +43,16 @@ class RetrievedChunk:
     path: str
     start_line: int
     end_line: int
-    similarity: float | None  # None: found by keyword search only
+    similarity: float | None # None: found by keyword search only
+    rerank_score: float | None = None # None: reranking was off or failed
 
 
 class VectorSearch(Protocol):
     """Interface required by :class:`Retriever`."""
 
     def query(
+
+
         self, repo_id: str, embedding: Sequence[float], top_k: int
     ) -> list[RawHit]: ...
 
@@ -76,6 +81,7 @@ def _validate(top_k: int, min_similarity: float) -> None:
 class Retriever:
     """Embed a question, search one repo, and return only strong matches."""
 
+
     def __init__(
         self,
         embed_query: EmbedQuery,
@@ -84,13 +90,19 @@ class Retriever:
         top_k: int = 5,
         min_similarity: float = 0.30,
         keyword_search: KeywordSearch | None = None,
+        reranker: Reranker | None = None,
+        rerank_candidates: int = CANDIDATE_POOL,
     ) -> None:
         _validate(top_k, min_similarity)
         self._embed_query = embed_query
+
+
         self._search = vector_search
         self._top_k = top_k
         self._min_similarity = min_similarity
         self._keywords = keyword_search
+        self._reranker = reranker
+        self._rerank_candidates = rerank_candidates
 
     def retrieve(
         self,
@@ -107,7 +119,8 @@ class Retriever:
         threshold = self._min_similarity if min_similarity is None else min_similarity
         _validate(k, threshold)
         embedding = self._embed_query(question)
-        pool = k if self._keywords is None else CANDIDATE_POOL
+        extended = self._keywords is not None or self._reranker is not None
+        pool = CANDIDATE_POOL if extended else k
         hits = self._search.query(repo_id, embedding, pool)
         chunks = [
             RetrievedChunk(
@@ -126,20 +139,57 @@ class Retriever:
                 for chunk in chunks
                 if _is_readme(chunk.path)
                 and chunk.similarity >= README_FALLBACK_MIN_SIMILARITY
+
+
             ]
         passed.sort(key=lambda chunk: chunk.similarity, reverse=True)
         # Keywords only re-order and add to a relevant result. They never turn a
         # refusal into an answer, because almost any question shares some word.
         if passed and self._keywords is not None:
             passed = self._fuse(repo_id, question, chunks, passed)
+        # Reranking only re-orders chunks that already passed the similarity
+        # gate, so it can never turn a refusal into an answer either.
+        rerank_s = None
+        if passed and self._reranker is not None:
+            started = time.perf_counter()
+            passed = self._rerank(question, passed, max(self._rerank_candidates, k))
+            rerank_s = round(time.perf_counter() - started, 3)
         logger.info(
             "retrieval repo_id=%s fetched=%d passed=%d threshold=%.2f",
             repo_id,
             len(chunks),
             len(passed),
             threshold,
+            extra={
+                "top_similarity": max(
+                    (chunk.similarity for chunk in chunks), default=None
+                ),
+                "reranked": bool(passed) and passed[0].rerank_score is not None,
+                "rerank_s": rerank_s,
+                "rerank_top": passed[0].rerank_score if passed else None,
+            },
         )
         return passed[:k]
+
+    def _rerank(
+        self, question: str, passed: list[RetrievedChunk], limit: int
+    ) -> list[RetrievedChunk]:
+        """Order the best `limit` candidates by reranker score; never raise."""
+        head = passed[:limit]
+        try:
+            scores = self._reranker.score(question, [chunk.text for chunk in head])
+
+
+            if len(scores) != len(head):
+                raise ValueError(f"expected {len(head)} scores, got {len(scores)}")
+        except Exception:
+            logger.exception("reranker failed; keeping the original order")
+            return passed
+        ranked = sorted(
+            zip(head, scores, strict=True), key=lambda pair: pair[1], reverse=True
+        )
+        return [replace(chunk, rerank_score=float(score)) for chunk, score in ranked]
+
 
     def _fuse(
         self,
