@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-18T15:35:42.101366+00:00",
+  "generated_at": "2026-12-21T05:39:04.443308+00:00",
   "base_url": "http://127.0.0.1:18000",
   "summary": {
     "total": 25,
-    "passed": 16,
-    "pass_rate": 0.64,
-    "answerable_pass_rate": 0.6316,
-    "unanswerable_pass_rate": 0.6667,
-    "retrieval_hit_rate": 1.0,
+    "passed": 24,
+    "pass_rate": 0.96,
+    "answerable_pass_rate": 0.9474,
+    "unanswerable_pass_rate": 1.0,
+    "retrieval_hit_rate": 0.9474,
     "per_repo": {
       "jlevy/the-art-of-command-line": {
-        "passed": 4,
+        "passed": 7,
         "total": 8,
-        "pass_rate": 0.5
+        "pass_rate": 0.875
       },
       "kennethreitz/records": {
         "passed": 7,
@@ -20,13 +20,13 @@
         "pass_rate": 1.0
       },
       "pallets/flask": {
-        "passed": 5,
+        "passed": 10,
         "total": 10,
-        "pass_rate": 0.5
+        "pass_rate": 1.0
       }
     },
     "target": 0.88,
-    "meets_target": false
+    "meets_target": true
   },
   "results": [
     {
@@ -37,8 +37,8 @@
       "retrieval_hit": true,
       "keyword_hit": true,
       "refused": false,
-      "latency_s": 1.46,
-      "answer": "**Answer:** The `Record` class represents a single row returned by a query.\n\n**Steps:**\n1. The file `records.py` defines a class named `Record` that models a row from a query result.\n\n**Files used:**\n- `records.py:252-261`\n- `records.py:1-28`\n- `tests/test_records.py:99-113`\n- `records.py:195-210`\n- `tests/test_records.py:80-97`\n- `records.py:391-398`\n- `records.py:233-250`\n- `records.py:374-392`",
+      "latency_s": 0.88,
+      "answer": "**Answer:** The `Record` class represents a single row returned by a query.\n\n**Steps:**\n1. The file `records.py` defines `class Record(object):` which models a row from a query.\n\n**Files used:**\n- `records.py:252-261`\n- `records.py:1-28`\n- `tests/test_records.py:99-113`\n- `records.py:195-210`\n- `tests/test_records.py:80-97`\n- `records.py:391-398`\n- `records.py:233-250`\n- `records.py:374-392`",
       "cited": [
         "records.py",
         "records.py",
@@ -59,8 +59,8 @@
       "retrieval_hit": true,
       "keyword_hit": true,
       "refused": false,
-      "latency_s": 1.104,
-      "answer": "**Answer:** Use the `export` method on the result set, passing the desired format name, e.g. `rows.export('csv')` or `rows.export('json')`.  \n\n**Steps:**  \n1. Execute a query to obtain a `rows` object.  \n2. Call `rows.export('csv')` to get a CSV string or `rows.export('json')` to get a JSON string.  \n3. Write the returned bytes/str to a file or print it.  \n\n```python\nrows = db.query('SELECT * FROM users')\ncsv_data = rows.export('csv')\njson_data = rows.export('json')\n```\n\n**Files used:**\n- `records.py:460-475`\n- `README.md:112-125`\n- `records.py:474-484`\n- `README.md:82-94`\n- `README.rst:115-132`\n- `records.py:30-46`\n- `README.rst:98-117`\n- `README.rst:68-78`",
+      "latency_s": 0.818,
+      "answer": "**Answer:** Use the `export` method on the result set, passing the desired format name (`'csv'`, `'json'`, etc.). For example:\n\n```python\nrows = db.query(\"SELECT * FROM users\")\nprint(rows.export('csv'))   # CSV output\nprint(rows.export('json'))  # JSON output\n```\n\n**Steps:**  \n1. Execute a query to obtain a `rows` object.  \n2. Call `rows.export('csv')` or `rows.export('json')` to get the data in that format.  \n3. Print or write the returned string to a file as needed.\n\n**Files used:**\n- `records.py:460-475`\n- `README.md:112-125`\n- `records.py:474-484`\n- `README.md:82-94`\n- `README.rst:115-132`\n- `records.py:30-46`\n- `README.rst:98-117`\n- `README.rst:68-78`",
       "cited": [
         "records.py",
         "README.md",
@@ -81,8 +81,8 @@
       "retrieval_hit": true,
       "keyword_hit": true,
       "refused": false,
-      "latency_s": 1.028,
-      "answer": "**Answer:** Records uses **SQLAlchemy** to connect to the database.\n\n**Steps:**\n1. The README mentions \u201cRecords is proudly powered by [SQLAlchemy]\u201d.\n2. The `Database` class in `records.py` creates connections via `self._engine.connect()`, where `_engine` is a SQLAlchemy engine.\n\n**Files used:**\n- `README.md:79-80`\n- `records.py:300-315`\n- `records.py:285-298`\n- `README.md:15-16`\n- `README.rst:80-90`\n- `README.rst:19-36`\n- `README.md:1-13`\n- `records.py:374-392`",
+      "latency_s": 0.698,
+      "answer": "**Answer:** Records uses **SQLAlchemy** to connect to the database.  \n\n**Steps:**  \n1. The README mentions \u201cRecords is proudly powered by [SQLAlchemy]\u201d.  \n2. The `Database` class in `records.py` creates connections via `self._engine.connect()`, where `_engine` is a SQLAlchemy engine.\n\n**Files used:**\n- `README.md:79-80`\n- `records.py:300-315`\n- `records.py:285-298`\n- `README.md:15-16`\n- `README.rst:80-90`\n- `README.rst:19-36`\n- `README.md:1-13`\n- `records.py:374-392`",
       "cited": [
         "README.md",
         "records.py",
@@ -103,8 +103,8 @@
       "retrieval_hit": true,
       "keyword_hit": true,
       "refused": false,
-      "latency_s": 1.102,
-      "answer": "**Answer:** The `RecordCollection` class wraps an iterator of record objects, lazily fetching rows, caching them, and providing convenient methods (`first`, `one`, `scalar`, `all`, etc.) to retrieve single or multiple records with optional default values or dictionary conversions.\n\n**Steps:**  \n1. Stores the original iterator in `_rows` and caches fetched rows in `_all_rows`.  \n2. Implements `__next__` to fetch the next row, append it to the cache, and signal exhaustion.  \n3. Provides indexing, slicing, and length support via `__getitem__` and `__len__`.  \n4. Offers helper methods (`first`, `one`, `scalar`, `all`) that return records or defaults, raising errors when expectations are violated.  \n5. Supports conversion to dictionaries or ordered dictionaries and exporting rows via Tablib.\n\n**Files used:**\n- `records.py:139-168`\n- `records.py:233-250`\n- `records.py:195-210`\n- `records.py:212-231`\n- `tests/test_records.py:115-129`\n- `records.py:91-113`\n- `tests/test_records.py:63-78`\n- `tests/test_records.py:99-113`",
+      "latency_s": 0.661,
+      "answer": "**Answer:** The `RecordCollection` class wraps an iterator of record objects, lazily fetching rows, caching them, and providing convenient methods (`first`, `one`, `scalar`, `all`, etc.) to retrieve single or multiple records with optional default handling and conversion to dictionaries.\n\n**Steps:**\n1. Stores the iterator in `self._rows` and caches fetched rows in `self._all_rows`.  \n2. Implements `__next__`, `__getitem__`, and `__len__` to support iteration, slicing, and length queries.  \n3. Provides helper methods (`first`, `one`, `scalar`, `all`, `as_dict`) that fetch records, enforce uniqueness, and return defaults or raise exceptions as needed.\n\n**Files used:**\n- `records.py:139-168`\n- `records.py:233-250`\n- `records.py:195-210`\n- `records.py:212-231`\n- `tests/test_records.py:115-129`\n- `records.py:91-113`\n- `tests/test_records.py:63-78`\n- `tests/test_records.py:99-113`",
       "cited": [
         "records.py",
         "records.py",
@@ -125,8 +125,8 @@
       "retrieval_hit": true,
       "keyword_hit": true,
       "refused": false,
-      "latency_s": 1.284,
-      "answer": "**Answer:** Use the `Database.query` (or `Connection.query`) method and pass the parameters as keyword arguments. For example:\n\n```python\ndb = Database()\nrows = db.query(\"SELECT * FROM users WHERE id = :user_id\", user_id=42)\n```\n\nThe `:user_id` placeholder is bound to the value `42` when the query is executed.  \n\n**Steps:**  \n1. Call `Database.query` (or `Connection.query`) with the SQL string.  \n2. Provide bound parameters as keyword arguments matching the named placeholders in the query.  \n3. The method returns a `RecordCollection` that can be iterated over for the results.\n\n**Files used:**\n- `records.py:374-392`\n- `records.py:300-315`\n- `records.py:400-403`\n- `records.py:423-440`\n- `records.py:405-421`\n- `records.py:497-517`\n- `README.rst:68-78`\n- `README.rst:1-17`",
+      "latency_s": 1.0,
+      "answer": "**Answer:** Use the `Database.query` (or `Connection.query`) method and pass the parameters as keyword arguments. For example:\n\n```python\ndb = Database()\nrows = db.query(\"SELECT * FROM users WHERE id = :user_id\", user_id=42)\n```\n\nThe `:user_id` placeholder is bound to the value `42` when the query is executed.  \n\n**Steps:**  \n1. Call `Database.query` (or `Connection.query`) with the SQL string.  \n2. Provide bound parameters as keyword arguments matching the placeholders in the query.  \n3. The method returns a `RecordCollection` that can be iterated over for the results.\n\n**Files used:**\n- `records.py:374-392`\n- `records.py:300-315`\n- `records.py:400-403`\n- `records.py:423-440`\n- `records.py:405-421`\n- `records.py:497-517`\n- `README.rst:68-78`\n- `README.rst:1-17`",
       "cited": [
         "records.py",
         "records.py",
@@ -147,7 +147,7 @@
       "retrieval_hit": null,
       "keyword_hit": null,
       "refused": true,
-      "latency_s": 0.661,
+      "latency_s": 0.438,
       "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `setup.py`\n- `.github/workflows/ci.yml`",
       "cited": [],
       "error": null
@@ -160,7 +160,7 @@
       "retrieval_hit": null,
       "keyword_hit": null,
       "refused": true,
-      "latency_s": 0.168,
+      "latency_s": 0.062,
       "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `records.py`\n- `README.md`\n- `README.rst`",
       "cited": [],
       "error": null
@@ -173,8 +173,8 @@
       "retrieval_hit": true,
       "keyword_hit": true,
       "refused": false,
-      "latency_s": 1.688,
-      "answer": "**Answer:** The `add_url_rule` method that actually registers a URL rule is defined in `src/flask/sansio/app.py` (lines 605\u2011617).\n\n**Steps:**  \n1. Open `src/flask/sansio/app.py`.  \n2. Locate the `@setupmethod` decorated `add_url_rule` function.  \n3. This method handles the rule registration logic.\n\n**Files used:**\n- `src/flask/sansio/blueprints.py:412-428`\n- `src/flask/sansio/scaffold.py:375-401`\n- `src/flask/sansio/app.py:605-617`\n- `src/flask/sansio/scaffold.py:343-361`\n- `src/flask/sansio/blueprints.py:87-104`\n- `src/flask/sansio/scaffold.py:363-373`\n- `src/flask/sansio/app.py:251-261`\n- `src/flask/sansio/scaffold.py:430-441`",
+      "latency_s": 1.09,
+      "answer": "**Answer:** The `add_url_rule` method that actually registers a URL rule is defined in `src/flask/sansio/app.py` (lines 605\u2011617).\n\n**Steps:**\n1. Open `src/flask/sansio/app.py`.  \n2. Locate the `@setupmethod` decorated `add_url_rule` definition.  \n3. This method handles the endpoint resolution, options, and ultimately registers the rule with the app\u2019s URL map.\n\n**Files used:**\n- `src/flask/sansio/blueprints.py:412-428`\n- `src/flask/sansio/scaffold.py:375-401`\n- `src/flask/sansio/app.py:605-617`\n- `src/flask/sansio/scaffold.py:343-361`\n- `src/flask/sansio/blueprints.py:87-104`\n- `src/flask/sansio/scaffold.py:363-373`\n- `src/flask/sansio/app.py:251-261`\n- `src/flask/sansio/scaffold.py:430-441`",
       "cited": [
         "src/flask/sansio/blueprints.py",
         "src/flask/sansio/scaffold.py",
@@ -195,8 +195,8 @@
       "retrieval_hit": true,
       "keyword_hit": true,
       "refused": false,
-      "latency_s": 1.425,
-      "answer": "**Answer:** Flask pushes a request context onto a stack at the start of each request and pops it at the end, making the active context available via proxies such as `request`, `session`, `g`, and `current_app`. The context is tracked like a stack, with the active context at the top, and Flask automatically manages pushing and popping during requests, CLI commands, testing, and `with` blocks.\n\n**Steps:**\n1. When a request begins, Flask creates a new `RequestContext` and pushes it onto the context stack.  \n2. The proxies (`request`, `session`, `g`, `current_app`) forward attribute access to the object stored in the top\u2011of\u2011stack context.  \n3. During the request lifecycle, Flask may push additional contexts (e.g., for nested requests) but always keeps the current one at the top.  \n4. At the end of the request, Flask pops the context, triggering any registered teardown functions.\n\n**Files used:**\n- `docs/appcontext.rst:170-182`\n- `docs/quickstart.rst:449-466`\n- `docs/appcontext.rst:144-150`\n- `docs/quickstart.rst:258-277`\n- `docs/shell.rst:21-39`\n- `CHANGES.rst:1351-1358`\n- `src/flask/app.py:1578-1592`\n- `src/flask/ctx.py:260-273`",
+      "latency_s": 0.951,
+      "answer": "**Answer:** Flask pushes a request context onto a stack at the start of each request and pops it at the end, making the active context available via proxies such as `request`, `session`, `g`, and `current_app`. The context is tracked like a stack, with the most recent context at the top, and Flask automatically manages pushing and popping during requests, CLI commands, testing, and `with` blocks.\n\n**Steps:**\n1. When a request begins, Flask creates a new `RequestContext` and pushes it onto the context stack.  \n2. The proxies (`request`, `session`, `g`, `current_app`) forward attribute access to the object stored in the current contextvar.  \n3. During the request, Flask may push additional contexts (e.g., for nested requests) but always keeps the active one on top.  \n4. At the end of the request, Flask pops the context, triggering any teardown functions registered with `teardown_request` and `teardown_appcontext`.\n\n**Files used:**\n- `docs/appcontext.rst:170-182`\n- `docs/quickstart.rst:449-466`\n- `docs/appcontext.rst:144-150`\n- `docs/quickstart.rst:258-277`\n- `docs/shell.rst:21-39`\n- `CHANGES.rst:1351-1358`\n- `src/flask/app.py:1578-1592`\n- `src/flask/ctx.py:260-273`",
       "cited": [
         "docs/appcontext.rst",
         "docs/quickstart.rst",
@@ -213,14 +213,23 @@
       "id": "fla-03",
       "repo": "pallets/flask",
       "answerable": true,
-      "passed": false,
-      "retrieval_hit": null,
-      "keyword_hit": null,
-      "refused": null,
-      "latency_s": 1.808,
-      "answer": "",
-      "cited": [],
-      "error": "HTTP 502: {\"error\":{\"code\":\"LLM_ERROR\",\"message\":\"The language model request failed.\"}}"
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.717,
+      "answer": "**Answer:** A Blueprint is a reusable collection of routes, templates, static files, and other application components that can be defined without an application object and later registered on a Flask application.  \nTo register a Blueprint on an application, create the Blueprint instance and call `app.register_blueprint(blueprint, **options)` (or `blueprint.register_blueprint(blueprint)` for nested blueprints), passing any desired options such as `url_prefix` or `name`.\n\n**Steps:**\n1. Import `flask` and create a Blueprint: `bp = flask.Blueprint('bp', __name__)`.  \n2. Define routes and other functions on `bp`.  \n3. Register it on an app: `app.register_blueprint(bp, url_prefix='/prefix')`.  \n4. The Blueprint\u2019s routes become part of the app\u2019s URL map.\n\n**Files used:**\n- `docs/blueprints.rst:19-33`\n- `src/flask/sansio/blueprints.py:119-133`\n- `src/flask/sansio/blueprints.py:34-39`\n- `src/flask/sansio/blueprints.py:41-62`\n- `tests/test_blueprints.py:1080-1083`\n- `docs/blueprints.rst:153-172`\n- `src/flask/sansio/blueprints.py:255-271`\n- `docs/blueprints.rst:108-124`",
+      "cited": [
+        "docs/blueprints.rst",
+        "src/flask/sansio/blueprints.py",
+        "src/flask/sansio/blueprints.py",
+        "src/flask/sansio/blueprints.py",
+        "tests/test_blueprints.py",
+        "docs/blueprints.rst",
+        "src/flask/sansio/blueprints.py",
+        "docs/blueprints.rst"
+      ],
+      "error": null
     },
     {
       "id": "fla-04",
@@ -230,8 +239,8 @@
       "retrieval_hit": true,
       "keyword_hit": true,
       "refused": false,
-      "latency_s": 1.239,
-      "answer": "**Answer:** The `flask` command line uses the `locate_app` helper in `src/flask/cli.py` to import a module (by name) and then look for an application object inside it. It first imports the module, then checks for an attribute named `app` (or the name given by the `--app` option). If found, that object is returned; otherwise it raises an error unless `raise_if_not_found` is `False`.\n\n**Steps:**\n1. `flask` parses the `--app` option (defaulting to the `FLASK_APP` environment variable or a default module name).  \n2. It calls `locate_app(module_name, app_name, raise_if_not_found=True)`.  \n3. `locate_app` imports the specified module.  \n4. It retrieves the attribute named `app_name` (or `app` if none is given).  \n5. The retrieved object is returned as the Flask application instance.  \n6. If the attribute is missing and `raise_if_not_found` is `True`, an error is raised.\n\n**Files used:**\n- `src/flask/app.py:200-203`\n- `src/flask/app.py:108-119`\n- `src/flask/app.py:119-137`\n- `src/flask/cli.py:229-238`\n- `docs/lifecycle.rst:1-19`\n- `examples/tutorial/flaskr/__init__.py:1-3`\n- `src/flask/cli.py:34-34`\n- `docs/quickstart.rst:1-23`",
+      "latency_s": 1.046,
+      "answer": "**Answer:** The `flask` command line uses the `locate_app` helper in `src/flask/cli.py` to import the module you specify (via the `--app` option or the `FLASK_APP` environment variable) and then look for an application instance named `app` (or a name you provide). If it finds a `Flask` object it returns it; otherwise it returns `None` or raises an error depending on the `raise_if_not_found` flag.\n\n**Steps:**\n1. `flask` reads the `FLASK_APP` environment variable or the `--app` flag to get the module name.  \n2. It calls `locate_app(module_name, app_name, raise_if_not_found)` from `src/flask/cli.py`.  \n3. `locate_app` imports the module, then searches for an attribute matching `app_name` (default `\"app\"`).  \n4. If the attribute is a `Flask` instance, it is returned; otherwise an error is raised or `None` is returned.\n\n**Files used:**\n- `src/flask/app.py:200-203`\n- `src/flask/app.py:108-119`\n- `src/flask/app.py:119-137`\n- `src/flask/cli.py:229-238`\n- `docs/lifecycle.rst:1-19`\n- `examples/tutorial/flaskr/__init__.py:1-3`\n- `src/flask/cli.py:34-34`\n- `docs/quickstart.rst:1-23`",
       "cited": [
         "src/flask/app.py",
         "src/flask/app.py",
@@ -248,27 +257,45 @@
       "id": "fla-05",
       "repo": "pallets/flask",
       "answerable": true,
-      "passed": false,
-      "retrieval_hit": null,
-      "keyword_hit": null,
-      "refused": null,
-      "latency_s": 1.458,
-      "answer": "",
-      "cited": [],
-      "error": "HTTP 502: {\"error\":{\"code\":\"LLM_ERROR\",\"message\":\"The language model request failed.\"}}"
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.866,
+      "answer": "**Answer:** By default Flask stores session data in a signed cookie on the client side. The cookie contains a cryptographically signed representation of the session dictionary, so the client can read but not modify it without the secret key.\n\n**Steps:**\n1. Flask serializes the session dictionary into a cookie value.  \n2. It signs the value with the app\u2019s `secret_key`.  \n3. The signed cookie is sent to the client and returned on subsequent requests.  \n4. On each request Flask verifies the signature and loads the session data from the cookie.\n\n**Files used:**\n- `src/flask/sessions.py:124-141`\n- `src/flask/ctx.py:395-403`\n- `src/flask/sessions.py:337-350`\n- `src/flask/sessions.py:57-71`\n- `docs/api.rst:53-73`\n- `src/flask/testing.py:135-147`\n- `src/flask/sessions.py:233-247`\n- `docs/quickstart.rst:719-737`",
+      "cited": [
+        "src/flask/sessions.py",
+        "src/flask/ctx.py",
+        "src/flask/sessions.py",
+        "src/flask/sessions.py",
+        "docs/api.rst",
+        "src/flask/testing.py",
+        "src/flask/sessions.py",
+        "docs/quickstart.rst"
+      ],
+      "error": null
     },
     {
       "id": "fla-06",
       "repo": "pallets/flask",
       "answerable": true,
-      "passed": false,
-      "retrieval_hit": null,
-      "keyword_hit": null,
-      "refused": null,
-      "latency_s": 1.524,
-      "answer": "",
-      "cited": [],
-      "error": "HTTP 502: {\"error\":{\"code\":\"LLM_ERROR\",\"message\":\"The language model request failed.\"}}"
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.985,
+      "answer": "**Answer:** Flask renders a Jinja template by loading the template file (or string), creating a Jinja `Template` object from the Flask\u2011configured `jinja_env`, and then calling the template\u2019s `render()` method with the current request context, global variables, and any supplied context data. The helper functions `render_template()` and `render_template_string()` wrap this process, automatically merging Flask\u2019s standard context (e.g., `config`, `request`, `session`, `g`) and any context processors before rendering.\n\n**Steps:**\n1. `render_template()` (or `render_template_string()`) is called with the template name or source string and keyword arguments for context variables.  \n2. Flask obtains the current application context (`app_ctx`) and accesses `app.jinja_env`.  \n3. For a file name, `jinja_env.get_template(name)` loads the template; for a string, `jinja_env.from_string(source)` creates a `Template`.  \n4. Flask merges the supplied context with the standard context and any context processors.  \n5. The template\u2019s `render()` method is invoked with this merged context, producing the final rendered string.  \n6. The resulting string is returned to the caller (typically as an HTTP response).\n\n**Files used:**\n- `docs/templating.rst:1-18`\n- `src/flask/templating.py:151-160`\n- `docs/templating.rst:189-205`\n- `docs/design.rst:96-108`\n- `docs/templating.rst:31-62`\n- `docs/tutorial/templates.rst:1-16`\n- `docs/templating.rst:15-29`\n- `docs/templating.rst:128-148`",
+      "cited": [
+        "docs/templating.rst",
+        "src/flask/templating.py",
+        "docs/templating.rst",
+        "docs/design.rst",
+        "docs/templating.rst",
+        "docs/tutorial/templates.rst",
+        "docs/templating.rst",
+        "docs/templating.rst"
+      ],
+      "error": null
     },
     {
       "id": "fla-07",
@@ -278,8 +305,8 @@
       "retrieval_hit": true,
       "keyword_hit": true,
       "refused": false,
-      "latency_s": 1.324,
-      "answer": "**Answer:** Use `app.config.from_object()` to load a Python module or class, or `app.config.from_pyfile()` to load a plain `.py` file. For example:\n\n```python\n# Load from a module or class\napp.config.from_object('myapp.settings')          # import by name\n# or\nfrom myapp.settings import ProductionConfig\napp.config.from_object(ProductionConfig())        # instantiate if needed\n```\n\n```python\n# Load from a .py file\napp.config.from_pyfile('config.py')               # path relative to app root\n```\n\nBoth methods copy all uppercase attributes into the Flask config dictionary.\n\n**Files used:**\n- `docs/config.rst:515-534`\n- `src/flask/config.py:236-254`\n- `docs/config.rst:702-717`\n- `src/flask/config.py:50-67`\n- `docs/config.rst:14-29`\n- `tests/test_config.py:26-36`\n- `tests/test_config.py:39-45`\n- `src/flask/config.py:218-234`",
+      "latency_s": 1.0,
+      "answer": "**Answer:** Use `app.config.from_object()` to load configuration from a Python module or class, or `app.config.from_pyfile()` to load from a plain `.py` file.  \n\n**Steps:**  \n1. Call `app.config.from_object('module.name')` or pass the module/class directly.  \n2. For a file, call `app.config.from_pyfile('config.py')`.  \n3. The methods copy all uppercase attributes into the config dictionary.\n\n**Files used:**\n- `docs/config.rst:515-534`\n- `src/flask/config.py:236-254`\n- `docs/config.rst:702-717`\n- `src/flask/config.py:50-67`\n- `docs/config.rst:14-29`\n- `tests/test_config.py:26-36`\n- `tests/test_config.py:39-45`\n- `src/flask/config.py:218-234`",
       "cited": [
         "docs/config.rst",
         "src/flask/config.py",
@@ -296,27 +323,36 @@
       "id": "fla-08",
       "repo": "pallets/flask",
       "answerable": true,
-      "passed": false,
-      "retrieval_hit": null,
-      "keyword_hit": null,
-      "refused": null,
-      "latency_s": 2.096,
-      "answer": "",
-      "cited": [],
-      "error": "HTTP 502: {\"error\":{\"code\":\"LLM_ERROR\",\"message\":\"The language model request failed.\"}}"
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.001,
+      "answer": "**Answer:**\n\n`jsonify` serializes the given arguments to JSON and returns a `flask.Response` object with the `application/json` mimetype. It delegates the actual serialization to the active app\u2019s JSON provider (`app.json.response()`), formats the output in debug mode, and accepts either positional or keyword arguments (but not both).  \n\n**Steps:**  \n1. Collect the arguments passed to `jsonify`.  \n2. Call the active app\u2019s JSON provider\u2019s `response()` method to serialize them.  \n3. Wrap the serialized JSON in a `Response` object with `application/json` mimetype.  \n4. Return that `Response` object.\n\n**Files used:**\n- `CHANGES.rst:326-328`\n- `docs/quickstart.rst:644-657`\n- `src/flask/json/__init__.py:138-151`\n- `tests/test_json.py:78-97`\n- `docs/quickstart.rst:631-642`\n- `src/flask/json/provider.py:124-136`\n- `docs/api.rst:220-235`\n- `tests/test_json.py:105-125`",
+      "cited": [
+        "CHANGES.rst",
+        "docs/quickstart.rst",
+        "src/flask/json/__init__.py",
+        "tests/test_json.py",
+        "docs/quickstart.rst",
+        "src/flask/json/provider.py",
+        "docs/api.rst",
+        "tests/test_json.py"
+      ],
+      "error": null
     },
     {
       "id": "fla-09",
       "repo": "pallets/flask",
       "answerable": false,
-      "passed": false,
+      "passed": true,
       "retrieval_hit": null,
       "keyword_hit": null,
-      "refused": null,
-      "latency_s": 1.458,
-      "answer": "",
+      "refused": true,
+      "latency_s": 0.501,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `docs/extensiondev.rst`\n- `docs/design.rst`\n- `src/flask/cli.py`",
       "cited": [],
-      "error": "HTTP 502: {\"error\":{\"code\":\"LLM_ERROR\",\"message\":\"The language model request failed.\"}}"
+      "error": null
     },
     {
       "id": "fla-10",
@@ -326,7 +362,7 @@
       "retrieval_hit": null,
       "keyword_hit": null,
       "refused": true,
-      "latency_s": 1.271,
+      "latency_s": 0.774,
       "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `README.md`\n- `src/flask/json/provider.py`\n- `docs/tutorial/install.rst`",
       "cited": [],
       "error": null
@@ -339,8 +375,8 @@
       "retrieval_hit": true,
       "keyword_hit": true,
       "refused": false,
-      "latency_s": 2.594,
-      "answer": "**Answer:** Use `find . -iname '*pattern*'` to search for files whose names match a pattern recursively from the current directory.\n\n**Steps:**\n1. Open a terminal in the directory you want to search from.  \n2. Run `find . -iname '*pattern*'`, replacing `pattern` with the text you\u2019re looking for.  \n3. `find` will list all matching files and directories under the current directory tree.\n\n**Files used:**\n- `README.md:370-382`\n- `README.md:215-219`\n- `README.md:254-263`\n- `README.md:98-101`\n- `README.md:124-126`\n- `README.md:612-613`\n- `README.md:79-81`\n- `README.md:141-141`",
+      "latency_s": 0.909,
+      "answer": "**Answer:** Use `find . -iname '*pattern*'` to search for files whose names match the pattern, recursively from the current directory.\n\n**Steps:**\n1. Open a terminal in the directory you want to search from.  \n2. Run `find . -iname '*pattern*'` (replace `pattern` with the text you\u2019re looking for).  \n3. `find` will list all matching files and directories under the current directory and its subdirectories.\n\n**Files used:**\n- `README.md:370-382`\n- `README.md:215-219`\n- `README.md:254-263`\n- `README.md:98-101`\n- `README.md:124-126`\n- `README.md:612-613`\n- `README.md:79-81`\n- `README.md:141-141`",
       "cited": [
         "README.md",
         "README.md",
@@ -357,27 +393,44 @@
       "id": "art-02",
       "repo": "jlevy/the-art-of-command-line",
       "answerable": true,
-      "passed": false,
-      "retrieval_hit": null,
-      "keyword_hit": null,
-      "refused": null,
-      "latency_s": 2.073,
-      "answer": "",
-      "cited": [],
-      "error": "HTTP 502: {\"error\":{\"code\":\"LLM_ERROR\",\"message\":\"The language model request failed.\"}}"
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.657,
+      "answer": "**Answer:** The guide lists `du`, `df`, `iostat`, `hdparm`, and `lsblk` as tools for checking disk usage.\n\n**Steps:**\n1. `du` provides a quick summary of disk usage per directory (`du -hs *`).  \n2. `df` reports filesystem disk space usage and inode usage.  \n3. `iostat` gives disk usage statistics and performance insight.  \n4. `hdparm` can manipulate and test SATA/ATA disk performance.  \n5. `lsblk` lists block devices in a tree view of disks and partitions.\n\n**Files used:**\n- `README.md:312-320`\n- `README.md:326-332`\n- `README.md:68-68`\n- `README.md:350-353`\n- `README.md:539-549`\n- `README.md:517-539`\n- `README.md:322-324`\n- `README.md:281-285`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
     },
     {
       "id": "art-03",
       "repo": "jlevy/the-art-of-command-line",
       "answerable": true,
-      "passed": false,
-      "retrieval_hit": null,
-      "keyword_hit": null,
-      "refused": null,
-      "latency_s": 1.827,
-      "answer": "",
-      "cited": [],
-      "error": "HTTP 502: {\"error\":{\"code\":\"LLM_ERROR\",\"message\":\"The language model request failed.\"}}"
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 0.812,
+      "answer": "**Answer:** Use a command that lists listening sockets, such as `netstat -lntp`, `ss -plat`, or `lsof -iTCP -sTCP:LISTEN -P -n`. These commands show the process ID and name that is listening on each port.\n\n**Steps:**\n1. Run `netstat -lntp` to display all listening TCP sockets with the owning process.\n2. Alternatively, use `ss -plat` for a similar, more modern output.\n3. Or execute `lsof -iTCP -sTCP:LISTEN -P -n` to list listening sockets and their processes.\n\n**Files used:**\n- `README.md:102-114`\n- `README.md:501-515`\n- `README.md:312-320`\n- `README.md:334-336`\n- `README.md:326-332`\n- `README.md:338-342`\n- `README.md:517-539`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
     },
     {
       "id": "art-04",
@@ -387,8 +440,8 @@
       "retrieval_hit": true,
       "keyword_hit": true,
       "refused": false,
-      "latency_s": 1.245,
-      "answer": "**Answer:** The guide recommends using `jq` for JSON processing, and also mentions the interactive tools `jid` and `jiq` as useful alternatives.\n\n**Steps:**\n1. The README lists `jq` as the primary JSON tool.  \n2. It also references `jid` and `jiq` for interactive use.  \n\n```markdown\n- For JSON, use [`jq`](http://stedolan.github.io/jq/). For interactive use, also see [`jid`](https://github.com/simeji/jid) and [`jiq`](https://github.com/fiatjaf/jiq).\n```\n\n**Files used:**\n- `AUTHORS.md:107-107`\n- `AUTHORS.md:109-109`\n- `README.md:5-7`\n- `README.md:221-227`\n- `README.md:22-24`\n- `README.md:55-58`\n- `AUTHORS.md:105-105`\n- `README.md:36-41`",
+      "latency_s": 0.777,
+      "answer": "**Answer:** The guide recommends using `jq` for JSON processing, and mentions interactive tools `jid` and `jiq` as alternatives.\n\n**Steps:**\n1. Use `jq` to query, transform, and format JSON data from the command line.  \n2. For interactive use, consider `jid` or `jiq` as convenient wrappers around `jq`.\n\n**Files used:**\n- `AUTHORS.md:107-107`\n- `AUTHORS.md:109-109`\n- `README.md:5-7`\n- `README.md:221-227`\n- `README.md:22-24`\n- `README.md:55-58`\n- `AUTHORS.md:105-105`\n- `README.md:36-41`",
       "cited": [
         "AUTHORS.md",
         "AUTHORS.md",
@@ -406,13 +459,13 @@
       "repo": "jlevy/the-art-of-command-line",
       "answerable": true,
       "passed": false,
-      "retrieval_hit": null,
-      "keyword_hit": null,
-      "refused": null,
-      "latency_s": 1.284,
-      "answer": "",
+      "retrieval_hit": false,
+      "keyword_hit": false,
+      "refused": true,
+      "latency_s": 0.9,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `README.md`",
       "cited": [],
-      "error": "HTTP 502: {\"error\":{\"code\":\"LLM_ERROR\",\"message\":\"The language model request failed.\"}}"
+      "error": null
     },
     {
       "id": "art-06",
@@ -422,8 +475,8 @@
       "retrieval_hit": true,
       "keyword_hit": true,
       "refused": false,
-      "latency_s": 2.042,
-      "answer": "**Answer:** The guide\u2019s top line lists links to the following translation README files: `README-ro.md`, `README-ru.md`, `README-sl.md`, `README-uk.md`, `README-zh.md`, and `README-zh-Hant.md`.\n\n**Steps:**\n1. Open `README.md`.  \n2. Locate the first line containing language links.  \n3. Extract the filenames referenced in the links.\n\n**Files used:**\n- `CONTRIBUTING.md:33-40`\n- `admin/authors-info.yml:42-60`\n- `admin/authors-info.yml:23-44`\n- `CONTRIBUTING.md:58-59`\n- `CONTRIBUTING.md:49-51`\n- `README.md:2-2`\n- `AUTHORS.md:33-33`\n- `CONTRIBUTING.md:42-47`",
+      "latency_s": 1.019,
+      "answer": "**Answer:** The guide\u2019s top line lists links to the following translation README files:  \n- `README-ro.md` (Rom\u00e2n\u0103)  \n- `README-ru.md` (\u0420\u0443\u0441\u0441\u043a\u0438\u0439)  \n- `README-sl.md` (Sloven\u0161\u010dina)  \n- `README-uk.md` (\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430)  \n- `README-zh.md` (\u7b80\u4f53\u4e2d\u6587)  \n- `README-zh-Hant.md` (\u7e41\u9ad4\u4e2d\u6587)  \n\n**Steps:**  \n1. Open `README.md`.  \n2. Locate the first line containing the language links.  \n3. Extract the filenames from the Markdown links.\n\n**Files used:**\n- `CONTRIBUTING.md:33-40`\n- `admin/authors-info.yml:42-60`\n- `admin/authors-info.yml:23-44`\n- `CONTRIBUTING.md:58-59`\n- `CONTRIBUTING.md:49-51`\n- `README.md:2-2`\n- `AUTHORS.md:33-33`\n- `CONTRIBUTING.md:42-47`",
       "cited": [
         "CONTRIBUTING.md",
         "admin/authors-info.yml",
@@ -444,7 +497,7 @@
       "retrieval_hit": null,
       "keyword_hit": null,
       "refused": true,
-      "latency_s": 0.782,
+      "latency_s": 0.466,
       "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `README.md`\n- `AUTHORS.md`",
       "cited": [],
       "error": null
@@ -453,14 +506,14 @@
       "id": "art-08",
       "repo": "jlevy/the-art-of-command-line",
       "answerable": false,
-      "passed": false,
+      "passed": true,
       "retrieval_hit": null,
       "keyword_hit": null,
-      "refused": null,
-      "latency_s": 1.936,
-      "answer": "",
+      "refused": true,
+      "latency_s": 0.413,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `AUTHORS.md`\n- `admin/authors-info.yml`",
       "cited": [],
-      "error": "HTTP 502: {\"error\":{\"code\":\"LLM_ERROR\",\"message\":\"The language model request failed.\"}}"
+      "error": null
     }
   ]
 }
