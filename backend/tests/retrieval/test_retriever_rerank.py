@@ -8,6 +8,7 @@ from app.retrieval.retriever import RawHit, Retriever
 
 QUESTION = "how does login work?"
 CHUNKS = [
+    # (vector, text, path, start, end)
     ((0.99, 0.05, 0.0), "login step one", "app/a.py", 1, 10),
     ((0.95, 0.20, 0.0), "login step two", "app/b.py", 1, 10),
     ((0.90, 0.30, 0.0), "login step three", "app/c.py", 1, 10),
@@ -36,6 +37,9 @@ class FakeVectorSearch:
 
 
 class FakeReranker:
+    """Scores a chunk by a fixed table, so tests control the new order."""
+
+
     def __init__(self, table):
         self.table = table
         self.calls = []
@@ -87,13 +91,15 @@ def test_reranker_changes_the_order_and_sets_scores():
     reranker = FakeReranker({"login step three": 0.9, "login step one": 0.5})
     retriever, search = _retriever(reranker=reranker, top_k=3)
     result = retriever.retrieve("r", QUESTION)
-    assert search.calls == [20]
+    assert search.calls == [20] # a wider candidate pool is fetched
     assert [chunk.path for chunk in result] == ["app/c.py", "app/a.py", "app/b.py"]
     assert result[0].rerank_score == pytest.approx(0.9)
-    assert result[0].similarity is not None
+    assert result[0].similarity is not None # the cosine score is kept
 
 
 def test_reranker_can_pick_a_chunk_from_outside_the_vector_top_k():
+    # top_k is 1: plain vector search would return app/a.py. The reranker sees
+    # all three relevant candidates and prefers app/c.py.
     reranker = FakeReranker({"login step three": 0.9})
     retriever, _ = _retriever(reranker=reranker, top_k=1)
     result = retriever.retrieve("r", QUESTION)
@@ -104,7 +110,7 @@ def test_reranker_never_turns_a_refusal_into_an_answer():
     reranker = FakeReranker({})
     retriever, _ = _retriever(reranker=reranker, min_similarity=0.999)
     assert retriever.retrieve("r", QUESTION) == []
-    assert reranker.calls == []
+    assert reranker.calls == [] # not even called
 
 
 def test_only_the_configured_number_of_candidates_is_reranked():
@@ -134,9 +140,7 @@ def test_rerank_works_on_the_hybrid_result_too():
     keyword_only = KeywordHit("exact term here", "docs/exact.md", 1, 5)
     reranker = FakeReranker({"exact term here": 0.99})
     retriever, _ = _retriever(
-        reranker=reranker,
-        keywords=FakeKeywords([keyword_only]),
-        top_k=3,
+        reranker=reranker, keywords=FakeKeywords([keyword_only]), top_k=3
     )
     result = retriever.retrieve("r", QUESTION)
     assert result[0].path == "docs/exact.md"
@@ -156,6 +160,8 @@ def test_retrieval_log_records_rerank_time_and_top_similarity():
     logger.addHandler(handler)
     previous = logger.level
     logger.setLevel(logging.INFO)
+
+
     try:
         reranker = FakeReranker({"login step two": 0.8})
         retriever, _ = _retriever(reranker=reranker, top_k=3)

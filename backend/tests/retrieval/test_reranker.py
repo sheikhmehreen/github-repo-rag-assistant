@@ -15,7 +15,7 @@ def test_batch_size_must_be_positive():
 def test_empty_input_returns_empty_list_without_loading_the_model():
     reranker = CrossEncoderReranker()
     assert reranker.score("how does login work?", []) == []
-    assert reranker._model is None
+    assert reranker._model is None # nothing was downloaded or loaded
 
 
 def test_scores_are_floats_in_input_order():

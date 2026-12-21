@@ -6,10 +6,7 @@ from scripts.threshold_report import build_rows, parse_log_lines, summarize
 
 
 def _line(
-    top,
-    rerank=None,
-    message="retrieval repo_id=abc fetched=8 passed=3",
-    rerank_s=None,
+    top, rerank=None, message="retrieval repo_id=abc fetched=8 passed=3", rerank_s=None
 ):
     payload = {
         "message": message,
@@ -48,6 +45,8 @@ def test_rows_must_match_one_to_one():
 
 def test_summary_finds_the_gap_and_checks_the_threshold():
     results = [
+
+
         _result("a1", True, False),
         _result("a2", True, False),
         _result("u1", False, True),

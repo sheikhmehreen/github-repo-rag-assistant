@@ -2,7 +2,10 @@
 
 The vector search compares two separate embeddings. A cross-encoder reads the
 question and one chunk together, so it is slower but usually better at
-ordering a short list of candidates. Only the ORDER of the scores is used.
+ordering
+
+
+a short list of candidates. Only the ORDER of the scores is used.
 """
 
 from __future__ import annotations
@@ -45,6 +48,7 @@ class CrossEncoderReranker:
         """Load the model before the first question arrives."""
         self._get_model()
 
+
     def _get_model(self) -> CrossEncoder:
         if self._model is None:
             with self._lock:
@@ -52,9 +56,7 @@ class CrossEncoderReranker:
                     from sentence_transformers import CrossEncoder
 
                     self._model = CrossEncoder(
-                        self._model_name,
-                        device="cpu",
-                        max_length=MAX_PAIR_TOKENS,
+                        self._model_name, device="cpu", max_length=MAX_PAIR_TOKENS
                     )
         return self._model
 

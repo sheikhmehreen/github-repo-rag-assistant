@@ -140,6 +140,7 @@ class QueryService:
                 },
             )
 
+
 def build_reranker(
     settings: Settings,
     factory: Callable[[str, int], Reranker] | None = None,
@@ -152,12 +153,10 @@ def build_reranker(
 
         factory = CrossEncoderReranker
     try:
-        reranker = factory(
-            settings.rerank_model_name,
-            settings.rerank_batch_size,
-        )
+        reranker = factory(settings.rerank_model_name, settings.rerank_batch_size)
         reranker.warm_up()
     except Exception:
+        # A missing model must not stop the service: answer without reranking.
         logger.exception("reranker could not be loaded; reranking is off")
         return None
     return reranker

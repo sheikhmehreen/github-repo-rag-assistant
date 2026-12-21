@@ -1,6 +1,11 @@
-"""Check the not-found threshold against one evaluation run.
+"""Check the not-found threshold against one evaluation run. Run from
+backend/.
 
-Joins one evaluation report with the backend log saved during the same run.
+Needs two files from the SAME run: the evaluation report (JSON) and the
+backend
+log saved while it ran. Each question writes one "retrieval repo_id=..."
+line,
+so the two lists line up in order.
 """
 
 from __future__ import annotations
@@ -15,9 +20,11 @@ RETRIEVAL_PREFIX = "retrieval repo_id="
 
 
 def parse_log_lines(lines: list[str]) -> list[dict]:
-    """Return retrieval log records in order. Docker prefixes are ignored."""
+    """Return the retrieval log records, in order. Docker prefixes are ignored."""
     records = []
     for line in lines:
+
+
         start = line.find("{")
         if start == -1:
             continue
@@ -33,7 +40,7 @@ def parse_log_lines(lines: list[str]) -> list[dict]:
 def build_rows(results: list[dict], records: list[dict]) -> list[dict]:
     if len(results) != len(records):
         raise ValueError(
-            f"{len(results)} eval results but {len(records)} retrieval log lines. "
+            f"{len(results)} eval results but {len(records)} retrieval loglines. "
             "Save the backend log of ONE complete eval run (fresh start)."
         )
     return [
@@ -60,6 +67,8 @@ def summarize(rows: list[dict], threshold: float) -> dict:
         r["top_similarity"]
         for r in rows
         if not r["answerable"] and r["top_similarity"] is not None
+
+
     ]
     lowest_answerable = min(answerable, default=None)
     highest_unanswerable = max(unanswerable, default=None)
@@ -71,19 +80,13 @@ def summarize(rows: list[dict], threshold: float) -> dict:
     rerank_times = [r["rerank_s"] for r in rows if r["rerank_s"] is not None]
     return {
         "threshold": threshold,
-        "median_rerank_s": (
-            statistics.median(rerank_times) if rerank_times else None
-        ),
+        "median_rerank_s": statistics.median(rerank_times) if rerank_times else None,
         "lowest_answerable_top": lowest_answerable,
         "highest_unanswerable_top": highest_unanswerable,
         "gap": gap,
-        "threshold_inside_gap": (
-            gap is not None
-            and highest_unanswerable < threshold <= lowest_answerable
-        ),
-        "false_refusals": [
-            r["id"] for r in rows if r["answerable"] and r["refused"]
-        ],
+        "threshold_inside_gap": gap is not None
+        and highest_unanswerable < threshold <= lowest_answerable,
+        "false_refusals": [r["id"] for r in rows if r["answerable"] and r["refused"]],
         "answered_unanswerable": [
             r["id"] for r in rows if not r["answerable"] and not r["refused"]
         ],
@@ -93,6 +96,7 @@ def summarize(rows: list[dict], threshold: float) -> dict:
 def to_markdown(rows: list[dict], summary: dict) -> str:
     def fmt(value: float | None) -> str:
         return "-" if value is None else f"{value:.3f}"
+
 
     lines = [
         "| id | answerable | refused | passed | top cosine | top rerank |",
@@ -108,18 +112,12 @@ def to_markdown(rows: list[dict], summary: dict) -> str:
         "",
         f"- threshold: {summary['threshold']}",
         f"- lowest top cosine, answerable: {fmt(summary['lowest_answerable_top'])}",
-        (
-            "- highest top cosine, unanswerable: "
-            f"{fmt(summary['highest_unanswerable_top'])}"
-        ),
+        f"- highest top cosine, unanswerable: {fmt(summary['highest_unanswerable_top'])}",
         f"- gap: {summary['gap']}",
         f"- median rerank time (s): {fmt(summary['median_rerank_s'])}",
         f"- threshold inside the gap: {summary['threshold_inside_gap']}",
         f"- false refusals: {summary['false_refusals'] or 'none'}",
-        (
-            "- unanswerable questions answered: "
-            f"{summary['answered_unanswerable'] or 'none'}"
-        ),
+        f"- unanswerable questions answered: {summary['answered_unanswerable'] or 'none'}",
     ]
     return "\n".join(lines)
 
@@ -131,10 +129,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--threshold", type=float, default=0.29)
     args = parser.parse_args(argv)
     report = json.loads(args.report.read_text(encoding="utf-8"))
-    log_lines = args.log.read_text(
-        encoding="utf-8",
-        errors="replace",
-    ).splitlines()
+    log_lines = args.log.read_text(encoding="utf-8", errors="replace").splitlines()
     try:
         rows = build_rows(report["results"], parse_log_lines(log_lines))
     except ValueError as exc:

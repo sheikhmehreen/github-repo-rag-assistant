@@ -27,9 +27,7 @@ def test_no_reranker_is_built_when_the_switch_is_off():
 
 def test_reranker_is_built_with_settings_and_warmed_up():
     settings = Settings(
-        _env_file=None,
-        rerank_enabled=True,
-        rerank_model_name="my/model",
+        _env_file=None, rerank_enabled=True, rerank_model_name="my/model"
     )
     reranker = build_reranker(settings, factory=FakeReranker)
     assert reranker.model_name == "my/model"
