@@ -14,5 +14,6 @@ Same chunks and vectors, top 8, vector search only.
 ChromaDB returned 100% of the exact FAISS top 8.
 
 Limits: one machine, three repos. Chroma time includes the app's collection check.
+Build time for the first FAISS row includes the one-time import of faiss, and disk sizes are not like for like (the Chroma folder includes its SQLite files). Search was measured on at most 2,375 chunks.
 
 Decision: Keep ChromaDB. On the 19 answerable questions it returned 100% of FAISS's exact top 8 and found the expected file in the same 19 of 19 cases. FAISS searched about 20 to 110 times faster (0.10 to 0.37 ms against 7.28 to 10.86 ms median), but that is a few milliseconds against a 0.8 s hosted answer time (50.9 s local, M1), so it does not change what the user waits for.
