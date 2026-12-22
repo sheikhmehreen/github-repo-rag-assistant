@@ -50,3 +50,5 @@ milestone1-output.txt
 snippets/
 backend/tests/eval/results/
 backend/bench_timings.jsonl
+m6-data/
+bench/
