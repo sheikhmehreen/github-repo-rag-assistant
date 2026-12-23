@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-12-23T04:36:14.069159+00:00",
+  "base_url": "http://127.0.0.1:18000",
+  "summary": {
+    "total": 3,
+    "passed": 2,
+    "pass_rate": 0.6667,
+    "answerable_pass_rate": 0.6667,
+    "unanswerable_pass_rate": 0,
+    "retrieval_hit_rate": 1.0,
+    "per_repo": {
+      "jlevy/the-art-of-command-line": {
+        "passed": 0,
+        "total": 1,
+        "pass_rate": 0.0
+      },
+      "kennethreitz/records": {
+        "passed": 1,
+        "total": 1,
+        "pass_rate": 1.0
+      },
+      "pallets/flask": {
+        "passed": 1,
+        "total": 1,
+        "pass_rate": 1.0
+      }
+    },
+    "target": 1.0,
+    "meets_target": false
+  },
+  "results": [
+    {
+      "id": "ov-01",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.59,
+      "answer": "**Answer:** The repository contains a lightweight Python library called **Records** that lets users execute raw SQL queries against various relational databases (PostgreSQL, MySQL, SQLite, Oracle, MS\u2011SQL, RedShift) and provides a simple, elegant interface for working with the query results.\n\n**Steps:**  \n1. The `records.py` module defines a `Database` class that connects to a database using a connection string.  \n2. It exposes methods such as `query` and `query_file` to run SQL statements and return results as `Record` objects.  \n3. The README demonstrates how to import the library, create a `Database` instance, and fetch rows from a query.\n\n**Files used:**\n- `README.md:1-13`\n- `README.md:15-16`\n- `README.md:18-33`\n- `.github/FUNDING.yml:1-1`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        ".github/FUNDING.yml"
+      ],
+      "error": null
+    },
+    {
+      "id": "ov-02",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.584,
+      "answer": "**Answer:** The repository contains the source code and documentation for Flask, a lightweight WSGI web application framework written in Python.\n\n**Steps:**\n1. The `README.md` explains Flask\u2019s purpose and provides a simple \u201cHello, World!\u201d example.  \n2. The `docs/` directory holds extensive documentation on deployment, patterns, and tutorials.  \n3. The `.pre-commit-config.yaml` sets up linting and formatting tools for the project.\n\n**Files used:**\n- `README.md:1-1`\n- `README.md:3-22`\n- `README.md:20-45`\n- `README.md:47-53`\n- `.pre-commit-config.yaml:1-11`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        ".pre-commit-config.yaml"
+      ],
+      "error": null
+    },
+    {
+      "id": "ov-03",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": true,
+      "keyword_hit": false,
+      "refused": false,
+      "latency_s": 0.966,
+      "answer": "**Answer:** The repository is a multilingual README project that collects and displays a list of contributors and maintainers, providing translations of the README in many languages.\n\n**Steps:**  \n1. The `README.md` and its language-specific variants list available translations.  \n2. `AUTHORS.md` and `admin/authors-info.yml` contain contributor information and configuration for generating the authors list.  \n3. `CONTRIBUTING.md` explains how to add translations and submit pull requests.\n\n**Files used:**\n- `README.md:1-1`\n- `README.md:2-2`\n- `AUTHORS.md:1-11`\n- `CONTRIBUTING.md:61-65`\n- `CONTRIBUTING.md:58-59`\n- `CONTRIBUTING.md:26-30`\n- `admin/authors-info.yml:1-21`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "AUTHORS.md",
+        "CONTRIBUTING.md",
+        "CONTRIBUTING.md",
+        "CONTRIBUTING.md",
+        "admin/authors-info.yml"
+      ],
+      "error": null
+    }
+  ]
+}

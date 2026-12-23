@@ -16,6 +16,22 @@ Version 0.2.0 runs locally. It is **not deployed**, so there is no public demo.
 
 Stack: Python 3.12, FastAPI, sentence-transformers, ChromaDB, SQLite, Next.js, TypeScript, Tailwind CSS, Docker.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  U[Browser] --> FE[Next.js frontend]
+  FE --> API[FastAPI backend]
+  API --> ING[Background ingestion]
+  ING --> GH[GitHub API and archive]
+  ING --> EMB[MiniLM embeddings]
+  EMB --> CH[(ChromaDB)]
+  API --> RET[Retrieval]
+  RET --> CH
+  RET --> LLM[Ollama or hosted LLM]
+  API --> DB[(SQLite)]
+```
+
 ## Run locally
 
 ```powershell
