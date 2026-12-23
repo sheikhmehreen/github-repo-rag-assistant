@@ -1,0 +1,221 @@
+{
+  "generated_at": "2026-12-23T03:56:26.477765+00:00",
+  "base_url": "http://127.0.0.1:18000",
+  "summary": {
+    "total": 10,
+    "passed": 7,
+    "pass_rate": 0.7,
+    "answerable_pass_rate": 0.5714,
+    "unanswerable_pass_rate": 1.0,
+    "retrieval_hit_rate": 0.7143,
+    "per_repo": {
+      "jlevy/the-art-of-command-line": {
+        "passed": 2,
+        "total": 3,
+        "pass_rate": 0.6667
+      },
+      "kennethreitz/records": {
+        "passed": 3,
+        "total": 3,
+        "pass_rate": 1.0
+      },
+      "pallets/flask": {
+        "passed": 2,
+        "total": 4,
+        "pass_rate": 0.5
+      }
+    },
+    "target": 0.8,
+    "meets_target": false
+  },
+  "results": [
+    {
+      "id": "h-01",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.679,
+      "answer": "**Answer:** Use the `transaction` context manager (or manually start a transaction) and execute all statements inside its block. For example:\n\n```python\nwith db.transaction() as conn:\n    conn.query('INSERT INTO foo VALUES (42)')\n    conn.query('INSERT INTO foo VALUES (43)')\n```\n\nAll queries run within the same transaction; they are committed when the block exits normally, or rolled back if an exception occurs.\n\n**Steps:**\n1. Call `db.transaction()` to obtain a context manager.  \n2. Inside the `with` block, use the returned `conn` to execute multiple `query` calls.  \n3. On normal exit, the context manager commits the transaction; on exception, it rolls back.\n\n**Files used:**\n- `records.py:335-363`\n- `records.py:400-403`\n- `tests/test_transactions.py:1-26`\n- `tests/test_transactions.py:29-36`\n- `tests/test_transactions.py:39-53`\n- `tests/test_transactions.py:66-74`\n- `records.py:442-457`\n- `tests/test_transactions.py:77-83`",
+      "cited": [
+        "records.py",
+        "records.py",
+        "tests/test_transactions.py",
+        "tests/test_transactions.py",
+        "tests/test_transactions.py",
+        "tests/test_transactions.py",
+        "records.py",
+        "tests/test_transactions.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "h-02",
+      "repo": "kennethreitz/records",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.18,
+      "answer": "**Answer:** Use the `RecordCollection.one()` method. It returns the single row if the collection contains exactly one record, otherwise it raises a `ValueError`. If the collection is empty you can supply a default value or an exception to be raised.\n\n**Steps:**\n1. Create a `RecordCollection` from your query or iterator.  \n2. Call `rows.one()` to retrieve the sole record.  \n3. If more than one row exists, `one()` raises `ValueError`.  \n4. Optionally pass `default` (value or exception) to control the empty\u2011case behavior.  \n\n```python\nrows = records.RecordCollection(query)\nsingle_row = rows.one()          # raises ValueError if >1 row\n# or\nsingle_row = rows.one(default=None)  # returns None if empty\n# or\nrows.one(Cheese)                # raises Cheese if empty\n```\n\n**Files used:**\n- `records.py:139-168`\n- `records.py:233-250`\n- `tests/test_records.py:45-61`\n- `tests/test_records.py:33-43`\n- `records.py:532-550`\n- `tests/test_records.py:99-113`\n- `tests/test_records.py:1-24`\n- `tests/test_records.py:26-31`",
+      "cited": [
+        "records.py",
+        "records.py",
+        "tests/test_records.py",
+        "tests/test_records.py",
+        "records.py",
+        "tests/test_records.py",
+        "tests/test_records.py",
+        "tests/test_records.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "h-08",
+      "repo": "kennethreitz/records",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.664,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `README.md`",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "h-03",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.355,
+      "answer": "**Answer:** Use Flask\u2019s `url_for` function, passing the view\u2019s endpoint name (the first argument to `as_view`) and any required keyword arguments for URL variables.\n\n**Steps:**\n1. Call `url_for('endpoint_name', **kwargs)` where `endpoint_name` is the name given to the view in `as_view`.\n2. Include any URL variables as keyword arguments (e.g., `url_for('user_detail', id=42)`).\n3. `url_for` returns the full URL path for that view.\n\n**Files used:**\n- `src/flask/views.py:16-38`\n- `docs/views.rst:101-122`\n- `docs/tutorial/views.rst:286-298`\n- `tests/test_helpers.py:135-150`\n- `docs/views.rst:209-229`\n- `docs/views.rst:55-65`\n- `tests/test_views.py:17-38`\n- `tests/type_check/typing_route.py:101-112`",
+      "cited": [
+        "src/flask/views.py",
+        "docs/views.rst",
+        "docs/tutorial/views.rst",
+        "tests/test_helpers.py",
+        "docs/views.rst",
+        "docs/views.rst",
+        "tests/test_views.py",
+        "tests/type_check/typing_route.py"
+      ],
+      "error": null
+    },
+    {
+      "id": "h-04",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.219,
+      "answer": "**Answer:** Use Flask\u2019s `flash()` to store a message during the current request and then call `get_flashed_messages()` (or use the `{{ get_flashed_messages() }}` Jinja helper) in the template rendered on the next request to display it.\n\n**Steps:**\n1. In the view that handles the current request, call `flash(\"Your message\", category=\"notice\")`.  \n2. Return a redirect or render a template that will be shown on the next request.  \n3. In the template for the next request, include `{{ get_flashed_messages() }}` (or loop over `get_flashed_messages(with_categories=True)` if you need the category).  \n4. The flashed message will appear once and then be cleared from the session.\n\n**Files used:**\n- `docs/quickstart.rst:783-802`\n- `src/flask/helpers.py:326-332`\n- `docs/errorhandling.rst:484-503`\n- `src/flask/app.py:1045-1054`\n- `docs/patterns/flashing.rst:1-20`\n- `docs/patterns/javascript.rst:169-191`\n- `tests/test_signals.py:139-160`\n- `examples/celery/src/task_app/templates/index.html:23-35`",
+      "cited": [
+        "docs/quickstart.rst",
+        "src/flask/helpers.py",
+        "docs/errorhandling.rst",
+        "src/flask/app.py",
+        "docs/patterns/flashing.rst",
+        "docs/patterns/javascript.rst",
+        "tests/test_signals.py",
+        "examples/celery/src/task_app/templates/index.html"
+      ],
+      "error": null
+    },
+    {
+      "id": "h-05",
+      "repo": "pallets/flask",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": false,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.257,
+      "answer": "**Answer:** Use Flask\u2019s built\u2011in test client (or the `test_cli_runner`) to send requests directly to the application without launching a live server.\n\n**Steps:**\n1. Create a fixture that returns `app.test_client()` (or `app.test_cli_runner()` for CLI tests).  \n2. Use the returned client to call `client.get()`, `client.post()`, etc., passing the desired path and data.  \n3. Assert on the response status, headers, or data to verify application behavior.  \n\n```python\n# Example from docs/testing.rst\nimport pytest\nfrom my_project import create_app\n\n@pytest.fixture()\ndef app():\n    app = create_app()\n    app.config.update({\"TESTING\": True})\n    yield app\n\n@pytest.fixture()\ndef client(app):\n    return app.test_client()\n\ndef test_hello(client):\n    rv = client.get(\"/hello\")\n    assert rv.status_code == 200\n    assert b\"Hello, World!\" in rv.data\n```\n\nThis approach runs the application in a test context, avoiding the need to start an external server.\n\n**Files used:**\n- `docs/quickstart.rst:61-76`\n- `docs/quickstart.rst:78-100`\n- `docs/testing.rst:78-89`\n- `docs/testing.rst:50-80`\n- `tests/test_basic.py:1919-1928`\n- `docs/quickstart.rst:52-62`\n- `tests/test_basic.py:1893-1903`\n- `docs/cli.rst:68-81`",
+      "cited": [
+        "docs/quickstart.rst",
+        "docs/quickstart.rst",
+        "docs/testing.rst",
+        "docs/testing.rst",
+        "tests/test_basic.py",
+        "docs/quickstart.rst",
+        "tests/test_basic.py",
+        "docs/cli.rst"
+      ],
+      "error": null
+    },
+    {
+      "id": "h-09",
+      "repo": "pallets/flask",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 0.93,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `CHANGES.rst`\n- `src/flask/helpers.py`\n- `docs/errorhandling.rst`",
+      "cited": [],
+      "error": null
+    },
+    {
+      "id": "h-06",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": false,
+      "retrieval_hit": true,
+      "keyword_hit": false,
+      "refused": false,
+      "latency_s": 1.013,
+      "answer": "**Answer:** Use the reverse\u2011search feature: press **Ctrl\u2011R**, type a fragment of the command, and press **Ctrl\u2011R** again to cycle through earlier matches; press **Enter** to execute the selected command or the right arrow to edit it.\n\n**Steps:**\n1. Press `Ctrl\u2011R` to start reverse search.  \n2. Type part of the command you want to find.  \n3. Press `Ctrl\u2011R` repeatedly to cycle through matches.  \n4. Press `Enter` to run the chosen command or the right arrow to edit it.\n\n**Files used:**\n- `README.md:79-81`\n- `README.md:92-96`\n- `README.md:55-58`\n- `README.md:86-90`\n- `README.md:564-568`\n- `README.md:608-611`\n- `README.md:5-7`\n- `README.md:49-51`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "h-07",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "refused": false,
+      "latency_s": 1.019,
+      "answer": "**Answer:** The guide recommends using a terminal multiplexer such as `screen` or `tmux` (or the minimal `dtach`) to keep a remote session alive after disconnecting.\n\n**Steps:**\n1. Start a `screen` or `tmux` session before running long\u2011running commands.  \n2. Detach from the session (`Ctrl\u2011A d` for screen, `Ctrl\u2011B d` for tmux).  \n3. Re\u2011attach later with `screen -r` or `tmux attach`.\n\n**Files used:**\n- `README.md:171-173`\n- `README.md:102-114`\n- `README.md:114-122`",
+      "cited": [
+        "README.md",
+        "README.md",
+        "README.md"
+      ],
+      "error": null
+    },
+    {
+      "id": "h-10",
+      "repo": "jlevy/the-art-of-command-line",
+      "answerable": false,
+      "passed": true,
+      "retrieval_hit": null,
+      "keyword_hit": null,
+      "refused": true,
+      "latency_s": 1.02,
+      "answer": "Not found in the repo. Try a narrower question that names a file, function or feature.\n\n**Closest files:**\n- `CONTRIBUTING.md`\n- `AUTHORS.md`",
+      "cited": [],
+      "error": null
+    }
+  ]
+}

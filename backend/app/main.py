@@ -36,7 +36,7 @@ def create_app() -> FastAPI:
     application = FastAPI(
         title=settings.app_name,
         description="Ask questions about public GitHub repositories.",
-        version="0.1.0",
+        version="0.2.0",
         lifespan=lifespan,
     )
     application.add_middleware(

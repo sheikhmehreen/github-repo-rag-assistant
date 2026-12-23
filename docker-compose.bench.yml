@@ -1,0 +1,8 @@
+# Benchmark only. Use with: -p github-repo-rag-bench
+services:
+  backend:
+    environment:
+      BENCH_TIMINGS_FILE: /bench/timings.jsonl
+      INGESTION_TIMEOUT_SECONDS: "3600"
+    volumes:
+      - ./bench:/bench
