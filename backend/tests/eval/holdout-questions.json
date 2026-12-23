@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "repos": {
+    "kennethreitz/records": {"url": "https://github.com/kennethreitz/records"},
+    "pallets/flask": {"url": "https://github.com/pallets/flask"},
+    "jlevy/the-art-of-command-line": {"url": "https://github.com/jlevy/the-art-of-command-line"}
+  },
+  "questions": [
+    {"id": "h-01", "repo": "kennethreitz/records", "answerable": true, "question": "How can I run several statements inside one transaction?", "expected_files": ["records.py", "README.md"], "expected_keywords": ["transaction"]},
+    {"id": "h-02", "repo": "kennethreitz/records", "answerable": true, "question": "How can I get exactly one row and get an error if there are more?", "expected_files": ["records.py"], "expected_keywords": ["one"]},
+    {"id": "h-03", "repo": "pallets/flask", "answerable": true, "question": "How do I build a URL for a view function by its name?", "expected_files": ["helpers.py", "app.py", "README.md"], "expected_keywords": ["url_for"]},
+    {"id": "h-04", "repo": "pallets/flask", "answerable": true, "question": "How can I show a one-time message to the user on the next request?", "expected_files": ["helpers.py"], "expected_keywords": ["flash"]},
+    {"id": "h-05", "repo": "pallets/flask", "answerable": true, "question": "How can I test my application without starting a server?", "expected_files": ["testing.py", "app.py"], "expected_keywords": ["test_client"]},
+    {"id": "h-06", "repo": "jlevy/the-art-of-command-line", "answerable": true, "question": "How can I search through my shell command history?", "expected_files": ["README.md"], "expected_keywords": ["ctrl-r", "ctrl+r", "history"]},
+    {"id": "h-07", "repo": "jlevy/the-art-of-command-line", "answerable": true, "question": "What does the guide suggest for keeping a remote session alive after disconnecting?", "expected_files": ["README.md"], "expected_keywords": ["tmux", "screen", "dtach"]},
+    {"id": "h-08", "repo": "kennethreitz/records", "answerable": false, "question": "What is the monthly price of the hosted version of Records?"},
+    {"id": "h-09", "repo": "pallets/flask", "answerable": false, "question": "Which phone number do I call for Flask emergency support?"},
+    {"id": "h-10", "repo": "jlevy/the-art-of-command-line", "answerable": false, "question": "What salary does the author of this guide earn?"}
+  ]
+}
