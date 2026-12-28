@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import logging
+import math
 import time
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 from typing import Any, Protocol
 
 import httpx
@@ -12,6 +15,7 @@ from app.core.config import Settings
 from app.generation.errors import (
     LLMConfigError,
     LLMError,
+    LLMRateLimitError,
     LLMResponseError,
     LLMTimeoutError,
 )
@@ -21,6 +25,21 @@ logger = logging.getLogger(__name__)
 
 def _seconds(nanoseconds: int | None) -> float | None:
     return None if nanoseconds is None else round(nanoseconds / 1e9, 3)
+
+
+def retry_after_seconds(value: str | None) -> float | None:
+    """Read Retry-After as seconds or an HTTP date; None if unusable."""
+    if not value:
+        return None
+    try:
+        seconds = float(value)
+    except ValueError:
+        try:
+            when = parsedate_to_datetime(value)
+            seconds = (when - datetime.now(UTC)).total_seconds()
+        except (TypeError, ValueError):
+            return None
+    return max(0.0, seconds) if math.isfinite(seconds) else None
 
 
 def usage_fields(data: dict[str, Any], *, ollama: bool) -> dict[str, Any]:
@@ -53,6 +72,7 @@ class _HttpLLMClient:
         timeout: float,
         retries: int,
         max_output_tokens: int,
+        max_retry_wait: float = 20.0,
         api_key: str | None = None,
         transport: httpx.BaseTransport | None = None,
     ) -> None:
@@ -61,12 +81,14 @@ class _HttpLLMClient:
         self._timeout = timeout
         self._retries = retries
         self._max_tokens = max_output_tokens
+        self._max_retry_wait = max_retry_wait
         self._api_key = api_key
         self._transport = transport
 
     def _request(self, payload: dict[str, Any], *, ollama: bool) -> str:
         headers = {"Authorization": f"Bearer {self._api_key}"} if self._api_key else {}
         retryable = (httpx.TimeoutException, httpx.TransportError)
+        waited = 0.0
         for attempt in range(self._retries + 1):
             try:
                 # Localhost traffic must bypass corporate/system proxies; hosted
@@ -83,11 +105,21 @@ class _HttpLLMClient:
                         json=payload,
                         headers=headers,
                     )
-                if (
-                    response.status_code == 429 or response.status_code >= 500
-                ) and attempt < self._retries:
-                    time.sleep(min(0.1 * (2**attempt), 1.0))
-                    continue
+                if response.status_code == 429 or response.status_code >= 500:
+                    hinted = retry_after_seconds(response.headers.get("Retry-After"))
+                    delay = (
+                        hinted if hinted is not None else min(0.1 * (2**attempt), 1.0)
+                    )
+                    if attempt < self._retries and waited + delay <= self._max_retry_wait:
+                        time.sleep(delay)
+                        waited += delay
+                        continue
+                    if response.status_code == 429:
+                        raise LLMRateLimitError(
+                            headers={"Retry-After": str(math.ceil(hinted))}
+                            if hinted is not None
+                            else None
+                        )
                 response.raise_for_status()
                 try:
                     data = response.json()
@@ -179,6 +211,7 @@ def build_llm_client(settings: Settings) -> LLMClient:
             model=settings.ollama_model,
             timeout=settings.llm_timeout_seconds,
             retries=settings.llm_max_retries,
+            max_retry_wait=settings.llm_max_retry_wait_seconds,
             max_output_tokens=settings.llm_max_output_tokens,
         )
     if settings.llm_provider == "hosted":
@@ -194,6 +227,7 @@ def build_llm_client(settings: Settings) -> LLMClient:
             model=settings.hosted_llm_model,
             timeout=settings.llm_timeout_seconds,
             retries=settings.llm_max_retries,
+            max_retry_wait=settings.llm_max_retry_wait_seconds,
             max_output_tokens=settings.llm_max_output_tokens,
             api_key=key,
         )
