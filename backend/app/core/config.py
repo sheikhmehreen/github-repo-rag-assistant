@@ -84,6 +84,7 @@ class Settings(BaseSettings):
     hosted_llm_api_key: SecretStr | None = None
     llm_max_output_tokens: int = Field(default=512, ge=16, le=4096)
     llm_max_retries: int = Field(default=2, ge=0, le=5)
+    llm_max_retry_wait_seconds: float = Field(default=20.0, ge=0)
 
     # Embeddings
     embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"

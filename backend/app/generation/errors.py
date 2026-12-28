@@ -27,6 +27,14 @@ class LLMTimeoutError(LLMError):
     status_code = 504
 
 
+class LLMRateLimitError(LLMError):
+    """The provider asked us to slow down and the wait is too long."""
+
+    code = "LLM_RATE_LIMITED"
+    default_message = "The language model is busy. Please wait a moment and try again."
+    status_code = 429
+
+
 class LLMResponseError(LLMError):
     """The provider response could not be read as an answer."""
 

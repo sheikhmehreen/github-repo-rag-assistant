@@ -11,7 +11,8 @@ from app.core.exceptions import (
 from app.database.models import RepoStatus as DatabaseRepoStatus
 from app.database.repository import RepoNotFoundError as DatabaseRepoNotFoundError
 from app.generation.query_service import build_default_query_service
-from app.ingestion.pipeline import IngestionPipeline
+from app.ingestion.error_messages import public_ingestion_error
+from app.ingestion.pipeline import IngestionPipeline, RepoTooLargeError
 from app.ingestion.url_validator import validate_github_url
 from app.ingestion.wiring import build_pipeline, get_repository
 from app.services.models import (
@@ -102,9 +103,12 @@ def build_repo_service() -> RepoService:
         return parsed.owner, parsed.repo
 
     def run_pipeline(repo_id: str, _owner: str, _name: str) -> IngestionResult:
-        record = _pipeline_runner().run_registered(repo_id)
+        try:
+            record = _pipeline_runner().run_registered(repo_id)
+        except RepoTooLargeError as exc:
+            raise IngestionFailedError(public_ingestion_error(str(exc))) from exc
         if record.status is DatabaseRepoStatus.FAILED:
-            raise IngestionFailedError()
+            raise IngestionFailedError(public_ingestion_error(record.error))
         return IngestionResult(
             commit_sha=record.commit_sha,
             file_count=record.files_count,
