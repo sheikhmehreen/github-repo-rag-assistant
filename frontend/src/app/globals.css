@@ -578,6 +578,54 @@ button:disabled {
   padding: 0 30px;
 }
 
+.conversation-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-toggle,
+.answer-size-button {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: #52606b;
+  cursor: pointer;
+}
+
+.sidebar-toggle {
+  width: 34px;
+}
+
+.sidebar-toggle:hover,
+.answer-size-button:not(:disabled):hover {
+  border-color: #b6d9d0;
+  background: #f1f8f6;
+  color: var(--brand);
+}
+
+.answer-size-controls {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.answer-size-button {
+  min-width: 34px;
+  padding: 0 7px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.answer-size-button:disabled {
+  color: #a7b0b4;
+  cursor: not-allowed;
+}
+
 .conversation-context {
   min-width: 0;
   gap: 10px;
@@ -912,6 +960,18 @@ button:disabled {
   padding-top: 2px;
 }
 
+.answer-size-small .prose {
+  font-size: 0.9rem;
+}
+
+.answer-size-medium .prose {
+  font-size: 1rem;
+}
+
+.answer-size-large .prose {
+  font-size: 1.12rem;
+}
+
 .message-author {
   display: flex;
   align-items: center;
@@ -1211,6 +1271,20 @@ button:disabled {
   }
 }
 
+@media (min-width: 681px) {
+  .workspace-sidebar-hidden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspace-sidebar-hidden .repo-sidebar {
+    display: none;
+  }
+
+  .workspace-sidebar-hidden .message-list {
+    width: min(100%, 1100px);
+  }
+}
+
 @media (max-width: 680px) {
   .topbar {
     height: 60px;
@@ -1261,6 +1335,10 @@ button:disabled {
     display: flex;
   }
 
+  .workspace-sidebar-hidden .repo-sidebar-open {
+    display: flex;
+  }
+
   .sidebar-heading {
     margin-bottom: 14px;
   }
@@ -1280,7 +1358,22 @@ button:disabled {
 
   .conversation-heading {
     min-height: 58px;
-    padding: 0 15px;
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .conversation-actions {
+    gap: 5px;
+  }
+
+  .sidebar-toggle {
+    display: none;
+  }
+
+  .answer-size-button {
+    height: 30px;
+    min-width: 30px;
+    padding: 0 5px;
   }
 
   .ready-badge {

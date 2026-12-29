@@ -15,6 +15,8 @@ import {
   Github,
   LoaderCircle,
   MessageSquareText,
+  PanelLeftClose,
+  PanelLeftOpen,
   Plus,
   RotateCcw,
   Send,
@@ -43,6 +45,12 @@ import {
 } from "@/lib/api";
 import { MarkdownAnswer } from "@/components/MarkdownAnswer";
 import { SourceCard } from "@/components/SourceCard";
+import {
+  adjustAnswerTextSize,
+  readAnswerTextSize,
+  saveAnswerTextSize,
+  type AnswerTextSize,
+} from "@/lib/answerPreferences";
 
 interface ChatMessage {
   id: string;
@@ -113,7 +121,19 @@ export function RepoAssistant() {
   const [querySlow, setQuerySlow] = useState(false);
   const [showSources, setShowSources] = useState<Record<string, boolean>>({});
   const [showMobileRepo, setShowMobileRepo] = useState(false);
+  const [showSidebar, setShowSidebar] = useState(true);
+  const [answerTextSize, setAnswerTextSize] = useState<AnswerTextSize>("medium");
+  const [answerTextSizeRestored, setAnswerTextSizeRestored] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setAnswerTextSize(readAnswerTextSize());
+    setAnswerTextSizeRestored(true);
+  }, []);
+
+  useEffect(() => {
+    if (answerTextSizeRestored) saveAnswerTextSize(answerTextSize);
+  }, [answerTextSize, answerTextSizeRestored]);
 
   useEffect(() => {
     const savedRepoId = window.localStorage.getItem("repoId");
@@ -386,7 +406,7 @@ export function RepoAssistant() {
         </div>
       </header>
 
-      <div className="workspace">
+      <div className={`workspace ${showSidebar ? "" : "workspace-sidebar-hidden"}`}>
         <aside
           className={`repo-sidebar ${showMobileRepo ? "repo-sidebar-open" : ""}`}
         >
@@ -588,12 +608,58 @@ export function RepoAssistant() {
                 </p>
               </div>
             </div>
-            {ready ? (
-              <span className="ready-badge">
-                <span />
-                Repository ready
-              </span>
-            ) : null}
+            <div className="conversation-actions">
+              <button
+                type="button"
+                className="sidebar-toggle"
+                onClick={() => setShowSidebar((current) => !current)}
+                aria-expanded={showSidebar}
+                aria-label={showSidebar ? "Hide repository sidebar" : "Show repository sidebar"}
+                title={showSidebar ? "Hide sidebar" : "Show sidebar"}
+              >
+                {showSidebar ? (
+                  <PanelLeftClose size={16} aria-hidden="true" />
+                ) : (
+                  <PanelLeftOpen size={16} aria-hidden="true" />
+                )}
+              </button>
+              <div className="answer-size-controls" role="group" aria-label="Answer text size">
+                <button
+                  type="button"
+                  className="answer-size-button"
+                  onClick={() =>
+                    setAnswerTextSize((current) =>
+                      adjustAnswerTextSize(current, -1),
+                    )
+                  }
+                  disabled={answerTextSize === "small"}
+                  aria-label="Decrease answer text size"
+                  title="Decrease answer text size"
+                >
+                  A−
+                </button>
+                <button
+                  type="button"
+                  className="answer-size-button"
+                  onClick={() =>
+                    setAnswerTextSize((current) =>
+                      adjustAnswerTextSize(current, 1),
+                    )
+                  }
+                  disabled={answerTextSize === "large"}
+                  aria-label="Increase answer text size"
+                  title="Increase answer text size"
+                >
+                  A+
+                </button>
+              </div>
+              {ready ? (
+                <span className="ready-badge">
+                  <span />
+                  Repository ready
+                </span>
+              ) : null}
+            </div>
           </div>
 
           <div className="conversation-scroll">
@@ -745,7 +811,9 @@ export function RepoAssistant() {
                               <span>No matching source files were returned for this answer.</span>
                             </div>
                           ) : null}
-                          <MarkdownAnswer answer={message.text} />
+                          <div className={`answer-size-${answerTextSize}`}>
+                            <MarkdownAnswer answer={message.text} />
+                          </div>
                           {message.sources && message.sources.length > 0 ? (
                             <div className="sources-section">
                               <button
