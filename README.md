@@ -4,7 +4,7 @@ Paste a public GitHub repository URL, let the app index it, then ask questions a
 
 [![CI](https://github.com/sheikhmehreen/github-repo-rag-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/sheikhmehreen/github-repo-rag-assistant/actions/workflows/ci.yml)
 
-Version 0.2.0 runs locally. It is **not deployed**, so there is no public demo.
+Version 0.2.1 runs locally. Demo: **not deployed**.
 
 ## How it works
 
@@ -65,10 +65,11 @@ Only public repositories are supported.
 
 ## Known limitations
 
+- There is no public demo deployment yet.
 - One file over 1 MiB rejects the whole repository, even an image or logo.
-- On the test machine, ingestions of about 700 and 1,700 files took longer than the 300 s default timeout.
+- Larger repositories may exceed the 300 s default ingestion timeout.
 - Retrieval can miss the chunk that holds the answer.
-- LLM retries are short and ignore `Retry-After`, so hosted rate limits can cause HTTP 502 errors.
+- Hosted-provider rate limits can still return HTTP 429 when the requested `Retry-After` wait exceeds the 20 s retry-wait limit.
 
 ## Tests
 
